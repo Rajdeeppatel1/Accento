@@ -41,7 +41,8 @@ Accento is a voice-first Indian regional dialect & language companion built to b
 - **Backend:** FastAPI, Uvicorn, Pydantic, Python 3.11+
 - **AI Speech & Dialect Adaptation:**
   - **Sarvam AI SDK** (`saaras:v4` Speech-to-Text, `mayura:v1` Translation, `sarvam-105b-conversations` City Style Adaptation, `bulbul:v4-flash` Text-to-Speech)
-  - **Optional Voice Cloning:** ElevenLabs Instant Voice Cloning (`eleven_multilingual_v2`) or local XTTS-v2/F5-TTS HTTP server
+  - **Optional LLM Offloading:** Google Gemini (`GEMINI_API_KEY`, `gemini-2.5-flash`) and xAI Grok (`GROK_API_KEY`, `grok-2-latest`) for `/api/generate` with automatic fallback to Sarvam AI
+  - **Optional Voice Cloning:** ElevenLabs Instant Voice Cloning (`eleven_multilingual_v2`) or local XTTS-v2/F5-TTS HTTP server from `backend/data/voice_samples/<city>/`
 - **Database & Private Audio Storage:** Supabase (PostgreSQL + Private Storage Bucket + RLS)
 
 ---
@@ -85,7 +86,8 @@ cp .env.example .env
 ```
 
 Edit `backend/.env` and add your keys:
-- `SARVAM_API_KEY` (required for STT, translation, style conversion, and TTS)
+- `SARVAM_API_KEY` (required for STT, translation, TTS, and fallback style conversion)
+- `GEMINI_API_KEY` or `GROK_API_KEY` (optional, offloads `/api/generate` city style conversion to reduce load on Sarvam)
 - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_BUCKET` (optional, required for Add Accent uploads)
 - `ELEVENLABS_API_KEY` or `VOICE_CLONE_SERVER_URL` (optional, for cloned local voices)
 - `ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`
