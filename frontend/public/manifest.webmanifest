@@ -1,0 +1,21 @@
+{
+  "name": "Accento — Indian Regional Dialects & Voice Translator",
+  "short_name": "Accento",
+  "description": "Speak your language and be understood anywhere in India with real-time voice translation and city dialect styles.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6FA",
+  "theme_color": "#1C2150",
+  "lang": "en-IN",
+  "categories": ["education", "travel", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

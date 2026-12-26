@@ -1,0 +1,30 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Voice sample audio & cached IDs
+backend/data/voice_samples/**/*.wav
+backend/data/voice_samples/**/*.mp3
+backend/data/voice_samples/**/*.m4a
+backend/data/voice_samples/**/*.ogg
+backend/data/voice_samples/**/*.webm
+backend/data/voice_samples/**/voice_id.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db

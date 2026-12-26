@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Baloo 2", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Mukta", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    background-color: #F4F6FA;
+    color: #1C2150;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #FF5533;
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile buttons & chips (solid offset shadows, no blur) */
+.accento-btn {
+  border-radius: 14px;
+  min-height: 44px;
+  box-shadow: 0 5px 0 #1C2150;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.accento-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #1C2150;
+}
+
+.accento-chip {
+  border-radius: 9999px;
+  min-height: 44px;
+  box-shadow: 0 5px 0 #1C2150;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.accento-chip:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #1C2150;
+}
+
+.accento-panel {
+  border-radius: 22px;
+  box-shadow: 0 10px 0 #FF5533;
+}
+
+.accento-panel-soft {
+  border-radius: 22px;
+  box-shadow: 0 10px 0 #8B93B8;
+}
+
+/* Voice Globe (only allowed gradient besides mic orbs) */
+.voice-globe-sphere {
+  width: 300px;
+  height: 300px;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vw - 2rem);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #4A5596 0%, #1C2150 68%);
+  box-shadow: 0 12px 0 #8B93B8;
+  touch-action: none;
+  user-select: none;
+}
+
+/* 3D Coral Mic Orb (only allowed gradient besides globe) */
+.mic-orb-3d {
+  background: radial-gradient(circle at 32% 28%, #FF8266 0%, #FF5533 58%, #CC3D20 100%);
+  box-shadow: 0 8px 0 #1C2150;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.mic-orb-3d:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #1C2150;
+}
+
+@keyframes orb-pulse-ring {
+  0% {
+    box-shadow: 0 8px 0 #1C2150, 0 0 0 0 rgba(255, 85, 51, 0.55);
+  }
+  70% {
+    box-shadow: 0 8px 0 #1C2150, 0 0 0 18px rgba(255, 85, 51, 0);
+  }
+  100% {
+    box-shadow: 0 8px 0 #1C2150, 0 0 0 0 rgba(255, 85, 51, 0);
+  }
+}
+
+.mic-orb-pulsing {
+  animation: orb-pulse-ring 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accento-btn,
+  .accento-chip,
+  .mic-orb-3d {
+    transition: none !important;
+  }
+
+  .mic-orb-pulsing {
+    animation: none !important;
+  }
+}

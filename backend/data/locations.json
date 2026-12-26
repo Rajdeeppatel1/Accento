@@ -1,0 +1,427 @@
+{
+  "states": [
+    {
+      "id": "andhra-pradesh",
+      "name": "Andhra Pradesh",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "visakhapatnam", "name": "Visakhapatnam", "status": "coming_soon", "verified": false },
+        { "id": "vijayawada", "name": "Vijayawada", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "arunachal-pradesh",
+      "name": "Arunachal Pradesh",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "itanagar", "name": "Itanagar", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "assam",
+      "name": "Assam",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "guwahati", "name": "Guwahati", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "bihar",
+      "name": "Bihar",
+      "type": "state",
+      "status": "active",
+      "cities": [
+        { "id": "patna", "name": "Patna", "status": "active", "verified": false, "flavor": "Expressive Patna Hindi / Magahi conversational tone" },
+        { "id": "bhojpur", "name": "Bhojpur (Arrah)", "status": "active", "verified": false, "flavor": "Warm, expressive Bhojpuri conversational style" },
+        { "id": "buxar", "name": "Buxar", "status": "active", "verified": false, "flavor": "Warm Bhojpuri conversational style" },
+        { "id": "rohtas", "name": "Rohtas", "status": "active", "verified": false, "flavor": "Lively Bhojpuri conversational style" },
+        { "id": "saran", "name": "Saran", "status": "active", "verified": false, "flavor": "Traditional Bhojpuri conversational style" },
+        { "id": "siwan", "name": "Siwan", "status": "active", "verified": false, "flavor": "Expressive Bhojpuri conversational style" },
+        { "id": "champaran", "name": "Champaran", "status": "active", "verified": false, "flavor": "Warm Bhojpuri conversational style" },
+        { "id": "darbhanga", "name": "Darbhanga", "status": "active", "verified": false, "flavor": "Sweet, melodious Maithili conversational style" },
+        { "id": "madhubani", "name": "Madhubani", "status": "active", "verified": false, "flavor": "Traditional Maithili conversational style" },
+        { "id": "samastipur", "name": "Samastipur", "status": "active", "verified": false, "flavor": "Warm Maithili conversational style" },
+        { "id": "supaul", "name": "Supaul", "status": "active", "verified": false, "flavor": "Gentle Maithili conversational style" },
+        { "id": "gaya", "name": "Gaya", "status": "active", "verified": false, "flavor": "Grounded Magahi conversational style" },
+        { "id": "nalanda", "name": "Nalanda", "status": "active", "verified": false, "flavor": "Warm Magahi conversational style" },
+        { "id": "nawada", "name": "Nawada", "status": "active", "verified": false, "flavor": "Earthy Magahi conversational style" },
+        { "id": "bhagalpur", "name": "Bhagalpur", "status": "active", "verified": false, "flavor": "Warm Angika conversational style" },
+        { "id": "banka", "name": "Banka", "status": "active", "verified": false, "flavor": "Gentle Angika conversational style" },
+        { "id": "munger", "name": "Munger", "status": "active", "verified": false, "flavor": "Lively Angika conversational style" },
+        { "id": "muzaffarpur", "name": "Muzaffarpur", "status": "active", "verified": false, "flavor": "Warm Bajjika conversational style" },
+        { "id": "vaishali", "name": "Vaishali", "status": "active", "verified": false, "flavor": "Traditional Bajjika conversational style" },
+        { "id": "sitamarhi", "name": "Sitamarhi", "status": "active", "verified": false, "flavor": "Gentle Bajjika conversational style" },
+        { "id": "kishanganj", "name": "Kishanganj", "status": "active", "verified": false, "flavor": "Warm Surjapuri conversational style" },
+        { "id": "purnia", "name": "Purnia", "status": "active", "verified": false, "flavor": "Lively Surjapuri conversational style" }
+      ]
+    },
+    {
+      "id": "chhattisgarh",
+      "name": "Chhattisgarh",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "raipur", "name": "Raipur", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "goa",
+      "name": "Goa",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "panaji", "name": "Panaji", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "gujarat",
+      "name": "Gujarat",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "ahmedabad", "name": "Ahmedabad", "status": "coming_soon", "verified": false },
+        { "id": "surat", "name": "Surat", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "haryana",
+      "name": "Haryana",
+      "type": "state",
+      "status": "active",
+      "cities": [
+        { "id": "rohtak", "name": "Rohtak", "status": "active", "verified": false, "flavor": "Direct, earthy Haryanvi (Bangru) conversational style" },
+        { "id": "jind", "name": "Jind", "status": "active", "verified": false, "flavor": "Traditional Haryanvi (Bangru) conversational style" },
+        { "id": "sonipat", "name": "Sonipat", "status": "active", "verified": false, "flavor": "Lively Haryanvi (Bangru) conversational style" },
+        { "id": "hisar", "name": "Hisar", "status": "active", "verified": false, "flavor": "Bangru & Bagri-touched conversational style" },
+        { "id": "sirsa", "name": "Sirsa", "status": "active", "verified": false, "flavor": "Warm Bagri & Punjabi-touched conversational style" },
+        { "id": "fatehabad", "name": "Fatehabad", "status": "active", "verified": false, "flavor": "Earthy Bagri conversational style" },
+        { "id": "rewari", "name": "Rewari", "status": "active", "verified": false, "flavor": "Warm Ahirwati conversational style" },
+        { "id": "mahendragarh", "name": "Mahendragarh", "status": "active", "verified": false, "flavor": "Traditional Ahirwati conversational style" },
+        { "id": "nuh", "name": "Nuh", "status": "active", "verified": false, "flavor": "Warm Mewati conversational style" },
+        { "id": "palwal", "name": "Palwal", "status": "active", "verified": false, "flavor": "Sweet Braj-influenced conversational style" },
+        { "id": "faridabad", "name": "Faridabad", "status": "active", "verified": false, "flavor": "Braj-touched NCR conversational style" },
+        { "id": "ambala", "name": "Ambala", "status": "active", "verified": false, "flavor": "Warm Ambalvi (Puadhi) conversational style" },
+        { "id": "panchkula", "name": "Panchkula", "status": "active", "verified": false, "flavor": "Friendly Ambalvi (Puadhi) conversational style" },
+        { "id": "kurukshetra", "name": "Kurukshetra", "status": "active", "verified": false, "flavor": "Punjabi & Haryanvi-touched conversational style" },
+        { "id": "gurugram", "name": "Gurugram", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "himachal-pradesh",
+      "name": "Himachal Pradesh",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "shimla", "name": "Shimla", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "jharkhand",
+      "name": "Jharkhand",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "ranchi", "name": "Ranchi", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "karnataka",
+      "name": "Karnataka",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "bengaluru", "name": "Bengaluru", "status": "coming_soon", "verified": false },
+        { "id": "mysuru", "name": "Mysuru", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "keralam",
+      "name": "Keralam",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "thiruvananthapuram", "name": "Thiruvananthapuram", "status": "coming_soon", "verified": false },
+        { "id": "kochi", "name": "Kochi", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "madhya-pradesh",
+      "name": "Madhya Pradesh",
+      "type": "state",
+      "status": "active",
+      "cities": [
+        { "id": "bhopal", "name": "Bhopal", "status": "active", "verified": false, "flavor": "Warm, relaxed Bhopali conversational Hindi" },
+        { "id": "indore", "name": "Indore", "status": "active", "verified": false, "flavor": "Friendly Indori / Malwi-touched everyday Hindi" },
+        { "id": "sagar", "name": "Sagar", "status": "active", "verified": false, "flavor": "Natural Bundelkhandi (Bundeli) conversational Hindi" },
+        { "id": "chhatarpur", "name": "Chhatarpur", "status": "active", "verified": false, "flavor": "Expressive Bundeli (Bundelkhandi) conversational style" },
+        { "id": "tikamgarh", "name": "Tikamgarh", "status": "active", "verified": false, "flavor": "Traditional Bundeli (Bundelkhandi) conversational style" },
+        { "id": "damoh", "name": "Damoh", "status": "active", "verified": false, "flavor": "Warm Bundeli (Bundelkhandi) conversational style" },
+        { "id": "rewa", "name": "Rewa", "status": "active", "verified": false, "flavor": "Warm, rhythmic Bagheli conversational style" },
+        { "id": "satna", "name": "Satna", "status": "active", "verified": false, "flavor": "Melodious Bagheli conversational style" },
+        { "id": "sidhi", "name": "Sidhi", "status": "active", "verified": false, "flavor": "Earthy Bagheli conversational style" },
+        { "id": "ujjain", "name": "Ujjain", "status": "active", "verified": false, "flavor": "Warm, unhurried Malwi conversational style" },
+        { "id": "dewas", "name": "Dewas", "status": "active", "verified": false, "flavor": "Friendly Malwi conversational style" },
+        { "id": "ratlam", "name": "Ratlam", "status": "active", "verified": false, "flavor": "Lively Malwi conversational style" },
+        { "id": "khargone", "name": "Khargone", "status": "active", "verified": false, "flavor": "Warm Nimadi conversational style" },
+        { "id": "khandwa", "name": "Khandwa", "status": "active", "verified": false, "flavor": "Grounded Nimadi conversational style" },
+        { "id": "barwani", "name": "Barwani", "status": "active", "verified": false, "flavor": "Expressive Nimadi conversational style" },
+        { "id": "gwalior", "name": "Gwalior", "status": "active", "verified": false, "flavor": "Braj-influenced Gwalior-Chambal conversational style" },
+        { "id": "bhind", "name": "Bhind", "status": "active", "verified": false, "flavor": "Crisp Bhadawari (Chambal) conversational style" }
+      ]
+    },
+    {
+      "id": "maharashtra",
+      "name": "Maharashtra",
+      "type": "state",
+      "status": "active",
+      "cities": [
+        { "id": "mumbai", "name": "Mumbai", "status": "active", "verified": false, "flavor": "Crisp, fast-paced everyday Mumbaiya Hindi" },
+        { "id": "pune", "name": "Pune", "status": "active", "verified": false, "flavor": "Crisp, standard Puneri Marathi conversational style" },
+        { "id": "amravati", "name": "Amravati", "status": "active", "verified": false, "flavor": "Warm Varhadi (Vidarbha) Marathi style" },
+        { "id": "akola", "name": "Akola", "status": "active", "verified": false, "flavor": "Traditional Varhadi (Vidarbha) Marathi style" },
+        { "id": "yavatmal", "name": "Yavatmal", "status": "active", "verified": false, "flavor": "Earthy Varhadi (Vidarbha) Marathi style" },
+        { "id": "nagpur", "name": "Nagpur", "status": "active", "verified": false, "flavor": "Lively Nagpuri Marathi conversational style" },
+        { "id": "chhatrapati-sambhajinagar", "name": "Chhatrapati Sambhajinagar", "status": "active", "verified": false, "flavor": "Warm Marathwadi Marathi conversational style" },
+        { "id": "beed", "name": "Beed", "status": "active", "verified": false, "flavor": "Grounded Marathwadi Marathi style" },
+        { "id": "latur", "name": "Latur", "status": "active", "verified": false, "flavor": "Expressive Marathwadi Marathi style" },
+        { "id": "nanded", "name": "Nanded", "status": "active", "verified": false, "flavor": "Warm Marathwadi Marathi style" },
+        { "id": "dhule", "name": "Dhule", "status": "active", "verified": false, "flavor": "Warm Ahirani (Khandeshi) conversational style" },
+        { "id": "jalgaon", "name": "Jalgaon", "status": "active", "verified": false, "flavor": "Lively Ahirani (Khandeshi) conversational style" },
+        { "id": "nandurbar", "name": "Nandurbar", "status": "active", "verified": false, "flavor": "Traditional Ahirani (Khandeshi) conversational style" },
+        { "id": "sindhudurg", "name": "Sindhudurg", "status": "active", "verified": false, "flavor": "Sweet, coastal Malvani conversational style" },
+        { "id": "raigad", "name": "Raigad", "status": "active", "verified": false, "flavor": "Warm Agri (Konkan) conversational style" },
+        { "id": "thane", "name": "Thane", "status": "active", "verified": false, "flavor": "Lively Agri & coastal Marathi style" },
+        { "id": "kolhapur", "name": "Kolhapur", "status": "active", "verified": false, "flavor": "Bold, hearty Kolhapuri Marathi style" }
+      ]
+    },
+    {
+      "id": "manipur",
+      "name": "Manipur",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "imphal", "name": "Imphal", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "meghalaya",
+      "name": "Meghalaya",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "shillong", "name": "Shillong", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "mizoram",
+      "name": "Mizoram",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "aizawl", "name": "Aizawl", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "nagaland",
+      "name": "Nagaland",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "kohima", "name": "Kohima", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "odisha",
+      "name": "Odisha",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "bhubaneswar", "name": "Bhubaneswar", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "punjab",
+      "name": "Punjab",
+      "type": "state",
+      "status": "active",
+      "cities": [
+        { "id": "amritsar", "name": "Amritsar", "status": "active", "verified": false, "flavor": "Warm, spirited Punjabi conversational style" },
+        { "id": "ludhiana", "name": "Ludhiana", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "rajasthan",
+      "name": "Rajasthan",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "jaipur", "name": "Jaipur", "status": "coming_soon", "verified": false },
+        { "id": "jodhpur", "name": "Jodhpur", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "sikkim",
+      "name": "Sikkim",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "gangtok", "name": "Gangtok", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "tamil-nadu",
+      "name": "Tamil Nadu",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "chennai", "name": "Chennai", "status": "coming_soon", "verified": false },
+        { "id": "madurai", "name": "Madurai", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "telangana",
+      "name": "Telangana",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "hyderabad", "name": "Hyderabad", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "tripura",
+      "name": "Tripura",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "agartala", "name": "Agartala", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "uttar-pradesh",
+      "name": "Uttar Pradesh",
+      "type": "state",
+      "status": "active",
+      "cities": [
+        { "id": "lucknow", "name": "Lucknow", "status": "active", "verified": false, "flavor": "Polite, unhurried Lucknowi / Awadhi courtesy" },
+        { "id": "kanpur", "name": "Kanpur", "status": "active", "verified": false, "flavor": "Direct, spirited Kanpuriya everyday phrasing" },
+        { "id": "varanasi", "name": "Varanasi", "status": "active", "verified": false, "flavor": "Lively Banarasi warmth and rhythm" },
+        { "id": "ayodhya", "name": "Ayodhya", "status": "active", "verified": false, "flavor": "Warm, melodious Awadhi conversational style" },
+        { "id": "sultanpur", "name": "Sultanpur", "status": "active", "verified": false, "flavor": "Traditional Awadhi conversational style" },
+        { "id": "raebareli", "name": "Raebareli", "status": "active", "verified": false, "flavor": "Gentle Awadhi conversational style" },
+        { "id": "sitapur", "name": "Sitapur", "status": "active", "verified": false, "flavor": "Warm Awadhi conversational style" },
+        { "id": "mathura", "name": "Mathura", "status": "active", "verified": false, "flavor": "Sweet, expressive Braj Bhasha conversational style" },
+        { "id": "agra", "name": "Agra", "status": "active", "verified": false, "flavor": "Lively Braj-touched Agra conversational style" },
+        { "id": "aligarh", "name": "Aligarh", "status": "active", "verified": false, "flavor": "Warm Braj-influenced conversational style" },
+        { "id": "gorakhpur", "name": "Gorakhpur", "status": "active", "verified": false, "flavor": "Expressive Purvanchali Bhojpuri conversational style" },
+        { "id": "ballia", "name": "Ballia", "status": "active", "verified": false, "flavor": "Lively Bhojpuri conversational style" },
+        { "id": "azamgarh", "name": "Azamgarh", "status": "active", "verified": false, "flavor": "Warm Bhojpuri conversational style" },
+        { "id": "jhansi", "name": "Jhansi", "status": "active", "verified": false, "flavor": "Natural Bundeli (Bundelkhandi) conversational style" },
+        { "id": "lalitpur", "name": "Lalitpur", "status": "active", "verified": false, "flavor": "Traditional Bundeli conversational style" },
+        { "id": "jalaun", "name": "Jalaun", "status": "active", "verified": false, "flavor": "Warm Bundeli conversational style" },
+        { "id": "kannauj", "name": "Kannauj", "status": "active", "verified": false, "flavor": "Warm Kannauji conversational style" },
+        { "id": "farrukhabad", "name": "Farrukhabad", "status": "active", "verified": false, "flavor": "Expressive Kannauji conversational style" },
+        { "id": "etawah", "name": "Etawah", "status": "active", "verified": false, "flavor": "Crisp Kannauji conversational style" },
+        { "id": "meerut", "name": "Meerut", "status": "active", "verified": false, "flavor": "Crisp, energetic Khari Boli (Kauravi) style" },
+        { "id": "muzaffarnagar", "name": "Muzaffarnagar", "status": "active", "verified": false, "flavor": "Direct Khari Boli (Kauravi) conversational style" },
+        { "id": "saharanpur", "name": "Saharanpur", "status": "active", "verified": false, "flavor": "Warm Khari Boli (Kauravi) conversational style" },
+        { "id": "sonbhadra", "name": "Sonbhadra", "status": "active", "verified": false, "flavor": "Bagheli-touched southern UP conversational style" }
+      ]
+    },
+    {
+      "id": "uttarakhand",
+      "name": "Uttarakhand",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "dehradun", "name": "Dehradun", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "west-bengal",
+      "name": "West Bengal",
+      "type": "state",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "kolkata", "name": "Kolkata", "status": "coming_soon", "verified": false }
+      ]
+    }
+  ],
+  "union_territories": [
+    {
+      "id": "andaman-and-nicobar-islands",
+      "name": "Andaman and Nicobar Islands",
+      "type": "ut",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "sri-vijaya-puram", "name": "Sri Vijaya Puram", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "chandigarh-ut",
+      "name": "Chandigarh",
+      "type": "ut",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "chandigarh", "name": "Chandigarh", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "dadra-and-nagar-haveli-and-daman-and-diu",
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "type": "ut",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "daman", "name": "Daman", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "delhi-ut",
+      "name": "Delhi",
+      "type": "ut",
+      "status": "active",
+      "cities": [
+        { "id": "delhi", "name": "Delhi", "status": "active", "verified": false, "flavor": "Punchy, casual capital Hindi" }
+      ]
+    },
+    {
+      "id": "jammu-and-kashmir",
+      "name": "Jammu and Kashmir",
+      "type": "ut",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "srinagar", "name": "Srinagar", "status": "coming_soon", "verified": false },
+        { "id": "jammu", "name": "Jammu", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "ladakh",
+      "name": "Ladakh",
+      "type": "ut",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "leh", "name": "Leh", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "lakshadweep",
+      "name": "Lakshadweep",
+      "type": "ut",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "kavaratti", "name": "Kavaratti", "status": "coming_soon", "verified": false }
+      ]
+    },
+    {
+      "id": "puducherry-ut",
+      "name": "Puducherry",
+      "type": "ut",
+      "status": "coming_soon",
+      "cities": [
+        { "id": "puducherry", "name": "Puducherry", "status": "coming_soon", "verified": false }
+      ]
+    }
+  ]
+}

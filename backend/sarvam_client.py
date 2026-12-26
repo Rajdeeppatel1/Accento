@@ -1,0 +1,818 @@
+"""Sarvam AI SDK wrapper for BoliAI.
+
+Reads SARVAM_API_KEY strictly from the environment (loaded from backend/.env).
+Never logs, prints, or returns the API key.
+"""
+
+from collections import OrderedDict
+import hashlib
+import io
+import json
+import os
+import re
+from typing import Any
+
+from sarvamai import SarvamAI
+
+from prompts import build_style_system_prompt, build_style_user_message
+
+MAX_TTS_CACHE_ITEMS = 128
+
+# bulbul:v4-flash persona IDs follow <name>_<lang>_<style>
+DEFAULT_SPEAKERS = {
+    "hi-IN": "kavya_hi_conversational",
+    "mr-IN": "shubh_enhi_ads",
+}
+
+GENDER_SPEAKERS = {
+    "hi-IN": {
+        "female": "kavya_hi_conversational",
+        "male": "aditya_hi_conversational",
+    },
+    "mr-IN": {
+        "female": "kavya_hi_conversational",
+        "male": "shubh_enhi_ads",
+    },
+}
+
+# City-specific expressive voice profiles (pitch, pace, temperature tuned per region)
+CITY_VOICE_PROFILES = {
+    "sagar": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.05,
+        "pace": 0.96,
+        "temperature": 0.92,
+    },
+    "rewa": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.96,
+        "temperature": 0.92,
+    },
+    "chhatarpur": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.95,
+        "temperature": 0.92,
+    },
+    "tikamgarh": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.94,
+        "temperature": 0.92,
+    },
+    "damoh": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.95,
+        "temperature": 0.91,
+    },
+    "satna": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.96,
+        "temperature": 0.92,
+    },
+    "sidhi": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.93,
+        "temperature": 0.90,
+    },
+    "ujjain": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "dewas": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.96,
+        "temperature": 0.88,
+    },
+    "ratlam": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 0.98,
+        "temperature": 0.88,
+    },
+    "khargone": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "khandwa": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 0.94,
+        "temperature": 0.90,
+    },
+    "barwani": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "gwalior": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 0.97,
+        "temperature": 0.90,
+    },
+    "bhind": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.09,
+        "pace": 0.96,
+        "temperature": 0.92,
+    },
+    "ayodhya": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.93,
+        "temperature": 0.88,
+    },
+    "sultanpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.92,
+        "temperature": 0.88,
+    },
+    "raebareli": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.93,
+        "temperature": 0.88,
+    },
+    "sitapur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.94,
+        "temperature": 0.88,
+    },
+    "mathura": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.94,
+        "temperature": 0.90,
+    },
+    "agra": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 0.98,
+        "temperature": 0.90,
+    },
+    "aligarh": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.97,
+        "temperature": 0.88,
+    },
+    "gorakhpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.96,
+        "temperature": 0.92,
+    },
+    "ballia": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.95,
+        "temperature": 0.92,
+    },
+    "azamgarh": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "jhansi": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.95,
+        "temperature": 0.92,
+    },
+    "lalitpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.94,
+        "temperature": 0.92,
+    },
+    "jalaun": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "kannauj": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "farrukhabad": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 0.96,
+        "temperature": 0.88,
+    },
+    "etawah": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.97,
+        "temperature": 0.90,
+    },
+    "meerut": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 1.01,
+        "temperature": 0.90,
+    },
+    "muzaffarnagar": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.08,
+        "pace": 0.99,
+        "temperature": 0.92,
+    },
+    "saharanpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.99,
+        "temperature": 0.90,
+    },
+    "sonbhadra": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.94,
+        "temperature": 0.90,
+    },
+    "buxar": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.95,
+        "temperature": 0.91,
+    },
+    "rohtas": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.96,
+        "temperature": 0.91,
+    },
+    "saran": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.95,
+        "temperature": 0.91,
+    },
+    "siwan": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.96,
+        "temperature": 0.92,
+    },
+    "champaran": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.94,
+        "temperature": 0.90,
+    },
+    "darbhanga": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.05,
+        "pace": 0.93,
+        "temperature": 0.90,
+    },
+    "madhubani": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.92,
+        "temperature": 0.90,
+    },
+    "samastipur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.94,
+        "temperature": 0.90,
+    },
+    "supaul": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.93,
+        "temperature": 0.89,
+    },
+    "gaya": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "nalanda": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.0,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "nawada": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.94,
+        "temperature": 0.90,
+    },
+    "bhagalpur": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "banka": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.94,
+        "temperature": 0.89,
+    },
+    "munger": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "muzaffarpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "vaishali": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.94,
+        "temperature": 0.90,
+    },
+    "sitamarhi": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.94,
+        "temperature": 0.89,
+    },
+    "kishanganj": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.93,
+        "temperature": 0.89,
+    },
+    "purnia": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "jind": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.09,
+        "pace": 0.97,
+        "temperature": 0.92,
+    },
+    "sonipat": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.07,
+        "pace": 0.99,
+        "temperature": 0.92,
+    },
+    "hisar": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.08,
+        "pace": 0.97,
+        "temperature": 0.91,
+    },
+    "sirsa": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.97,
+        "temperature": 0.90,
+    },
+    "fatehabad": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "rewari": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 0.97,
+        "temperature": 0.91,
+    },
+    "mahendragarh": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.08,
+        "pace": 0.96,
+        "temperature": 0.91,
+    },
+    "nuh": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 0.96,
+        "temperature": 0.91,
+    },
+    "palwal": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "faridabad": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 1.00,
+        "temperature": 0.89,
+    },
+    "ambala": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.99,
+        "temperature": 0.90,
+    },
+    "panchkula": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.99,
+        "temperature": 0.90,
+    },
+    "kurukshetra": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.0,
+        "pace": 0.98,
+        "temperature": 0.90,
+    },
+    "pune": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.98,
+        "temperature": 0.85,
+    },
+    "amravati": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "akola": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.95,
+        "temperature": 0.90,
+    },
+    "yavatmal": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.94,
+        "temperature": 0.90,
+    },
+    "nagpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.0,
+        "pace": 1.00,
+        "temperature": 0.91,
+    },
+    "chhatrapati-sambhajinagar": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.95,
+        "temperature": 0.89,
+    },
+    "beed": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.04,
+        "pace": 0.95,
+        "temperature": 0.89,
+    },
+    "latur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 0.96,
+        "temperature": 0.89,
+    },
+    "nanded": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.95,
+        "temperature": 0.89,
+    },
+    "dhule": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "jalgaon": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.01,
+        "pace": 0.97,
+        "temperature": 0.90,
+    },
+    "nandurbar": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.89,
+    },
+    "sindhudurg": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.05,
+        "pace": 0.94,
+        "temperature": 0.91,
+    },
+    "raigad": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "thane": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 1.00,
+        "temperature": 0.89,
+    },
+    "kolhapur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.07,
+        "pace": 0.97,
+        "temperature": 0.92,
+    },
+    "bhopal": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.16,
+        "pace": 0.91,
+        "temperature": 0.92,
+    },
+    "indore": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.97,
+        "temperature": 0.85,
+    },
+    "lucknow": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.08,
+        "pace": 0.90,
+        "temperature": 0.80,
+    },
+    "kanpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 1.02,
+        "temperature": 0.90,
+    },
+    "varanasi": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 0.92,
+        "temperature": 0.88,
+    },
+    "patna": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "bhojpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.95,
+        "temperature": 0.92,
+    },
+    "mumbai": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.05,
+        "pace": 1.05,
+        "temperature": 0.88,
+    },
+    "delhi": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 1.03,
+        "temperature": 0.88,
+    },
+    "rohtak": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.08,
+        "pace": 0.98,
+        "temperature": 0.92,
+    },
+    "amritsar": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.04,
+        "pace": 1.01,
+        "temperature": 0.92,
+    },
+}
+
+
+class SarvamServiceError(Exception):
+    """Safe, user-facing error raised when a Sarvam API call fails."""
+
+
+class SarvamService:
+    def __init__(self) -> None:
+        self._client: SarvamAI | None = None
+        self._tts_cache: OrderedDict[str, str] = OrderedDict()
+
+    def _get_client(self) -> SarvamAI:
+        if self._client is None:
+            api_key = os.getenv("SARVAM_API_KEY", "").strip()
+            if not api_key:
+                raise SarvamServiceError(
+                    "SARVAM_API_KEY is not configured in backend/.env."
+                )
+            self._client = SarvamAI(api_subscription_key=api_key)
+        return self._client
+
+    def _extract_json(self, raw_text: str) -> dict[str, Any]:
+        cleaned = raw_text.strip()
+        fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned)
+        if fence_match:
+            cleaned = fence_match.group(1).strip()
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            cleaned = cleaned[start : end + 1]
+        data = json.loads(cleaned)
+        if not isinstance(data, dict):
+            raise ValueError("Expected JSON object.")
+        if not isinstance(data.get("adapted_text"), str) or not data["adapted_text"].strip():
+            raise ValueError("Missing adapted_text.")
+        if not isinstance(data.get("meaning"), str):
+            data["meaning"] = ""
+        if not isinstance(data.get("expressions"), list):
+            data["expressions"] = []
+        return {
+            "adapted_text": data["adapted_text"].strip(),
+            "meaning": data["meaning"].strip(),
+            "expressions": data["expressions"],
+        }
+
+    def generate_city_style(
+        self, text: str, style_id: str, style_config: dict[str, Any]
+    ) -> dict[str, Any]:
+        client = self._get_client()
+        system_prompt = build_style_system_prompt(style_config)
+        user_message = build_style_user_message(text)
+
+        last_error: Exception | None = None
+        for attempt in range(2):  # Validate JSON and retry once per PRD
+            messages = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_message},
+            ]
+            if attempt == 1:
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": "Return ONLY a valid JSON object matching the required schema.",
+                    }
+                )
+            try:
+                response = client.chat.completions(
+                    model="sarvam-105b-conversations",
+                    messages=messages,
+                    temperature=0.4,
+                    max_tokens=4000,
+                )
+                content = response.choices[0].message.content or ""
+                parsed = self._extract_json(content)
+                return parsed
+            except (ValueError, json.JSONDecodeError, KeyError, IndexError) as exc:
+                last_error = exc
+                continue
+            except Exception as exc:
+                raise SarvamServiceError(
+                    f"City style generation failed: {type(exc).__name__}"
+                ) from exc
+
+        raise SarvamServiceError(
+            "Model did not return valid JSON after retry. Please try again."
+        ) from last_error
+
+    def _cache_key(
+        self,
+        text: str,
+        language_code: str,
+        style_id: str | None,
+        voice_gender: str | None = None,
+    ) -> str:
+        payload = f"{language_code}|{style_id or ''}|{voice_gender or ''}|{text.strip()}"
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    def _put_cache(self, key: str, audio_base64: str) -> None:
+        self._tts_cache[key] = audio_base64
+        self._tts_cache.move_to_end(key)
+        while len(self._tts_cache) > MAX_TTS_CACHE_ITEMS:
+            self._tts_cache.popitem(last=False)
+
+    def speak_text(
+        self,
+        text: str,
+        language_code: str = "hi-IN",
+        style_id: str | None = None,
+        voice_gender: str | None = None,
+    ) -> dict[str, str]:
+        cache_key = self._cache_key(text, language_code, style_id, voice_gender)
+        if cache_key in self._tts_cache:
+            self._tts_cache.move_to_end(cache_key)
+            return {"audio_base64": self._tts_cache[cache_key]}
+
+        client = self._get_client()
+        city_profile = CITY_VOICE_PROFILES.get(style_id or "", {})
+        normalized_gender = (voice_gender or "").strip().lower()
+        gender_speaker = GENDER_SPEAKERS.get(language_code, {}).get(normalized_gender)
+        speaker = (
+            gender_speaker
+            or city_profile.get("speaker")
+            or DEFAULT_SPEAKERS.get(language_code)
+        )
+
+        def _call(use_speaker: str | None):
+            kwargs: dict[str, Any] = {
+                "text": text,
+                "language_code": language_code,
+                "model": "bulbul:v4-flash",
+                "output_audio_codec": "mp3",
+            }
+            if "pitch" in city_profile:
+                kwargs["pitch"] = city_profile["pitch"]
+            if "pace" in city_profile:
+                kwargs["pace"] = city_profile["pace"]
+            if "temperature" in city_profile:
+                kwargs["temperature"] = city_profile["temperature"]
+            if use_speaker:
+                kwargs["speaker"] = use_speaker
+            return client.text_to_speech.convert(**kwargs)
+
+        try:
+            try:
+                response = _call(speaker)
+            except Exception:
+                # Fallback to model default speaker if a persona ID is unavailable
+                if speaker:
+                    response = _call(None)
+                else:
+                    raise
+
+            audios = getattr(response, "audios", None) or []
+            if not audios:
+                raise SarvamServiceError("Text-to-speech returned empty audio.")
+            audio_base64 = audios[0]
+            self._put_cache(cache_key, audio_base64)
+            return {"audio_base64": audio_base64}
+        except SarvamServiceError:
+            raise
+        except Exception as exc:
+            raise SarvamServiceError(
+                f"Speech synthesis failed: {type(exc).__name__}"
+            ) from exc
+
+    def transcribe_audio(
+        self, audio_bytes: bytes, filename: str, language_code: str = "hi-IN"
+    ) -> dict[str, str]:
+        client = self._get_client()
+        buffer = io.BytesIO(audio_bytes)
+        buffer.name = filename or "recording.webm"
+        try:
+            response = client.speech_to_text.transcribe(
+                file=buffer,
+                model="saaras:v4",
+                mode="transcribe",
+                language_code=language_code,
+            )
+            transcript = getattr(response, "transcript", "") or ""
+            return {"text": transcript.strip()}
+        except Exception as exc:
+            raise SarvamServiceError(
+                f"Transcription failed: {type(exc).__name__}"
+            ) from exc
+        finally:
+            buffer.close()
+
+    def translate_text(
+        self, text: str, source: str, target: str
+    ) -> dict[str, str]:
+        client = self._get_client()
+        try:
+            response = client.text.translate(
+                input=text,
+                source_language_code=source,
+                target_language_code=target,
+                model="mayura:v1",
+                mode="modern-colloquial",
+            )
+            translated = getattr(response, "translated_text", "") or ""
+            return {"translated_text": translated.strip()}
+        except Exception as exc:
+            raise SarvamServiceError(
+                f"Translation failed: {type(exc).__name__}"
+            ) from exc
+
+
+sarvam_service = SarvamService()

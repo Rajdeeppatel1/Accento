@@ -1,0 +1,86 @@
+{
+  "phrases": [
+    {
+      "id": "hi-1",
+      "language": "hindi",
+      "language_code": "hi-IN",
+      "phrase": "कितने का है?",
+      "transliteration": "Kitne ka hai?",
+      "meaning": "How much does this cost?",
+      "audio_type": "ai",
+      "verified": false
+    },
+    {
+      "id": "hi-2",
+      "language": "hindi",
+      "language_code": "hi-IN",
+      "phrase": "थोड़ा धीरे बोलिए।",
+      "transliteration": "Thoda dheere boliye.",
+      "meaning": "Please speak a little slowly.",
+      "audio_type": "ai",
+      "verified": false
+    },
+    {
+      "id": "hi-3",
+      "language": "hindi",
+      "language_code": "hi-IN",
+      "phrase": "रेलवे स्टेशन कहाँ है?",
+      "transliteration": "Railway station kahan hai?",
+      "meaning": "Where is the railway station?",
+      "audio_type": "ai",
+      "verified": false
+    },
+    {
+      "id": "mr-1",
+      "language": "marathi",
+      "language_code": "mr-IN",
+      "phrase": "हे कितीला आहे?",
+      "transliteration": "He kitila aahe?",
+      "meaning": "How much is this?",
+      "audio_type": "ai",
+      "verified": false
+    },
+    {
+      "id": "mr-2",
+      "language": "marathi",
+      "language_code": "mr-IN",
+      "phrase": "जरा हळू बोला.",
+      "transliteration": "Jara halu bola.",
+      "meaning": "Please speak a bit slowly.",
+      "audio_type": "ai",
+      "verified": false
+    },
+    {
+      "id": "mr-3",
+      "language": "marathi",
+      "language_code": "mr-IN",
+      "phrase": "पाणी मिळेल का?",
+      "transliteration": "Paani milel ka?",
+      "meaning": "Can I get some water?",
+      "audio_type": "ai",
+      "verified": false
+    },
+    {
+      "id": "bho-1",
+      "language": "bhojpuri",
+      "language_code": "bho-IN",
+      "phrase": "का हाल बा?",
+      "transliteration": "Ka haal ba?",
+      "meaning": "How are you?",
+      "audio_type": "recorded",
+      "audio_url": null,
+      "verified": false
+    },
+    {
+      "id": "bho-2",
+      "language": "bhojpuri",
+      "language_code": "bho-IN",
+      "phrase": "रउआ के नाव का ह?",
+      "transliteration": "Raua ke naav ka ha?",
+      "meaning": "What is your name?",
+      "audio_type": "recorded",
+      "audio_url": null,
+      "verified": false
+    }
+  ]
+}
