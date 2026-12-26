@@ -625,7 +625,7 @@ class SarvamService:
             api_key = os.getenv("SARVAM_API_KEY", "").strip()
             if not api_key:
                 raise SarvamServiceError(
-                    "SARVAM_API_KEY is not configured in backend/.env."
+                    "SARVAM_API_KEY is not configured. Set it in backend/.env locally or in your hosting Environment Variables."
                 )
             self._client = SarvamAI(api_subscription_key=api_key)
         return self._client
