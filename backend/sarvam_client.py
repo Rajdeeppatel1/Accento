@@ -13,6 +13,7 @@ import re
 from typing import Any
 
 from sarvamai import SarvamAI
+import httpx
 
 from prompts import build_style_system_prompt, build_style_user_message
 
@@ -653,12 +654,83 @@ class SarvamService:
             "expressions": data["expressions"],
         }
 
+    def _generate_with_gemini(
+        self, system_prompt: str, user_message: str
+    ) -> dict[str, Any] | None:
+        api_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            return None
+        model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent?key={api_key}"
+        )
+        payload = {
+            "system_instruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_message}]}],
+            "generationConfig": {
+                "temperature": 0.4,
+                "responseMimeType": "application/json",
+            },
+        }
+        try:
+            with httpx.Client(timeout=20.0) as client:
+                resp = client.post(url, json=payload)
+            if not resp.is_success:
+                return None
+            candidates = resp.json().get("candidates") or []
+            if not candidates:
+                return None
+            parts = candidates[0].get("content", {}).get("parts") or []
+            raw = "".join(p.get("text", "") for p in parts)
+            return self._extract_json(raw)
+        except Exception:
+            return None
+
+    def _generate_with_grok(
+        self, system_prompt: str, user_message: str
+    ) -> dict[str, Any] | None:
+        api_key = os.getenv("GROK_API_KEY", "").strip()
+        if not api_key:
+            return None
+        model = os.getenv("GROK_MODEL", "grok-2-latest").strip()
+        try:
+            with httpx.Client(timeout=20.0) as client:
+                resp = client.post(
+                    "https://api.x.ai/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": model,
+                        "messages": [
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_message},
+                        ],
+                        "temperature": 0.4,
+                    },
+                )
+            if not resp.is_success:
+                return None
+            raw = resp.json()["choices"][0]["message"]["content"] or ""
+            return self._extract_json(raw)
+        except Exception:
+            return None
+
     def generate_city_style(
         self, text: str, style_id: str, style_config: dict[str, Any]
     ) -> dict[str, Any]:
-        client = self._get_client()
         system_prompt = build_style_system_prompt(style_config)
         user_message = build_style_user_message(text)
+
+        # Offload text style generation to Gemini or Grok when configured to reduce load on Sarvam
+        for provider in (self._generate_with_gemini, self._generate_with_grok):
+            offloaded = provider(system_prompt, user_message)
+            if offloaded is not None:
+                return offloaded
+
+        client = self._get_client()
 
         last_error: Exception | None = None
         for attempt in range(2):  # Validate JSON and retry once per PRD
