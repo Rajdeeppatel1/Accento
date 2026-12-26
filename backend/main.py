@@ -57,6 +57,12 @@ allowed_origins = [
     ).split(",")
     if origin.strip()
 ]
+for vercel_host_var in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    host = os.getenv(vercel_host_var, "").strip()
+    if host:
+        origin = host if host.startswith("http") else f"https://{host}"
+        if origin not in allowed_origins:
+            allowed_origins.append(origin)
 
 app.add_middleware(
     CORSMiddleware,
