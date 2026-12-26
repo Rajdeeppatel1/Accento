@@ -3,7 +3,6 @@ import {
   Mic,
   Square,
   ArrowLeftRight,
-  ShieldAlert,
   Volume2,
   Info,
 } from 'lucide-react';
@@ -364,13 +363,8 @@ export default function TalkTab() {
       aria-labelledby="tab-talk"
       className="space-y-5"
     >
-      {/* Safety warning & Swap bar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-2.5 rounded-[14px] border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-[#1C2150]">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5533]" />
-          <p>Verify medical, legal, and money details directly.</p>
-        </div>
-
+      {/* Swap bar */}
+      <div className="flex justify-end">
         <button
           type="button"
           onClick={handleSwap}
