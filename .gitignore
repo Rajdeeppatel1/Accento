@@ -4,6 +4,10 @@
 !.env.example
 *.pem
 *.key
+*.keystore
+*.jks
+*signing-key*
+*password*
 
 # Python
 .venv/

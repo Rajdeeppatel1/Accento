@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sygnifix.accento",
+      "sha256_cert_fingerprints": [
+        "3C:B1:23:7C:7B:CD:9F:4A:E9:F7:23:DA:AB:E7:60:A1:03:28:B2:23:BB:90:48:23:72:EA:3B:E3:7D:22:8B:0C"
+      ]
+    }
+  }
+]

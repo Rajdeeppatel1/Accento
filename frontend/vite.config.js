@@ -46,7 +46,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
-        navigateFallbackDenylist: [/^\/api\//, /^\/health$/],
+        navigateFallbackDenylist: [/^\/api\//, /^\/health$/, /^\/accento\.apk$/, /^\/\.well-known\//],
         runtimeCaching: [],
       },
     }),

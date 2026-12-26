@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Download } from 'lucide-react';
+import { Download, Smartphone } from 'lucide-react';
 import TabBar from './TabBar.jsx';
 
 export default function Header({ activeTab, onChange }) {
@@ -80,20 +80,38 @@ export default function Header({ activeTab, onChange }) {
             </p>
           </div>
 
-          {!isInstalled && (
-            <button
-              type="button"
-              onClick={handleInstallClick}
-              className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FF5533] px-3.5 py-1.5 text-xs font-extrabold text-[#1C2150] sm:hidden"
+          <div className="flex flex-wrap items-center gap-2 sm:hidden">
+            <a
+              href="/accento.apk"
+              download="Accento.apk"
+              className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#F4F6FA] px-3 py-1.5 text-xs font-extrabold text-[#1C2150]"
             >
-              <Download className="h-3.5 w-3.5" />
-              <span>Install app</span>
-            </button>
-          )}
+              <Smartphone className="h-3.5 w-3.5" />
+              <span>Download Android App</span>
+            </a>
+            {!isInstalled && (
+              <button
+                type="button"
+                onClick={handleInstallClick}
+                className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FF5533] px-3 py-1.5 text-xs font-extrabold text-[#1C2150]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Install app</span>
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <TabBar activeTab={activeTab} onChange={onChange} />
+          <a
+            href="/accento.apk"
+            download="Accento.apk"
+            className="accento-btn hidden items-center gap-1.5 border-2 border-[#1C2150] bg-[#F4F6FA] px-3.5 py-2 text-xs font-extrabold text-[#1C2150] sm:inline-flex"
+          >
+            <Smartphone className="h-3.5 w-3.5" />
+            <span>Download Android App</span>
+          </a>
           {!isInstalled && (
             <button
               type="button"
