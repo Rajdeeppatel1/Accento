@@ -387,181 +387,149 @@ export default function TalkTab() {
         </div>
       )}
 
-      {/* Two halves: Navy top (rotated 180 deg on phones only), Light bottom */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Top / Speaker 1 Half (Navy) */}
-        <article className="accento-panel rotate-180 bg-[#1C2150] p-6 text-[#F4F6FA] lg:rotate-0">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]/75">
-                Speaker 1 · You speak
-              </p>
-              <h2 className="text-2xl font-extrabold text-[#F4F6FA]">
-                {sourceInfo.label}
-              </h2>
-            </div>
+      {/* Two horizontal blocks side by side on both mobile and desktop */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-6">
+        {/* Left Block: You speak (Navy) */}
+        <article className="accento-panel flex min-w-0 flex-col justify-between bg-[#1C2150] p-3 text-[#F4F6FA] sm:p-6">
+          <div>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#F4F6FA]/75 sm:text-xs">
+                  You speak
+                </p>
+                <h2 className="truncate text-lg font-extrabold text-[#F4F6FA] sm:text-2xl">
+                  {sourceInfo.label}
+                </h2>
+              </div>
 
-            <select
-              id="talk-source-lang"
-              aria-label="Speaker 1 language or city"
-              value={sourceLang}
-              disabled={Boolean(recordingSlot) || isBusy}
-              onChange={(e) => handleSourceChange(e.target.value)}
-              className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-3 py-2 text-sm font-bold text-[#1C2150] sm:max-w-[220px]"
-            >
-              <optgroup label="Languages">
-                {Object.values(LANGUAGES).map((lang) => (
-                  <option key={lang.code} value={lang.code}>
-                    {lang.label} ({lang.native})
-                  </option>
-                ))}
-              </optgroup>
-              {cityOptions.length > 0 && (
-                <optgroup label="City Accents">
-                  {cityOptions.map((c) => (
-                    <option key={`city:${c.id}`} value={`city:${c.id}`}>
-                      {c.name} ({c.stateName})
+              <select
+                id="talk-source-lang"
+                aria-label="You speak language or city"
+                value={sourceLang}
+                disabled={Boolean(recordingSlot) || isBusy}
+                onChange={(e) => handleSourceChange(e.target.value)}
+                className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-2 py-1.5 text-xs font-bold text-[#1C2150] sm:max-w-[210px] sm:px-3 sm:text-sm"
+              >
+                <optgroup label="Languages">
+                  {Object.values(LANGUAGES).map((lang) => (
+                    <option key={lang.code} value={lang.code}>
+                      {lang.label} ({lang.native})
                     </option>
                   ))}
                 </optgroup>
-              )}
-            </select>
+                {cityOptions.length > 0 && (
+                  <optgroup label="City Accents">
+                    {cityOptions.map((c) => (
+                      <option key={`city:${c.id}`} value={`city:${c.id}`}>
+                        {c.name} ({c.stateName})
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+              </select>
+            </div>
+
+            <div className="mt-3 min-h-[100px] rounded-[14px] bg-[#4A5596]/40 p-3 sm:mt-5 sm:min-h-[110px] sm:p-4">
+              <p className="break-words text-sm leading-relaxed font-semibold text-[#F4F6FA] sm:text-base">
+                {sourceTextDisplay || 'Tap the coral orb below and speak.'}
+              </p>
+            </div>
           </div>
 
-          <div className="mt-5 min-h-[110px] rounded-[14px] bg-[#4A5596]/40 p-4">
-            <p className="text-base leading-relaxed font-semibold text-[#F4F6FA]">
-              {sourceTextDisplay || 'Tap the coral orb below and speak.'}
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-col items-center gap-3">
+          <div className="mt-4 flex flex-col items-center gap-2 sm:mt-6 sm:gap-3">
             <button
               type="button"
-              disabled={Boolean(recordingSlot && recordingSlot !== 'source') || isBusy}
+              disabled={isBusy}
               onClick={() => handleMicClick('source')}
               aria-label={
                 recordingSlot === 'source'
                   ? `Stop recording ${sourceInfo.label}`
                   : `Speak ${sourceInfo.label}`
               }
-              className={`mic-orb-3d flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#1C2150] text-[#1C2150] disabled:opacity-45 ${
-                recordingSlot === 'source' || (isPlaying && result?.spokenSlot === 'target')
-                  ? 'mic-orb-pulsing'
-                  : ''
+              className={`mic-orb-3d flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#1C2150] text-[#1C2150] disabled:opacity-45 sm:h-24 sm:w-24 ${
+                recordingSlot === 'source' ? 'mic-orb-pulsing' : ''
               }`}
             >
               {recordingSlot === 'source' ? (
-                <Square className="h-8 w-8 fill-current" />
+                <Square className="h-6 w-6 fill-current sm:h-8 sm:w-8" />
               ) : (
-                <Mic className="h-9 w-9" />
+                <Mic className="h-7 w-7 sm:h-9 sm:w-9" />
               )}
             </button>
 
-            <span className="text-sm font-bold text-[#F4F6FA]">
+            <span className="text-center text-xs font-bold text-[#F4F6FA] sm:text-sm">
               {recordingSlot === 'source'
-                ? `Listening ${elapsed}s / ${MAX_RECORDING_SECONDS}s — tap to stop`
-                : `Tap to speak ${sourceInfo.label}`}
+                ? `${elapsed}s / ${MAX_RECORDING_SECONDS}s — tap to stop`
+                : `Speak ${sourceInfo.label}`}
             </span>
-
-            {result && result.spokenSlot === 'target' && result.audioBase64 && (
-              <button
-                type="button"
-                disabled={isPlaying}
-                onClick={() => playAudioBase64(result.audioBase64)}
-                className="accento-btn inline-flex items-center gap-2 border-2 border-[#1C2150] bg-[#F4F6FA] px-4 py-2 text-xs font-bold text-[#1C2150] disabled:opacity-50"
-              >
-                <Volume2 className="h-4 w-4" />
-                <span>{isPlaying ? 'Playing...' : 'Replay audio'}</span>
-              </button>
-            )}
           </div>
         </article>
 
-        {/* Bottom / Speaker 2 Half (Light) */}
-        <article className="accento-panel-soft border-2 border-[#1C2150] bg-[#FFFFFF] p-6 text-[#1C2150]">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wide text-[#1C2150]/70">
-                Speaker 2 · They hear &amp; reply
-              </p>
-              <h2 className="text-2xl font-extrabold text-[#1C2150]">
-                {targetInfo.label}
-              </h2>
-            </div>
+        {/* Right Block: They hear (Light, no second mic) */}
+        <article className="accento-panel-soft flex min-w-0 flex-col justify-between border-2 border-[#1C2150] bg-[#FFFFFF] p-3 text-[#1C2150] sm:p-6">
+          <div>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-[#1C2150]/70 sm:text-xs">
+                  They hear
+                </p>
+                <h2 className="truncate text-lg font-extrabold text-[#1C2150] sm:text-2xl">
+                  {targetInfo.label}
+                </h2>
+              </div>
 
-            <select
-              id="talk-target-lang"
-              aria-label="Speaker 2 language or city"
-              value={targetLang}
-              disabled={Boolean(recordingSlot) || isBusy}
-              onChange={(e) => handleTargetChange(e.target.value)}
-              className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#1C2150] bg-[#F4F6FA] px-3 py-2 text-sm font-bold text-[#1C2150] sm:max-w-[220px]"
-            >
-              <optgroup label="Languages">
-                {Object.values(LANGUAGES).map((lang) => (
-                  <option key={lang.code} value={lang.code}>
-                    {lang.label} ({lang.native})
-                  </option>
-                ))}
-              </optgroup>
-              {cityOptions.length > 0 && (
-                <optgroup label="City Accents">
-                  {cityOptions.map((c) => (
-                    <option key={`city:${c.id}`} value={`city:${c.id}`}>
-                      {c.name} ({c.stateName})
+              <select
+                id="talk-target-lang"
+                aria-label="They hear language or city"
+                value={targetLang}
+                disabled={Boolean(recordingSlot) || isBusy}
+                onChange={(e) => handleTargetChange(e.target.value)}
+                className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#1C2150] bg-[#F4F6FA] px-2 py-1.5 text-xs font-bold text-[#1C2150] sm:max-w-[210px] sm:px-3 sm:text-sm"
+              >
+                <optgroup label="Languages">
+                  {Object.values(LANGUAGES).map((lang) => (
+                    <option key={lang.code} value={lang.code}>
+                      {lang.label} ({lang.native})
                     </option>
                   ))}
                 </optgroup>
-              )}
-            </select>
+                {cityOptions.length > 0 && (
+                  <optgroup label="City Accents">
+                    {cityOptions.map((c) => (
+                      <option key={`city:${c.id}`} value={`city:${c.id}`}>
+                        {c.name} ({c.stateName})
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+              </select>
+            </div>
+
+            <div className="mt-3 min-h-[100px] rounded-[14px] border-2 border-[#1C2150] bg-[#F4F6FA] p-3 sm:mt-5 sm:min-h-[110px] sm:p-4">
+              <p className="break-words text-sm leading-relaxed font-semibold text-[#1C2150] sm:text-base">
+                {targetTextDisplay || 'Translation and audio playback appear here.'}
+              </p>
+            </div>
           </div>
 
-          <div className="mt-5 min-h-[110px] rounded-[14px] border-2 border-[#1C2150] bg-[#F4F6FA] p-4">
-            <p className="text-base leading-relaxed font-semibold text-[#1C2150]">
-              {targetTextDisplay || 'Translation appears here, or tap the orb to reply.'}
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-col items-center gap-3">
+          <div className="mt-4 flex flex-col items-center gap-2 sm:mt-6 sm:gap-3">
             <button
               type="button"
-              disabled={Boolean(recordingSlot && recordingSlot !== 'target') || isBusy}
-              onClick={() => handleMicClick('target')}
-              aria-label={
-                recordingSlot === 'target'
-                  ? `Stop recording ${targetInfo.label}`
-                  : `Speak ${targetInfo.label}`
-              }
-              className={`mic-orb-3d flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#1C2150] text-[#1C2150] disabled:opacity-45 ${
-                recordingSlot === 'target' || (isPlaying && result?.spokenSlot === 'source')
-                  ? 'mic-orb-pulsing'
-                  : ''
-              }`}
+              disabled={!result?.audioBase64 || isPlaying}
+              onClick={() => result?.audioBase64 && playAudioBase64(result.audioBase64)}
+              aria-label="Play translated audio"
+              className="accento-btn inline-flex w-full items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FF5533] px-3 py-2.5 text-xs font-extrabold text-[#1C2150] disabled:opacity-45 sm:w-auto sm:px-6 sm:text-sm"
             >
-              {recordingSlot === 'target' ? (
-                <Square className="h-8 w-8 fill-current" />
-              ) : (
-                <Mic className="h-9 w-9" />
-              )}
+              <Volume2 className="h-4 w-4 shrink-0" />
+              <span>{isPlaying ? 'Playing...' : 'Play audio'}</span>
             </button>
-
-            <span className="text-sm font-bold text-[#1C2150]">
-              {recordingSlot === 'target'
-                ? `Listening ${elapsed}s / ${MAX_RECORDING_SECONDS}s — tap to stop`
-                : `Tap to speak ${targetInfo.label}`}
+            <span className="text-center text-xs font-semibold text-[#1C2150]/75">
+              {result?.audioBase64
+                ? isPlaying
+                  ? 'Playing translated voice'
+                  : 'Tap to replay'
+                : `Output in ${targetInfo.label}`}
             </span>
-
-            {result && result.spokenSlot === 'source' && result.audioBase64 && (
-              <button
-                type="button"
-                disabled={isPlaying}
-                onClick={() => playAudioBase64(result.audioBase64)}
-                className="accento-btn inline-flex items-center gap-2 border-2 border-[#1C2150] bg-[#FF5533] px-4 py-2 text-xs font-bold text-[#1C2150] disabled:opacity-50"
-              >
-                <Volume2 className="h-4 w-4" />
-                <span>{isPlaying ? 'Playing...' : 'Replay audio'}</span>
-              </button>
-            )}
           </div>
         </article>
       </div>
