@@ -10,6 +10,10 @@ import {
   Headphones,
   RotateCcw,
   RotateCw,
+  Pause,
+  Play as PlayIcon,
+  Mic,
+  Square,
 } from 'lucide-react';
 import {
   getLocations,
@@ -17,11 +21,13 @@ import {
   DEFAULT_VOICE_OPTIONS,
   generateCityStyle,
   speakText,
+  transcribeAudio,
   getApprovedContributions,
 } from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
 
 const MAX_CHARS = 1000;
+const MAX_RECORDING_SECONDS = 20;
 
 const GLOBE_ITEMS = [
   { id: 'bhopal', label: 'भोपाल', lat: 12, lon: 0, isCity: true },
@@ -64,64 +70,232 @@ function sortActiveFirst(items) {
   });
 }
 
+function projectPoint(latDeg, lonDeg, yawRad, pitchRad, radius) {
+  const latR = (latDeg * Math.PI) / 180;
+  const lonR = (lonDeg * Math.PI) / 180 + yawRad;
+  const x = radius * Math.cos(latR) * Math.sin(lonR);
+  const y0 = -radius * Math.sin(latR);
+  const z0 = radius * Math.cos(latR) * Math.cos(lonR);
+  const y = y0 * Math.cos(pitchRad) - z0 * Math.sin(pitchRad);
+  const z = y0 * Math.sin(pitchRad) + z0 * Math.cos(pitchRad);
+  return { x, y, z };
+}
+
+function buildSplitPaths(points) {
+  let front = '';
+  let back = '';
+  let prev = null;
+  for (const pt of points) {
+    const isFront = pt.z >= 0;
+    const cmd =
+      prev && (prev.z >= 0) === isFront
+        ? `L ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`
+        : `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
+    if (isFront) front += (front ? ' ' : '') + cmd;
+    else back += (back ? ' ' : '') + cmd;
+    prev = pt;
+  }
+  return { front, back };
+}
+
+function buildGlobeGrid(yawRad, pitchRad, radius = 146) {
+  const parallels = [-58, -28, 0, 28, 58].map((lat) => {
+    const pts = [];
+    for (let lon = 0; lon <= 360; lon += 10) {
+      pts.push(projectPoint(lat, lon, yawRad, pitchRad, radius));
+    }
+    return { lat, isEquator: lat === 0, ...buildSplitPaths(pts) };
+  });
+
+  const meridians = [0, 30, 60, 90, 120, 150].map((lon) => {
+    const pts = [];
+    for (let a = 0; a <= 360; a += 10) {
+      const lat = a <= 180 ? -90 + a : 270 - a;
+      const effLon = a <= 180 ? lon : lon + 180;
+      pts.push(projectPoint(lat, effLon, yawRad, pitchRad, radius));
+    }
+    return { lon, ...buildSplitPaths(pts) };
+  });
+
+  const equatorNodes = [0, 60, 120, 180, 240, 300].map((lon) => ({
+    lon,
+    ...projectPoint(0, lon, yawRad, pitchRad, radius),
+  }));
+
+  return { parallels, meridians, equatorNodes };
+}
+
+function normalizeAngleDelta(target, current) {
+  let diff = ((target - current + 180) % 360 + 360) % 360 - 180;
+  return current + diff;
+}
+
 function VoiceGlobe({ selectedCityId, onSelectCityId }) {
   const [yaw, setYaw] = useState(14);
-  const [pitch, setPitch] = useState(-8);
-  const dragRef = useRef({ active: false, x: 0, y: 0, yaw: 14, pitch: -8 });
+  const [pitch, setPitch] = useState(-10);
+  const [isAutoSpinning, setIsAutoSpinning] = useState(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  const yawRef = useRef(14);
+  const pitchRef = useRef(-10);
+  const targetRef = useRef(null);
+  const velocityRef = useRef(0);
+  const pauseUntilRef = useRef(0);
+  const hoverRef = useRef(false);
+  const dragRef = useRef({
+    active: false,
+    x: 0,
+    y: 0,
+    lastX: 0,
+    lastTime: 0,
+    yaw: 14,
+    pitch: -10,
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setPrefersReducedMotion(mq.matches);
+    update();
+    mq.addEventListener?.('change', update);
+    return () => mq.removeEventListener?.('change', update);
+  }, []);
+
+  useEffect(() => {
+    let rafId = 0;
+    let lastTs = performance.now();
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+
+      if (!dragRef.current.active) {
+        let changed = false;
+
+        if (targetRef.current) {
+          const factor = prefersReducedMotion ? 1 : Math.min(1, dt * 8.5);
+          const nextYaw = yawRef.current + (targetRef.current.yaw - yawRef.current) * factor;
+          const nextPitch = pitchRef.current + (targetRef.current.pitch - pitchRef.current) * factor;
+          yawRef.current = nextYaw;
+          pitchRef.current = nextPitch;
+          changed = true;
+
+          if (
+            Math.abs(targetRef.current.yaw - nextYaw) < 0.25 &&
+            Math.abs(targetRef.current.pitch - nextPitch) < 0.25
+          ) {
+            yawRef.current = targetRef.current.yaw;
+            pitchRef.current = targetRef.current.pitch;
+            targetRef.current = null;
+          }
+        } else if (Math.abs(velocityRef.current) > 0.4) {
+          yawRef.current += velocityRef.current * dt;
+          velocityRef.current *= Math.pow(0.06, dt);
+          changed = true;
+        } else if (
+          isAutoSpinning &&
+          !prefersReducedMotion &&
+          !hoverRef.current &&
+          now >= pauseUntilRef.current
+        ) {
+          yawRef.current += 16 * dt;
+          changed = true;
+        }
+
+        if (changed) {
+          setYaw(yawRef.current);
+          setPitch(pitchRef.current);
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isAutoSpinning, prefersReducedMotion]);
 
   function handlePointerDown(e) {
     if (e.target.closest('button')) return;
+    targetRef.current = null;
+    velocityRef.current = 0;
     dragRef.current = {
       active: true,
       x: e.clientX,
       y: e.clientY,
-      yaw,
-      pitch,
+      lastX: e.clientX,
+      lastTime: performance.now(),
+      yaw: yawRef.current,
+      pitch: pitchRef.current,
     };
     e.currentTarget.setPointerCapture?.(e.pointerId);
   }
 
   function handlePointerMove(e) {
     if (!dragRef.current.active) return;
+    const now = performance.now();
     const dx = e.clientX - dragRef.current.x;
     const dy = e.clientY - dragRef.current.y;
-    setYaw(dragRef.current.yaw + dx * 0.45);
-    setPitch(Math.max(-45, Math.min(45, dragRef.current.pitch - dy * 0.35)));
+    const stepDt = Math.max(0.008, (now - dragRef.current.lastTime) / 1000);
+    const stepDx = e.clientX - dragRef.current.lastX;
+
+    velocityRef.current = Math.max(-220, Math.min(220, (stepDx * 0.45) / stepDt));
+    dragRef.current.lastX = e.clientX;
+    dragRef.current.lastTime = now;
+
+    const nextYaw = dragRef.current.yaw + dx * 0.45;
+    const nextPitch = Math.max(-42, Math.min(42, dragRef.current.pitch - dy * 0.35));
+    yawRef.current = nextYaw;
+    pitchRef.current = nextPitch;
+    setYaw(nextYaw);
+    setPitch(nextPitch);
   }
 
   function handlePointerUp() {
+    if (!dragRef.current.active) return;
     dragRef.current.active = false;
+    pauseUntilRef.current = performance.now() + 900;
   }
 
+  function rotateBy(delta) {
+    const baseYaw = targetRef.current ? targetRef.current.yaw : yawRef.current;
+    const basePitch = targetRef.current ? targetRef.current.pitch : pitchRef.current;
+    targetRef.current = { yaw: baseYaw + delta, pitch: basePitch };
+    velocityRef.current = 0;
+    pauseUntilRef.current = performance.now() + 2400;
+  }
+
+  useEffect(() => {
+    if (!selectedCityId) return;
+    const item = GLOBE_ITEMS.find((entry) => entry.isCity && entry.id === selectedCityId);
+    if (!item) return;
+    const goalYaw = normalizeAngleDelta(-item.lon, yawRef.current);
+    targetRef.current = {
+      yaw: goalYaw,
+      pitch: Math.max(-30, Math.min(30, -item.lat * 0.45)),
+    };
+    velocityRef.current = 0;
+    pauseUntilRef.current = performance.now() + 3000;
+  }, [selectedCityId]);
+
   function handleSelectGlobeCity(item) {
-    // Rotate clicked city to the front (lon + yaw = 0)
-    setYaw(-item.lon);
-    setPitch(-item.lat * 0.5);
     onSelectCityId(item.id);
   }
 
-  const radius = 116;
+  const radius = 114;
   const yawRad = (yaw * Math.PI) / 180;
   const pitchRad = (pitch * Math.PI) / 180;
+  const { parallels, meridians, equatorNodes } = buildGlobeGrid(yawRad, pitchRad);
 
   const projected = GLOBE_ITEMS.map((item) => {
-    const latR = (item.lat * Math.PI) / 180;
-    const lonR = (item.lon * Math.PI) / 180 + yawRad;
-
-    const x0 = radius * Math.cos(latR) * Math.sin(lonR);
-    const y0 = -radius * Math.sin(latR);
-    const z0 = radius * Math.cos(latR) * Math.cos(lonR);
-
-    const y = y0 * Math.cos(pitchRad) - z0 * Math.sin(pitchRad);
-    const z = y0 * Math.sin(pitchRad) + z0 * Math.cos(pitchRad);
-
+    const { x, y, z } = projectPoint(item.lat, item.lon, yawRad, pitchRad, radius);
     const depth = (z + radius) / (2 * radius); // 0 (back) .. 1 (front)
-    const scale = 0.65 + depth * 0.45;
-    const opacity = 0.25 + depth * 0.75;
+    const scale = 0.62 + depth * 0.46;
+    const opacity = 0.24 + depth * 0.76;
 
     return {
       ...item,
-      x: x0,
+      x,
       y,
       z,
       scale,
@@ -131,69 +305,189 @@ function VoiceGlobe({ selectedCityId, onSelectCityId }) {
 
   return (
     <div className="flex flex-col items-center">
-      <div
-        role="region"
-        aria-label="Interactive voice globe"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        className="voice-globe-sphere relative cursor-grab overflow-hidden active:cursor-grabbing"
-      >
-        {projected.map((item) => {
-          const isSelected = item.isCity && item.id === selectedCityId;
-          const style = {
-            transform: `translate(-50%, -50%) translate(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px) scale(${item.scale.toFixed(2)})`,
-            left: '50%',
-            top: '50%',
-            opacity: item.z < -20 ? item.opacity * 0.7 : item.opacity,
-            zIndex: Math.round(item.z + 200),
-          };
+      <div className="relative rounded-full border-2 border-[#1C2150]/25 p-2">
+        <div
+          role="region"
+          aria-label="Interactive revolving voice globe"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onMouseEnter={() => {
+            hoverRef.current = true;
+          }}
+          onMouseLeave={() => {
+            hoverRef.current = false;
+          }}
+          className="voice-globe-sphere relative cursor-grab overflow-hidden active:cursor-grabbing"
+        >
+          {/* 3D Latitude & Longitude Wireframe */}
+          <svg
+            viewBox="-150 -150 300 300"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          >
+            {/* Subtle specular rim highlight */}
+            <path
+              d="M -105 -88 A 136 136 0 0 1 32 -134"
+              fill="none"
+              stroke="#F4F6FA"
+              strokeOpacity="0.26"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <circle
+              cx="0"
+              cy="0"
+              r="146"
+              fill="none"
+              stroke="#8B93B8"
+              strokeOpacity="0.28"
+              strokeWidth="1.2"
+            />
 
-          if (item.isCity) {
+            {/* Back wireframe lines */}
+            {meridians.map((m) =>
+              m.back ? (
+                <path
+                  key={`mb-${m.lon}`}
+                  d={m.back}
+                  fill="none"
+                  stroke="#8B93B8"
+                  strokeOpacity="0.16"
+                  strokeWidth="1"
+                />
+              ) : null
+            )}
+            {parallels.map((p) =>
+              p.back ? (
+                <path
+                  key={`pb-${p.lat}`}
+                  d={p.back}
+                  fill="none"
+                  stroke={p.isEquator ? '#FF5533' : '#8B93B8'}
+                  strokeOpacity={p.isEquator ? '0.2' : '0.16'}
+                  strokeWidth={p.isEquator ? '1.3' : '1'}
+                />
+              ) : null
+            )}
+
+            {/* Front wireframe lines */}
+            {meridians.map((m) =>
+              m.front ? (
+                <path
+                  key={`mf-${m.lon}`}
+                  d={m.front}
+                  fill="none"
+                  stroke="#8B93B8"
+                  strokeOpacity="0.45"
+                  strokeWidth="1.15"
+                />
+              ) : null
+            )}
+            {parallels.map((p) =>
+              p.front ? (
+                <path
+                  key={`pf-${p.lat}`}
+                  d={p.front}
+                  fill="none"
+                  stroke={p.isEquator ? '#FF5533' : '#8B93B8'}
+                  strokeOpacity={p.isEquator ? '0.55' : '0.42'}
+                  strokeWidth={p.isEquator ? '1.6' : '1.15'}
+                />
+              ) : null
+            )}
+
+            {/* Orbiting equator nodes */}
+            {equatorNodes.map((n) => (
+              <circle
+                key={`en-${n.lon}`}
+                cx={n.x}
+                cy={n.y}
+                r={n.z >= 0 ? 3 : 2}
+                fill={n.z >= 0 ? '#FF5533' : '#8B93B8'}
+                fillOpacity={n.z >= 0 ? 0.9 : 0.35}
+              />
+            ))}
+          </svg>
+
+          {projected.map((item) => {
+            const isSelected = item.isCity && item.id === selectedCityId;
+            const style = {
+              left: `${(50 + (item.x / 150) * 50).toFixed(2)}%`,
+              top: `${(50 + (item.y / 150) * 50).toFixed(2)}%`,
+              transform: `translate(-50%, -50%) scale(${item.scale.toFixed(2)})`,
+              opacity: item.z < -20 ? item.opacity * 0.72 : item.opacity,
+              zIndex: Math.round(item.z + 200),
+            };
+
+            if (item.isCity) {
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelectGlobeCity(item)}
+                  style={style}
+                  className={`absolute inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-sm font-bold whitespace-nowrap transition-colors ${
+                    isSelected
+                      ? 'border-[#1C2150] bg-[#FF5533] text-[#1C2150]'
+                      : 'border-[#8B93B8]/50 bg-[#1C2150]/90 text-[#F4F6FA] hover:border-[#1C2150] hover:bg-[#FF5533] hover:text-[#1C2150]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 rounded-full ${
+                      isSelected ? 'bg-[#1C2150]' : 'bg-[#FF5533]'
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </button>
+              );
+            }
+
             return (
-              <button
+              <span
                 key={item.id}
-                type="button"
-                onClick={() => handleSelectGlobeCity(item)}
+                aria-hidden="true"
                 style={style}
-                className={`absolute rounded-full px-3.5 py-1 text-sm font-bold whitespace-nowrap transition-colors ${
-                  isSelected
-                    ? 'bg-[#FF5533] text-[#1C2150]'
-                    : 'bg-[#4A5596]/85 text-[#F4F6FA] hover:bg-[#FF5533] hover:text-[#1C2150]'
-                }`}
+                className="pointer-events-none absolute font-bold text-[#F4F6FA]"
               >
                 {item.label}
-              </button>
+              </span>
             );
-          }
-
-          return (
-            <span
-              key={item.id}
-              aria-hidden="true"
-              style={style}
-              className="pointer-events-none absolute font-bold text-[#F4F6FA]"
-            >
-              {item.label}
-            </span>
-          );
-        })}
+          })}
+        </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
         <button
           type="button"
-          onClick={() => setYaw((y) => y - 35)}
+          onClick={() => rotateBy(-45)}
           aria-label="Turn globe left"
           className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#1C2150]"
         >
           <RotateCcw className="h-4 w-4" />
           <span>Turn left</span>
         </button>
+        {!prefersReducedMotion && (
+          <button
+            type="button"
+            onClick={() => setIsAutoSpinning((prev) => !prev)}
+            aria-label={isAutoSpinning ? 'Pause globe rotation' : 'Spin globe'}
+            aria-pressed={isAutoSpinning}
+            className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FF5533] px-3.5 py-2 text-sm font-bold text-[#1C2150]"
+          >
+            {isAutoSpinning ? (
+              <Pause className="h-4 w-4" />
+            ) : (
+              <PlayIcon className="h-4 w-4 fill-current" />
+            )}
+            <span>{isAutoSpinning ? 'Pause' : 'Spin'}</span>
+          </button>
+        )}
         <button
           type="button"
-          onClick={() => setYaw((y) => y + 35)}
+          onClick={() => rotateBy(45)}
           aria-label="Turn globe right"
           className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#1C2150]"
         >
@@ -227,9 +521,17 @@ export default function CityStylesTab() {
   const [result, setResult] = useState(null);
   const [approvedClips, setApprovedClips] = useState([]);
   const [localPlayingUrl, setLocalPlayingUrl] = useState('');
+  const [isRecording, setIsRecording] = useState(false);
+  const [recordingElapsed, setRecordingElapsed] = useState(0);
+  const [isTranscribing, setIsTranscribing] = useState(false);
 
   const audioRef = useRef(null);
   const composerRef = useRef(null);
+  const mediaRecorderRef = useRef(null);
+  const streamRef = useRef(null);
+  const chunksRef = useRef([]);
+  const timerRef = useRef(null);
+  const cancelledRef = useRef(false);
 
   async function loadLocations() {
     setLocationsLoading(true);
@@ -250,9 +552,44 @@ export default function CityStylesTab() {
     getVoices()
       .then((data) => setVoiceOptions(data?.voices || []))
       .catch(() => setVoiceOptions([]));
+
+    return () => {
+      cancelActiveRecording();
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+    };
   }, []);
 
+  function cleanupRecorder() {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+  }
+
+  function cancelActiveRecording() {
+    cancelledRef.current = true;
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    const recorder = mediaRecorderRef.current;
+    if (recorder && recorder.state !== 'inactive') {
+      recorder.stop();
+    } else {
+      cleanupRecorder();
+      setIsRecording(false);
+      setRecordingElapsed(0);
+    }
+  }
+
   function resetComposer() {
+    cancelActiveRecording();
     setText('');
     setResult(null);
     setError('');
@@ -319,6 +656,134 @@ export default function CityStylesTab() {
       setLocalPlayingUrl('');
       setError('Could not play this local speaker recording.');
     });
+  }
+
+  async function processVoiceInput(blob) {
+    if (!blob || blob.size === 0) {
+      setError('No audio recorded. Please speak into your mic and try again.');
+      return;
+    }
+    setIsTranscribing(true);
+    setError('');
+    setNotice('');
+    try {
+      const data = await transcribeAudio({
+        audioFile: blob,
+        language_code: 'hi-IN',
+      });
+      const spoken = (data?.text || '').trim();
+      if (!spoken) {
+        throw new Error('Could not hear any speech. Please try again.');
+      }
+      setText((prev) => {
+        const trimmed = prev.trim();
+        const combined = trimmed ? `${trimmed} ${spoken}` : spoken;
+        return combined.slice(0, MAX_CHARS);
+      });
+    } catch (err) {
+      setError(err.message || 'Voice transcription failed. Please try again.');
+    } finally {
+      setIsTranscribing(false);
+    }
+  }
+
+  function stopVoiceInput() {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    const recorder = mediaRecorderRef.current;
+    if (recorder && recorder.state !== 'inactive') {
+      recorder.stop();
+      return;
+    }
+    setIsRecording(false);
+    setRecordingElapsed(0);
+    cleanupRecorder();
+  }
+
+  async function startVoiceInput() {
+    setError('');
+    setNotice('');
+    setRecordingElapsed(0);
+    cancelledRef.current = false;
+    chunksRef.current = [];
+
+    if (
+      typeof navigator === 'undefined' ||
+      !navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia ||
+      typeof MediaRecorder === 'undefined'
+    ) {
+      setError(
+        'Microphone recording is not supported in this browser. Try Chrome or Safari.'
+      );
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+
+      const recorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = recorder;
+
+      recorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) {
+          chunksRef.current.push(event.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        const mimeType = recorder.mimeType || 'audio/webm';
+        const blob = new Blob(chunksRef.current, { type: mimeType });
+        chunksRef.current = [];
+        mediaRecorderRef.current = null;
+        setIsRecording(false);
+        setRecordingElapsed(0);
+        cleanupRecorder();
+        if (!cancelledRef.current) {
+          processVoiceInput(blob);
+        }
+      };
+
+      recorder.onerror = () => {
+        mediaRecorderRef.current = null;
+        setIsRecording(false);
+        setRecordingElapsed(0);
+        cleanupRecorder();
+        setError('Recording error occurred. Please check microphone permissions.');
+      };
+
+      recorder.start();
+      setIsRecording(true);
+
+      timerRef.current = setInterval(() => {
+        setRecordingElapsed((prev) => {
+          const next = prev + 1;
+          if (next >= MAX_RECORDING_SECONDS) {
+            stopVoiceInput();
+            return MAX_RECORDING_SECONDS;
+          }
+          return next;
+        });
+      }, 1000);
+    } catch {
+      cleanupRecorder();
+      setIsRecording(false);
+      setRecordingElapsed(0);
+      setError(
+        'Microphone permission denied. Allow microphone access to use voice input.'
+      );
+    }
+  }
+
+  function handleVoiceMicClick() {
+    if (isRecording) {
+      stopVoiceInput();
+      return;
+    }
+    startVoiceInput();
   }
 
   async function handleConvert() {
@@ -508,7 +973,7 @@ export default function CityStylesTab() {
                 htmlFor="city-style-input"
                 className="text-sm font-bold text-[#F4F6FA]"
               >
-                Type your sentence
+                Type or speak your sentence
               </label>
               <span className="text-xs font-semibold tabular-nums text-[#F4F6FA]/80">
                 {text.length} / {MAX_CHARS}
@@ -527,6 +992,38 @@ export default function CityStylesTab() {
               placeholder="उदाहरण: आज शाम को चाय पीने चलें?"
               className="mt-2 w-full resize-none rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-4 py-3 text-base text-[#1C2150] placeholder:text-[#8B93B8] focus:border-[#FF5533] focus:outline-none"
             />
+
+            {/* Voice input mic */}
+            <div className="mt-3">
+              <button
+                type="button"
+                disabled={isConverting || isSpeaking || isTranscribing}
+                onClick={handleVoiceMicClick}
+                aria-label={
+                  isRecording
+                    ? 'Stop voice recording'
+                    : 'Record voice input for city style'
+                }
+                aria-pressed={isRecording}
+                className={`accento-btn inline-flex w-full items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FF5533] px-4 py-2 text-xs font-extrabold text-[#1C2150] disabled:opacity-50 sm:w-auto sm:text-sm ${
+                  isRecording ? 'mic-orb-pulsing' : ''
+                }`}
+              >
+                {isRecording ? (
+                  <>
+                    <Square className="h-4 w-4 fill-current" />
+                    <span>
+                      Stop ({recordingElapsed}s / {MAX_RECORDING_SECONDS}s)
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Mic className="h-4 w-4" />
+                    <span>{isTranscribing ? 'Transcribing...' : 'Voice input'}</span>
+                  </>
+                )}
+              </button>
+            </div>
 
             {/* Voice Gender & Change Voice */}
             <div className="mt-3 space-y-2 rounded-[14px] bg-[#4A5596]/45 p-3">
@@ -584,7 +1081,7 @@ export default function CityStylesTab() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <button
                 type="button"
-                disabled={isConverting || isSpeaking}
+                disabled={isConverting || isSpeaking || isRecording || isTranscribing}
                 onClick={handleConvert}
                 className="accento-btn inline-flex items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FF5533] px-4 py-2.5 text-sm font-extrabold text-[#1C2150] disabled:opacity-50"
               >
@@ -594,7 +1091,7 @@ export default function CityStylesTab() {
 
               <button
                 type="button"
-                disabled={isConverting || isSpeaking}
+                disabled={isConverting || isSpeaking || isRecording || isTranscribing}
                 onClick={handleListen}
                 className="accento-btn inline-flex items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#F4F6FA] px-4 py-2.5 text-sm font-extrabold text-[#1C2150] disabled:opacity-50"
               >
@@ -647,6 +1144,9 @@ export default function CityStylesTab() {
 
           {/* Right Column: Loading / Error / Result Panel */}
           <div className="space-y-4">
+            {isTranscribing && (
+              <LoadingBanner message="Transcribing your speech..." />
+            )}
             {isConverting && (
               <LoadingBanner message={`Converting to ${selectedCity.name} style...`} />
             )}

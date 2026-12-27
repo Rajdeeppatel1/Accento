@@ -18,6 +18,9 @@ import httpx
 from prompts import build_style_system_prompt, build_style_user_message
 
 MAX_TTS_CACHE_ITEMS = 128
+FLUENT_PACE_OFFSET = 0.20
+MIN_FLUENT_PACE = 1.10
+MAX_FLUENT_TEMPERATURE = 0.72
 
 # bulbul:v4-flash persona IDs follow <name>_<lang>_<style>
 DEFAULT_SPEAKERS = {
@@ -757,7 +760,7 @@ class SarvamService:
             "system_instruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"role": "user", "parts": [{"text": user_message}]}],
             "generationConfig": {
-                "temperature": 0.4,
+                "temperature": 0.3,
                 "responseMimeType": "application/json",
             },
         }
@@ -798,7 +801,7 @@ class SarvamService:
                             {"role": "system", "content": system_prompt},
                             {"role": "user", "content": user_message},
                         ],
-                        "temperature": 0.4,
+                        "temperature": 0.3,
                     },
                 )
             if resp.status_code in (400, 401, 403):
@@ -813,8 +816,18 @@ class SarvamService:
 
     def _preprocess_city_text(self, text: str, style_id: str) -> str:
         if style_id == "bhopal":
-            text = re.sub(r"\bmother\s*fucker\b|मादरचोद", "माकड़ा", text, flags=re.IGNORECASE)
-            text = re.sub(r"\bbh?ee?n\s*chod\b|बहनचोद|भेनचोद|भेंचोद", "भेंकड़ा", text, flags=re.IGNORECASE)
+            text = re.sub(
+                r"\bmother\s*fucker\b|\bmadar\s*chod\b|मादरचोद",
+                "माकड़ा",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\bbh?ee?n\s*chod\b|बहनचोद|भेनचोद|भेंचोद",
+                "भेंकड़ा",
+                text,
+                flags=re.IGNORECASE,
+            )
         return text
 
     def generate_city_style(
@@ -849,7 +862,7 @@ class SarvamService:
                 response = client.chat.completions(
                     model="sarvam-105b-conversations",
                     messages=messages,
-                    temperature=0.4,
+                    temperature=0.3,
                     max_tokens=4000,
                 )
                 content = response.choices[0].message.content or ""
@@ -875,7 +888,7 @@ class SarvamService:
         voice_gender: str | None = None,
         voice_id: str | None = None,
     ) -> str:
-        payload = f"{language_code}|{style_id or ''}|{voice_gender or ''}|{voice_id or ''}|{text.strip()}"
+        payload = f"v2|{language_code}|{style_id or ''}|{voice_gender or ''}|{voice_id or ''}|{text.strip()}"
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     def _put_cache(self, key: str, audio_base64: str) -> None:
@@ -911,18 +924,22 @@ class SarvamService:
         )
 
         def _call(use_speaker: str | None):
+            base_pace = active_profile.get("pace", 1.0)
+            fluent_pace = round(min(2.0, max(MIN_FLUENT_PACE, base_pace + FLUENT_PACE_OFFSET)), 2)
+            base_temp = active_profile.get("temperature", 0.65)
+            fluent_temp = round(min(MAX_FLUENT_TEMPERATURE, max(0.01, base_temp)), 2)
+
             kwargs: dict[str, Any] = {
                 "text": text,
                 "language_code": language_code,
                 "model": "bulbul:v4-flash",
                 "output_audio_codec": "mp3",
+                "pace": fluent_pace,
+                "temperature": fluent_temp,
+                "enable_preprocessing": True,
             }
             if "pitch" in active_profile:
                 kwargs["pitch"] = active_profile["pitch"]
-            if "pace" in active_profile:
-                kwargs["pace"] = active_profile["pace"]
-            if "temperature" in active_profile:
-                kwargs["temperature"] = active_profile["temperature"]
             if use_speaker:
                 kwargs["speaker"] = use_speaker
             return client.text_to_speech.convert(**kwargs)
@@ -977,13 +994,16 @@ class SarvamService:
     ) -> dict[str, str]:
         client = self._get_client()
         try:
-            response = client.text.translate(
-                input=text,
-                source_language_code=source,
-                target_language_code=target,
-                model="mayura:v1",
-                mode="modern-colloquial",
-            )
+            kwargs: dict[str, Any] = {
+                "input": text,
+                "source_language_code": source,
+                "target_language_code": target,
+                "model": "mayura:v1",
+                "mode": "modern-colloquial",
+            }
+            if target != "en-IN":
+                kwargs["output_script"] = "spoken-form-in-native"
+            response = client.text.translate(**kwargs)
             translated = getattr(response, "translated_text", "") or ""
             return {"translated_text": translated.strip()}
         except Exception as exc:

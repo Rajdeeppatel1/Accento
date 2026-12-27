@@ -3,15 +3,14 @@
     "city": "Bhopal",
     "state": "Madhya Pradesh",
     "verified": false,
-    "tone": "Warm, unhurried, expressive Old Bhopal storytelling Hindi ('सुकून से' cadence) — relaxed brotherly delivery with -रिये/-रई verb endings and friendly Bhopali expressions.",
+    "tone": "Warm, unhurried, expressive Old Bhopal everyday Hindi ('सुकून से' cadence) — relaxed delivery with -रिये/-रई verb endings and natural Bhopali phrasing. Never add 'अमाँ ख़ाँ' or forced catchphrases to sentences; only use a greeting/address if the original sentence addresses someone.",
     "expressions": [
       { "phrase": "साब", "note": "Warm, respectful Bhopali address (sir / buddy)" },
       { "phrase": "भाईजान", "note": "Friendly, brotherly address" },
       { "phrase": "उस्ताद", "note": "Classic Bhopali friendly address for a buddy or guy" },
       { "phrase": "अपन", "note": "Casual, brotherly way of saying I / we instead of main/hum" },
-      { "phrase": "अमाँ ख़ाँ", "note": "Warm, friendly Bhopali way to say hey dude / man" },
-      { "phrase": "माकड़ा", "note": "Playful, affectionate Bhopali slang among close friends" },
-      { "phrase": "भेंकड़ा", "note": "Casual, playful Bhopali slang among close friends" },
+      { "phrase": "माकड़ा", "note": "Bhopali slang equivalent used ONLY when translating strong swear/cuss banter" },
+      { "phrase": "भेंकड़ा", "note": "Bhopali slang equivalent used ONLY when translating strong swear/cuss banter" },
       { "phrase": "अरे भिया", "note": "Friendly, casual way to address someone" },
       { "phrase": "बोल रिए / कर रिये हैं", "note": "Relaxed Bhopali verb cadence" },
       { "phrase": "सुकून से", "note": "Unhurriedly, peacefully, without rush" },
@@ -28,11 +27,17 @@
     "city": "Indore",
     "state": "Madhya Pradesh",
     "verified": false,
-    "tone": "Friendly, welcoming everyday Hindi with light Malwi warmth.",
+    "tone": "Warm, cheerful, street-smart Indori conversational Hindi with Malwi touch — uses भिया, बंटाई, खटाक, भौकाल, एक नंबर, मस्ती में, हौ, and friendly Malwa rhythm.",
     "expressions": [
-      { "phrase": "भिया", "note": "Classic friendly Indori way to say brother/friend" },
-      { "phrase": "अरे भिया", "note": "Warm greeting to a friend" },
-      { "phrase": "बढ़िया", "note": "Great, nice" }
+      { "phrase": "भिया", "note": "Classic friendly Indori way to say brother / buddy" },
+      { "phrase": "अरे भिया", "note": "Warm Indori greeting to a friend" },
+      { "phrase": "एक नंबर", "note": "Top class / awesome / best" },
+      { "phrase": "हौ", "note": "Yes / alright (Malwi affirmative)" },
+      { "phrase": "कईं हाल चाल", "note": "What's up / how are things?" },
+      { "phrase": "बकलोली मत कर", "note": "Don't talk nonsense / stop messing around" },
+      { "phrase": "लोचा हो गया", "note": "There's a mess / trouble happened" },
+      { "phrase": "पोहा-जलेबी", "note": "Iconic Indori morning snack" },
+      { "phrase": "जमा के", "note": "Properly / wholeheartedly / full-on" }
     ]
   },
   "sagar": {
@@ -83,22 +88,30 @@
     "city": "Lucknow",
     "state": "Uttar Pradesh",
     "verified": false,
-    "tone": "Polite, courteous, unhurried Hindi with respectful phrasing.",
+    "tone": "Polite, Urdu-touched, unhurried Lucknowi conversational Hindi — uses हम instead of मैं, जनाब, अरे मियाँ, तशरीफ़, फ़रमाइए, ग़ज़ब, and graceful tehzeeb rhythm.",
     "expressions": [
       { "phrase": "जनाब", "note": "Polite, respectful form of address" },
+      { "phrase": "हम", "note": "Polite Lucknowi way of saying I instead of मैं" },
+      { "phrase": "अरे मियाँ", "note": "Friendly, warm Lucknowi address among peers" },
+      { "phrase": "फ़रमाइए", "note": "Courteous way to ask what you want to say / order" },
       { "phrase": "तशरीफ़", "note": "Courteous word used when inviting someone to sit or visit" },
       { "phrase": "चला जाए", "note": "Polite, inclusive way to suggest going" },
-      { "phrase": "मेहरबानी", "note": "Kindness, thank you" }
+      { "phrase": "भौकाल", "note": "Swagger / impressive vibe" },
+      { "phrase": "ग़ज़ब", "note": "Amazing / awesome" }
     ]
   },
   "kanpur": {
     "city": "Kanpur",
     "state": "Uttar Pradesh",
     "verified": false,
-    "tone": "Direct, lively, friendly conversational Hindi.",
+    "tone": "Direct, witty, street-smart Kanpuriya Hindi — uses गुरु, का बे, कतई, भौकाल, बवाल, हड़बड़ाओ मत, और बताओ बे.",
     "expressions": [
       { "phrase": "गुरु", "note": "Warm, playful address among friends" },
       { "phrase": "अरे गुरु", "note": "Friendly opener" },
+      { "phrase": "का बे", "note": "Casual, direct Kanpuriya 'hey what's up'" },
+      { "phrase": "कतई ज़हर / बवाल", "note": "Totally awesome / mind-blowing" },
+      { "phrase": "भौकाल", "note": "Swag / bossy style / clout" },
+      { "phrase": "टेंटर / लोचा", "note": "Problem / mess / hassle" },
       { "phrase": "सही बात", "note": "Right, fair point" }
     ]
   },
@@ -106,22 +119,30 @@
     "city": "Varanasi",
     "state": "Uttar Pradesh",
     "verified": false,
-    "tone": "Warm, hospitable everyday Hindi with light Banarasi rhythm.",
+    "tone": "Warm, witty, carefree Banarasi conversational Hindi with Bhojpuri touch — uses का गुरु, का हाल बा, मस्त बा, ग़दर, लल्लनटॉप, बा/हौ, and relaxed ghat cadence.",
     "expressions": [
       { "phrase": "का गुरु", "note": "Friendly Banarasi greeting" },
+      { "phrase": "का हाल बा", "note": "How are you?" },
+      { "phrase": "लल्लनटॉप", "note": "Top-notch / first class" },
+      { "phrase": "ग़दर", "note": "Awesome / crazy good" },
       { "phrase": "सांझ", "note": "Evening" },
-      { "phrase": "बढ़िया बा", "note": "It is good / going well" }
+      { "phrase": "बढ़िया बा", "note": "It is good / going well" },
+      { "phrase": "मस्त रहो गुरु", "note": "Stay chill / enjoy" }
     ]
   },
   "patna": {
     "city": "Patna",
     "state": "Bihar",
     "verified": false,
-    "tone": "Warm, respectful, grounded conversational Hindi.",
+    "tone": "Warm, sharp, expressive Patna Hindi with Magahi touch — uses हम/हमार, का हाल बा, ठीक बा, बुझाया, ग़ज़ब, काहे, बकलोली, and grounded Patna cadence.",
     "expressions": [
       { "phrase": "अरे भाई", "note": "Friendly address" },
-      { "phrase": "चलल जाए का", "note": "Warm, inclusive way to ask shall we go" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" }
+      { "phrase": "का हाल बा / हौ", "note": "How are you?" },
+      { "phrase": "बुझाया", "note": "Understood / got it?" },
+      { "phrase": "चलल जाए का", "note": "Warm way to ask shall we go" },
+      { "phrase": "ठीक बा", "note": "It is fine / alright" },
+      { "phrase": "काहे", "note": "Why" },
+      { "phrase": "कमाल कर दिए", "note": "Did something amazing" }
     ]
   },
   "bhojpur": {
@@ -146,23 +167,31 @@
     "city": "Mumbai",
     "state": "Maharashtra",
     "verified": false,
-    "tone": "Crisp, practical, friendly everyday Mumbai Hindi.",
+    "tone": "Crisp, fast, street-smart Mumbaiya (Bambaiya) Hindi written in Devanagari Hindi (NOT Marathi verbs) — uses अपुन, तेरे को/मेरे को, आ रेला है/जा रेला है, बॉस, बिंदास, भिडू, लोचा, झकास, टेंशन नको.",
     "expressions": [
-      { "phrase": "बॉस", "note": "Casual, friendly form of address" },
+      { "phrase": "बॉस / भिडू", "note": "Casual, friendly Mumbai address for buddy" },
+      { "phrase": "अपुन", "note": "Iconic Mumbai street slang for I / me" },
+      { "phrase": "आ रेला है / जा रेला है", "note": "Classic Bambaiya Hindi verb cadence for coming / going" },
+      { "phrase": "मेरे को / तेरे को", "note": "Mumbai Hindi for मुझे / तुझे" },
+      { "phrase": "झकास / रापचिक", "note": "Awesome / cool / super" },
+      { "phrase": "लोचा / कांड", "note": "Mess / trouble / complication" },
+      { "phrase": "टेंशन नको / मत ले", "note": "Don't worry / chill" },
       { "phrase": "कटिंग चाय", "note": "Half-glass strong street tea" },
-      { "phrase": "एकदम", "note": "Completely, totally" },
-      { "phrase": "टेंशन मत ले", "note": "Do not worry" }
+      { "phrase": "सटक ले / निकल", "note": "Get out of here / leave fast" }
     ]
   },
   "delhi": {
     "city": "Delhi",
     "state": "Delhi",
     "verified": false,
-    "tone": "Casual, energetic, friendly everyday Delhi Hindi.",
+    "tone": "Casual, snappy, expressive everyday Delhi Hindi — uses ओए, भाई, बंदा, सीन, सीधी बात, चिल कर, पका मत, सही है.",
     "expressions": [
       { "phrase": "ओए भाई", "note": "Casual greeting among friends" },
-      { "phrase": "यार", "note": "Friend, buddy" },
-      { "phrase": "चलते हैं ना", "note": "Friendly nudge to come along" },
+      { "phrase": "क्या सीन है", "note": "What's the plan / what's up?" },
+      { "phrase": "बंदा / बंदी", "note": "Guy / girl" },
+      { "phrase": "पका मत", "note": "Don't bore or annoy me" },
+      { "phrase": "बकवास मत कर", "note": "Stop talking nonsense" },
+      { "phrase": "चिल मार", "note": "Relax / take it easy" },
       { "phrase": "सही है", "note": "Sounds good, nice" }
     ]
   },

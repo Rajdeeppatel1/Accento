@@ -137,7 +137,9 @@ export default function TalkTab() {
       }
 
       let translatedText = originalText;
-      if (fromInfo.langCode !== toInfo.langCode) {
+      const shouldTranslateDirectlyInCityStyle =
+        Boolean(toInfo.styleId) && fromInfo.langCode === 'en-IN';
+      if (fromInfo.langCode !== toInfo.langCode && !shouldTranslateDirectlyInCityStyle) {
         setLoadingStep('Translating...');
         const translateRes = await translateText({
           text: originalText,
@@ -372,39 +374,14 @@ export default function TalkTab() {
       aria-labelledby="tab-talk"
       className="space-y-5"
     >
-      {/* Change Voice & Swap bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {voiceOptions.length > 0 && (
-          <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial">
-            <label
-              htmlFor="talk-change-voice"
-              className="shrink-0 text-xs font-extrabold uppercase tracking-wide text-[#1C2150]"
-            >
-              Change Voice
-            </label>
-            <select
-              id="talk-change-voice"
-              value={selectedVoiceId}
-              disabled={Boolean(recordingSlot) || isBusy}
-              onChange={(e) => setSelectedVoiceId(e.target.value)}
-              className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#1C2150] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1C2150] sm:max-w-[240px] sm:text-sm"
-            >
-              <option value="">Auto (Region voice)</option>
-              {voiceOptions.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
+      {/* Swap Languages bar */}
+      <div className="flex justify-end">
         <button
           type="button"
           onClick={handleSwap}
           disabled={Boolean(recordingSlot) || isBusy}
           aria-label="Swap languages"
-          className="accento-btn ml-auto inline-flex shrink-0 items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#1C2150] disabled:opacity-50"
+          className="accento-btn inline-flex shrink-0 items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#1C2150] disabled:opacity-50"
         >
           <ArrowLeftRight className="h-4 w-4" />
           <span>Swap Languages</span>
@@ -426,7 +403,7 @@ export default function TalkTab() {
         {/* Left Block: You speak (Navy) */}
         <article className="accento-panel flex min-w-0 flex-col justify-between bg-[#1C2150] p-3 text-[#F4F6FA] sm:p-6">
           <div>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-2.5">
               <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-wide text-[#F4F6FA]/75 sm:text-xs">
                   You speak
@@ -436,31 +413,70 @@ export default function TalkTab() {
                 </h2>
               </div>
 
-              <select
-                id="talk-source-lang"
-                aria-label="You speak language or city"
-                value={sourceLang}
-                disabled={Boolean(recordingSlot) || isBusy}
-                onChange={(e) => handleSourceChange(e.target.value)}
-                className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-2 py-1.5 text-xs font-bold text-[#1C2150] sm:max-w-[210px] sm:px-3 sm:text-sm"
+              <div
+                className={`grid grid-cols-1 gap-2 ${
+                  voiceOptions.length > 0 ? 'sm:grid-cols-2' : ''
+                }`}
               >
-                <optgroup label="Languages">
-                  {Object.values(LANGUAGES).map((lang) => (
-                    <option key={lang.code} value={lang.code}>
-                      {lang.label} ({lang.native})
-                    </option>
-                  ))}
-                </optgroup>
-                {cityOptions.length > 0 && (
-                  <optgroup label="City Accents">
-                    {cityOptions.map((c) => (
-                      <option key={`city:${c.id}`} value={`city:${c.id}`}>
-                        {c.name} ({c.stateName})
-                      </option>
-                    ))}
-                  </optgroup>
+                {voiceOptions.length > 0 && (
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="talk-change-voice"
+                      className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-[#F4F6FA]/80 sm:text-xs"
+                    >
+                      Change Voice
+                    </label>
+                    <select
+                      id="talk-change-voice"
+                      value={selectedVoiceId}
+                      disabled={Boolean(recordingSlot) || isBusy}
+                      onChange={(e) => setSelectedVoiceId(e.target.value)}
+                      className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-2 py-1.5 text-xs font-bold text-[#1C2150] sm:px-3 sm:text-sm"
+                    >
+                      <option value="">Auto (Region voice)</option>
+                      {voiceOptions.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 )}
-              </select>
+
+                <div className="min-w-0">
+                  <label
+                    htmlFor="talk-source-lang"
+                    className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-[#F4F6FA]/80 sm:text-xs"
+                  >
+                    Language
+                  </label>
+                  <select
+                    id="talk-source-lang"
+                    aria-label="You speak language or city"
+                    value={sourceLang}
+                    disabled={Boolean(recordingSlot) || isBusy}
+                    onChange={(e) => handleSourceChange(e.target.value)}
+                    className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-2 py-1.5 text-xs font-bold text-[#1C2150] sm:px-3 sm:text-sm"
+                  >
+                    <optgroup label="Languages">
+                      {Object.values(LANGUAGES).map((lang) => (
+                        <option key={lang.code} value={lang.code}>
+                          {lang.label} ({lang.native})
+                        </option>
+                      ))}
+                    </optgroup>
+                    {cityOptions.length > 0 && (
+                      <optgroup label="City Accents">
+                        {cityOptions.map((c) => (
+                          <option key={`city:${c.id}`} value={`city:${c.id}`}>
+                            {c.name} ({c.stateName})
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                  </select>
+                </div>
+              </div>
             </div>
 
             <div className="mt-3 min-h-[100px] rounded-[14px] bg-[#4A5596]/40 p-3 sm:mt-5 sm:min-h-[110px] sm:p-4">

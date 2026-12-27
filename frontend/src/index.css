@@ -80,7 +80,8 @@
   max-width: calc(100vw - 2rem);
   max-height: calc(100vw - 2rem);
   border-radius: 9999px;
-  background: radial-gradient(circle at 32% 28%, #4A5596 0%, #1C2150 68%);
+  border: 3px solid #1C2150;
+  background: radial-gradient(circle at 30% 25%, #6270BA 0%, #4A5596 28%, #1C2150 72%, #13173A 100%);
   box-shadow: 0 12px 0 #8B93B8;
   touch-action: none;
   user-select: none;
