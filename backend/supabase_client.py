@@ -1,15 +1,28 @@
 """Supabase REST + private Storage helper for BoliAI accent contributions.
 
-Uses Supabase URL + service_role key from backend/.env strictly on the server.
-Nothing is returned publicly unless its database row has status = 'approved'.
+Uses Supabase URL + service_role key from backend/.env when configured,
+and falls back cleanly to local disk storage (backend/data/contributions) when Supabase is not configured.
+Nothing is returned publicly unless its row has status = 'approved'.
 """
 
+from datetime import datetime, timezone
+import json
 import os
+from pathlib import Path
+import re
+import threading
 from typing import Any
 from urllib.parse import quote
 import uuid
 
 import httpx
+
+BASE_DIR = Path(__file__).resolve().parent
+LOCAL_CONTRIBUTIONS_DIR = BASE_DIR / "data" / "contributions"
+TMP_CONTRIBUTIONS_DIR = Path("/tmp/accento_contributions")
+_LOCAL_LOCK = threading.Lock()
+_UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+_SAFE_CLIP_RE = re.compile(r"^phrase_[1-5]\.(webm|mp3|wav|ogg|m4a)$")
 
 ALLOWED_AUDIO_MIME_TYPES = {
     "audio/webm": "webm",
@@ -45,11 +58,14 @@ class SupabaseService:
         return bool(url and key)
 
     def _headers(self, key: str, content_type: str = "application/json") -> dict[str, str]:
-        return {
+        headers = {
             "apikey": key,
-            "Authorization": f"Bearer {key}",
             "Content-Type": content_type,
         }
+        # Legacy JWT service_role keys require Bearer auth; opaque sb_secret_ keys must not be sent as Bearer JWTs.
+        if not key.startswith("sb_secret_"):
+            headers["Authorization"] = f"Bearer {key}"
+        return headers
 
     def upload_private_audio(
         self, storage_path: str, audio_bytes: bytes, content_type: str
@@ -63,9 +79,7 @@ class SupabaseService:
         encoded_path = quote(storage_path, safe="/")
         upload_url = f"{url}/storage/v1/object/{bucket}/{encoded_path}"
         headers = {
-            "apikey": key,
-            "Authorization": f"Bearer {key}",
-            "Content-Type": content_type,
+            **self._headers(key, content_type=content_type),
             "x-upsert": "false",
         }
         try:
@@ -108,6 +122,161 @@ class SupabaseService:
         except Exception:
             return None
 
+    def _local_root(self) -> Path:
+        for candidate in (LOCAL_CONTRIBUTIONS_DIR, TMP_CONTRIBUTIONS_DIR):
+            try:
+                (candidate / "audio").mkdir(parents=True, exist_ok=True)
+                return candidate
+            except OSError:
+                continue
+        raise SupabaseServiceError("Could not initialize local contribution storage.")
+
+    def _read_local_submissions(self, root: Path) -> list[dict[str, Any]]:
+        meta_file = root / "submissions.json"
+        if not meta_file.is_file():
+            return []
+        try:
+            data = json.loads(meta_file.read_text(encoding="utf-8"))
+            return data if isinstance(data, list) else []
+        except (OSError, json.JSONDecodeError):
+            return []
+
+    def _save_local_contribution(
+        self,
+        name: str,
+        state: str,
+        city: str,
+        consent_given: bool,
+        phrase_items: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        root = self._local_root()
+        contribution_id = str(uuid.uuid4())
+        clip_dir = root / "audio" / contribution_id
+        clip_dir.mkdir(parents=True, exist_ok=True)
+
+        stored_phrases: list[dict[str, str]] = []
+        for idx, item in enumerate(phrase_items, start=1):
+            ext = ALLOWED_AUDIO_MIME_TYPES.get(item["content_type"], "webm")
+            filename = f"phrase_{idx}.{ext}"
+            clip_path = clip_dir / filename
+            clip_path.write_bytes(item["audio_bytes"])
+            stored_phrases.append(
+                {
+                    "phrase": item["phrase"],
+                    "meaning": item["meaning"],
+                    "filename": filename,
+                    "storage_path": str(clip_path),
+                }
+            )
+
+        row = {
+            "id": contribution_id,
+            "name": name,
+            "state": state,
+            "city": city,
+            "status": "pending",
+            "consent_given": consent_given,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "phrases": stored_phrases,
+        }
+
+        with _LOCAL_LOCK:
+            rows = self._read_local_submissions(root)
+            rows.append(row)
+            (root / "submissions.json").write_text(
+                json.dumps(rows, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+
+        return {
+            "id": contribution_id,
+            "status": "pending",
+            "storage": "local",
+            "message": "Thank you! Your accent submission is saved locally as pending and will not appear publicly until approved.",
+        }
+
+    def _list_local_approved_contributions(
+        self, city: str | None = None
+    ) -> list[dict[str, Any]]:
+        try:
+            root = self._local_root()
+        except SupabaseServiceError:
+            return []
+
+        with _LOCAL_LOCK:
+            rows = self._read_local_submissions(root)
+
+        target_city = city.strip().lower() if city else None
+        approved: list[dict[str, Any]] = []
+        for row in reversed(rows):
+            if str(row.get("status", "")).lower() != "approved":
+                continue
+            row_city = str(row.get("city", "")).strip()
+            if target_city and row_city.lower() != target_city:
+                continue
+            cid = str(row.get("id", "")).strip()
+            if not _UUID_RE.fullmatch(cid):
+                continue
+            phrases_out = []
+            for p in row.get("phrases") or []:
+                fname = str(p.get("filename", "")).strip()
+                audio_url = (
+                    f"/api/contributions/audio/{cid}/{fname}"
+                    if _SAFE_CLIP_RE.fullmatch(fname)
+                    else None
+                )
+                phrases_out.append(
+                    {
+                        "phrase": p.get("phrase", ""),
+                        "meaning": p.get("meaning", ""),
+                        "audio_url": audio_url,
+                    }
+                )
+            approved.append(
+                {
+                    "id": cid,
+                    "name": row.get("name", "Local speaker"),
+                    "state": row.get("state", ""),
+                    "city": row_city,
+                    "phrases": phrases_out,
+                    "created_at": row.get("created_at"),
+                }
+            )
+        return approved
+
+    def get_approved_contribution_audio_path(
+        self, contribution_id: str, filename: str
+    ) -> Path | None:
+        if not _UUID_RE.fullmatch(contribution_id or ""):
+            return None
+        if not _SAFE_CLIP_RE.fullmatch(filename or ""):
+            return None
+        try:
+            root = self._local_root()
+        except SupabaseServiceError:
+            return None
+
+        with _LOCAL_LOCK:
+            rows = self._read_local_submissions(root)
+
+        approved_row = next(
+            (
+                r
+                for r in rows
+                if r.get("id") == contribution_id
+                and str(r.get("status", "")).lower() == "approved"
+            ),
+            None,
+        )
+        if not approved_row:
+            return None
+
+        audio_root = (root / "audio" / contribution_id).resolve()
+        candidate = (audio_root / filename).resolve()
+        if not candidate.is_relative_to(audio_root) or not candidate.is_file():
+            return None
+        return candidate
+
     def save_pending_contribution(
         self,
         name: str,
@@ -116,11 +285,15 @@ class SupabaseService:
         consent_given: bool,
         phrase_items: list[dict[str, Any]],
     ) -> dict[str, Any]:
-        """Upload 5 audio clips to private storage and insert a row with status='pending'."""
+        """Upload 5 audio clips to private storage (Supabase or local fallback) with status='pending'."""
         url, key, _ = self._config()
         if not url or not key:
-            raise SupabaseConfigError(
-                "Supabase is not configured yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to backend/.env."
+            return self._save_local_contribution(
+                name=name,
+                state=state,
+                city=city,
+                consent_given=consent_given,
+                phrase_items=phrase_items,
             )
 
         contribution_id = str(uuid.uuid4())
@@ -182,7 +355,7 @@ class SupabaseService:
         """Return ONLY rows where status = 'approved' with short-lived signed audio URLs."""
         url, key, _ = self._config()
         if not url or not key:
-            return []
+            return self._list_local_approved_contributions(city=city)
 
         params = {
             "select": "id,name,state,city,phrases,created_at",
@@ -232,7 +405,7 @@ class SupabaseService:
 
     def get_approved_expressions_for_city(self, city_name: str) -> list[dict[str, str]]:
         """Return approved local words for merging into /api/generate prompts."""
-        if not self.is_configured() or not city_name:
+        if not city_name:
             return []
         rows = self.list_approved_contributions(city=city_name)
         expressions: list[dict[str, str]] = []

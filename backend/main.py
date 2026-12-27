@@ -10,6 +10,7 @@ from typing import Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -423,6 +424,21 @@ async def create_contribution(
 @app.get("/api/contributions/approved")
 def get_approved_contributions(city: Optional[str] = None):
     return {
-        "configured": supabase_service.is_configured(),
+        "configured": True,
+        "storage": "supabase" if supabase_service.is_configured() else "local",
         "contributions": supabase_service.list_approved_contributions(city=city),
     }
+
+
+@app.get("/api/contributions/audio/{contribution_id}/{filename}")
+def get_approved_contribution_audio(contribution_id: str, filename: str):
+    clip_path = supabase_service.get_approved_contribution_audio_path(
+        contribution_id=contribution_id,
+        filename=filename,
+    )
+    if not clip_path:
+        raise HTTPException(
+            status_code=404,
+            detail="Approved audio clip not found.",
+        )
+    return FileResponse(clip_path)

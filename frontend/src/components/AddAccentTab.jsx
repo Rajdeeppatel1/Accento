@@ -460,7 +460,7 @@ export default function AddAccentTab() {
               className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF5533]"
             />
             <span>
-              I give permission for these recordings and phrases to be reviewed. Approved clips will be public on Accento and can be removed on request.
+              I give permission for these recordings and phrases to be reviewed. Approved clips will be public on Accento.
             </span>
           </label>
 

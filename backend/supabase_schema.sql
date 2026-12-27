@@ -15,9 +15,12 @@ CREATE TABLE IF NOT EXISTS public.contributions (
 CREATE INDEX IF NOT EXISTS idx_contributions_status_city
   ON public.contributions (status, lower(city));
 
--- Enable Row Level Security (only backend service_role key writes/reads;
+-- Enable Row Level Security (only backend service_role / sb_secret_ key writes/reads;
 -- public clients have no direct access).
 ALTER TABLE public.contributions ENABLE ROW LEVEL SECURITY;
+
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.contributions TO service_role;
 
 -- Storage setup (do this in Supabase Dashboard -> Storage):
 -- 1. Create a PRIVATE bucket named: accent-contributions
