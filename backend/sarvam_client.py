@@ -27,26 +27,113 @@ DEFAULT_SPEAKERS = {
 
 GENDER_SPEAKERS = {
     "hi-IN": {
-        "female": "kavya_hi_conversational",
-        "male": "aditya_hi_conversational",
+        "female": "roopa_hi_conversational",
+        "male": "tarun_hi_conversational",
     },
     "mr-IN": {
-        "female": "kavya_hi_conversational",
-        "male": "shubh_enhi_ads",
+        "female": "ishita_mr_conversational",
+        "male": "nilesh_mr_conversation",
+    },
+}
+
+# Recording-inspired voice presets users can choose via "Change Voice"
+VOICE_PRESETS = {
+    "bundeli-didi": {
+        "label": "Bundelkhandi Didi (Female Storytelling)",
+        "speaker": "roopa_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.95,
+        "temperature": 0.92,
+    },
+    "bundeli-bhaiya": {
+        "label": "Bundelkhandi Bhaiya (Male Conversational)",
+        "speaker": "tarun_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.95,
+        "temperature": 0.92,
+    },
+    "bhopali-bhaijaan": {
+        "label": "Bhopali Bhaijaan (Deep Sukoon Style)",
+        "speaker": "ratan_hi_latenight_warm",
+        "pitch": -0.16,
+        "pace": 0.90,
+        "temperature": 0.92,
+    },
+    "bagheli-yaar": {
+        "label": "Bagheli / Rewa Storyteller (Lively Male)",
+        "speaker": "chirag_hi_social",
+        "pitch": 0.02,
+        "pace": 0.98,
+        "temperature": 0.92,
+    },
+    "lively-female": {
+        "label": "Lively Didi (Expressive Female)",
+        "speaker": "ritu_hi_social_lively",
+        "pitch": 0.05,
+        "pace": 0.98,
+        "temperature": 0.92,
+    },
+    "desi-dada": {
+        "label": "Desi Dada (Character Storytelling)",
+        "speaker": "ashok_hi_character",
+        "pitch": -0.12,
+        "pace": 0.92,
+        "temperature": 0.94,
+    },
+    "youth-male": {
+        "label": "Upbeat Youth (Energetic Male)",
+        "speaker": "sunny_hi_reels",
+        "pitch": 0.04,
+        "pace": 1.03,
+        "temperature": 0.90,
+    },
+    "soft-female": {
+        "label": "Soft Female (Calm Conversational)",
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.97,
+        "temperature": 0.85,
+    },
+    "warm-male": {
+        "label": "Warm Male (Calm Conversational)",
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.97,
+        "temperature": 0.85,
+    },
+    "marathi-female": {
+        "label": "Marathi Local (Female)",
+        "speaker": "ishita_mr_conversational",
+        "pitch": 0.02,
+        "pace": 0.97,
+        "temperature": 0.88,
+    },
+    "marathi-male": {
+        "label": "Marathi Local (Male)",
+        "speaker": "nilesh_mr_conversation",
+        "pitch": -0.05,
+        "pace": 0.96,
+        "temperature": 0.88,
     },
 }
 
 # City-specific expressive voice profiles (pitch, pace, temperature tuned per region)
 CITY_VOICE_PROFILES = {
     "sagar": {
-        "speaker": "kavya_hi_conversational",
-        "pitch": 0.05,
-        "pace": 0.96,
+        "speaker": "roopa_hi_conversational",
+        "pitch": 0.04,
+        "pace": 0.95,
         "temperature": 0.92,
     },
     "rewa": {
-        "speaker": "aditya_hi_conversational",
+        "speaker": "chirag_hi_social",
         "pitch": 0.02,
+        "pace": 0.96,
+        "temperature": 0.92,
+    },
+    "satna": {
+        "speaker": "chirag_hi_social",
+        "pitch": 0.01,
         "pace": 0.96,
         "temperature": 0.92,
     },
@@ -543,9 +630,9 @@ CITY_VOICE_PROFILES = {
         "temperature": 0.92,
     },
     "bhopal": {
-        "speaker": "aditya_hi_conversational",
+        "speaker": "ratan_hi_latenight_warm",
         "pitch": -0.16,
-        "pace": 0.91,
+        "pace": 0.90,
         "temperature": 0.92,
     },
     "indore": {
@@ -779,8 +866,9 @@ class SarvamService:
         language_code: str,
         style_id: str | None,
         voice_gender: str | None = None,
+        voice_id: str | None = None,
     ) -> str:
-        payload = f"{language_code}|{style_id or ''}|{voice_gender or ''}|{text.strip()}"
+        payload = f"{language_code}|{style_id or ''}|{voice_gender or ''}|{voice_id or ''}|{text.strip()}"
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     def _put_cache(self, key: str, audio_base64: str) -> None:
@@ -795,18 +883,22 @@ class SarvamService:
         language_code: str = "hi-IN",
         style_id: str | None = None,
         voice_gender: str | None = None,
+        voice_id: str | None = None,
     ) -> dict[str, str]:
-        cache_key = self._cache_key(text, language_code, style_id, voice_gender)
+        cache_key = self._cache_key(text, language_code, style_id, voice_gender, voice_id)
         if cache_key in self._tts_cache:
             self._tts_cache.move_to_end(cache_key)
             return {"audio_base64": self._tts_cache[cache_key]}
 
         client = self._get_client()
+        preset = VOICE_PRESETS.get(voice_id or "", {})
         city_profile = CITY_VOICE_PROFILES.get(style_id or "", {})
+        active_profile = preset or city_profile
         normalized_gender = (voice_gender or "").strip().lower()
         gender_speaker = GENDER_SPEAKERS.get(language_code, {}).get(normalized_gender)
         speaker = (
-            gender_speaker
+            preset.get("speaker")
+            or gender_speaker
             or city_profile.get("speaker")
             or DEFAULT_SPEAKERS.get(language_code)
         )
@@ -818,12 +910,12 @@ class SarvamService:
                 "model": "bulbul:v4-flash",
                 "output_audio_codec": "mp3",
             }
-            if "pitch" in city_profile:
-                kwargs["pitch"] = city_profile["pitch"]
-            if "pace" in city_profile:
-                kwargs["pace"] = city_profile["pace"]
-            if "temperature" in city_profile:
-                kwargs["temperature"] = city_profile["temperature"]
+            if "pitch" in active_profile:
+                kwargs["pitch"] = active_profile["pitch"]
+            if "pace" in active_profile:
+                kwargs["pace"] = active_profile["pace"]
+            if "temperature" in active_profile:
+                kwargs["temperature"] = active_profile["temperature"]
             if use_speaker:
                 kwargs["speaker"] = use_speaker
             return client.text_to_speech.convert(**kwargs)

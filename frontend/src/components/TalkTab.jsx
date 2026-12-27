@@ -11,6 +11,7 @@ import {
   translateText,
   speakText,
   getLocations,
+  getVoices,
   generateCityStyle,
 } from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
@@ -57,6 +58,8 @@ export default function TalkTab() {
   const [sourceLang, setSourceLang] = useState('hi-IN');
   const [targetLang, setTargetLang] = useState('mr-IN');
   const [cityOptions, setCityOptions] = useState([]);
+  const [voiceOptions, setVoiceOptions] = useState([]);
+  const [selectedVoiceId, setSelectedVoiceId] = useState('');
   const [recordingSlot, setRecordingSlot] = useState(null);
   const [elapsed, setElapsed] = useState(0);
   const [loadingStep, setLoadingStep] = useState('');
@@ -87,6 +90,10 @@ export default function TalkTab() {
         setCityOptions(list);
       })
       .catch(() => {});
+
+    getVoices()
+      .then((data) => setVoiceOptions(data?.voices || []))
+      .catch(() => setVoiceOptions([]));
 
     return () => {
       cleanupRecorder();
@@ -162,6 +169,7 @@ export default function TalkTab() {
         text: translatedText,
         language_code: toInfo.langCode,
         ...(toInfo.styleId ? { styleId: toInfo.styleId } : {}),
+        ...(selectedVoiceId ? { voiceId: selectedVoiceId } : {}),
       });
 
       const nextResult = {
@@ -363,14 +371,39 @@ export default function TalkTab() {
       aria-labelledby="tab-talk"
       className="space-y-5"
     >
-      {/* Swap bar */}
-      <div className="flex justify-end">
+      {/* Change Voice & Swap bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        {voiceOptions.length > 0 && (
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial">
+            <label
+              htmlFor="talk-change-voice"
+              className="shrink-0 text-xs font-extrabold uppercase tracking-wide text-[#1C2150]"
+            >
+              Change Voice
+            </label>
+            <select
+              id="talk-change-voice"
+              value={selectedVoiceId}
+              disabled={Boolean(recordingSlot) || isBusy}
+              onChange={(e) => setSelectedVoiceId(e.target.value)}
+              className="min-h-[44px] w-full min-w-0 rounded-[14px] border-2 border-[#1C2150] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1C2150] sm:max-w-[240px] sm:text-sm"
+            >
+              <option value="">Auto (Region voice)</option>
+              {voiceOptions.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
         <button
           type="button"
           onClick={handleSwap}
           disabled={Boolean(recordingSlot) || isBusy}
           aria-label="Swap languages"
-          className="accento-btn inline-flex shrink-0 items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#1C2150] disabled:opacity-50"
+          className="accento-btn ml-auto inline-flex shrink-0 items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#1C2150] disabled:opacity-50"
         >
           <ArrowLeftRight className="h-4 w-4" />
           <span>Swap Languages</span>

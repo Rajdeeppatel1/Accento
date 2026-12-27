@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import {
   getLocations,
+  getVoices,
   generateCityStyle,
   speakText,
   getApprovedContributions,
@@ -220,6 +221,8 @@ export default function CityStylesTab() {
   const [notice, setNotice] = useState('');
   const [voiceSource, setVoiceSource] = useState('ai');
   const [voiceGender, setVoiceGender] = useState('female');
+  const [voiceOptions, setVoiceOptions] = useState([]);
+  const [selectedVoiceId, setSelectedVoiceId] = useState('');
   const [result, setResult] = useState(null);
   const [approvedClips, setApprovedClips] = useState([]);
   const [localPlayingUrl, setLocalPlayingUrl] = useState('');
@@ -243,6 +246,9 @@ export default function CityStylesTab() {
 
   useEffect(() => {
     loadLocations();
+    getVoices()
+      .then((data) => setVoiceOptions(data?.voices || []))
+      .catch(() => setVoiceOptions([]));
   }, []);
 
   function resetComposer() {
@@ -352,6 +358,7 @@ export default function CityStylesTab() {
         language_code: 'hi-IN',
         styleId: selectedCity.id,
         voiceGender,
+        ...(selectedVoiceId ? { voiceId: selectedVoiceId } : {}),
       });
       if (data.audio_base64) {
         setVoiceSource(data.voice_source === 'cloned' ? 'cloned' : 'ai');
@@ -520,28 +527,57 @@ export default function CityStylesTab() {
               className="mt-2 w-full resize-none rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-4 py-3 text-base text-[#1C2150] placeholder:text-[#8B93B8] focus:border-[#FF5533] focus:outline-none"
             />
 
-            {/* Voice Gender Toggle */}
-            <div className="mt-3 flex items-center justify-between gap-2 rounded-[14px] bg-[#4A5596]/45 px-3 py-2">
-              <span className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]">
-                Voice
-              </span>
-              <div className="inline-flex gap-1.5" role="group" aria-label="Voice gender">
-                {['female', 'male'].map((g) => (
-                  <button
-                    key={g}
-                    type="button"
-                    onClick={() => setVoiceGender(g)}
-                    aria-pressed={voiceGender === g}
-                    className={`min-h-[36px] rounded-[14px] px-3.5 py-1 text-xs font-bold capitalize ${
-                      voiceGender === g
-                        ? 'bg-[#FF5533] text-[#1C2150]'
-                        : 'bg-[#1C2150] text-[#F4F6FA] hover:bg-[#4A5596]'
-                    }`}
-                  >
-                    {g}
-                  </button>
-                ))}
+            {/* Voice Gender & Change Voice */}
+            <div className="mt-3 space-y-2 rounded-[14px] bg-[#4A5596]/45 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]">
+                  Voice
+                </span>
+                <div className="inline-flex gap-1.5" role="group" aria-label="Voice gender">
+                  {['female', 'male'].map((g) => (
+                    <button
+                      key={g}
+                      type="button"
+                      onClick={() => {
+                        setVoiceGender(g);
+                        setSelectedVoiceId('');
+                      }}
+                      aria-pressed={!selectedVoiceId && voiceGender === g}
+                      className={`min-h-[36px] rounded-[14px] px-3.5 py-1 text-xs font-bold capitalize ${
+                        !selectedVoiceId && voiceGender === g
+                          ? 'bg-[#FF5533] text-[#1C2150]'
+                          : 'bg-[#1C2150] text-[#F4F6FA] hover:bg-[#4A5596]'
+                      }`}
+                    >
+                      {g}
+                    </button>
+                  ))}
+                </div>
               </div>
+
+              {voiceOptions.length > 0 && (
+                <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+                  <label
+                    htmlFor="city-change-voice"
+                    className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]/85"
+                  >
+                    Change Voice
+                  </label>
+                  <select
+                    id="city-change-voice"
+                    value={selectedVoiceId}
+                    onChange={(e) => setSelectedVoiceId(e.target.value)}
+                    className="min-h-[40px] w-full min-w-0 rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-3 py-1.5 text-xs font-bold text-[#1C2150] sm:max-w-[260px]"
+                  >
+                    <option value="">Auto ({selectedCity.name} · {voiceGender})</option>
+                    {voiceOptions.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3">

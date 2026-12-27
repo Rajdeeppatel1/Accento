@@ -17,7 +17,7 @@ DATA_DIR = BASE_DIR / "data"
 
 load_dotenv(BASE_DIR / ".env")
 
-from sarvam_client import SarvamServiceError, sarvam_service  # noqa: E402
+from sarvam_client import VOICE_PRESETS, SarvamServiceError, sarvam_service  # noqa: E402
 from voice_clone_client import VoiceCloneError, voice_clone_service  # noqa: E402
 from supabase_client import (  # noqa: E402
     ALLOWED_AUDIO_MIME_TYPES,
@@ -146,6 +146,7 @@ class SpeakRequest(BaseModel):
     language_code: str = Field(default="hi-IN")
     styleId: Optional[str] = None
     voice_gender: Optional[str] = Field(default=None)
+    voice_id: Optional[str] = Field(default=None)
 
 
 class TranslateRequest(BaseModel):
@@ -170,6 +171,16 @@ def get_locations():
 @app.get("/api/phrases")
 def get_phrases():
     return _load_json("phrases.json")
+
+
+@app.get("/api/voices")
+def get_voices():
+    return {
+        "voices": [
+            {"id": vid, "label": cfg["label"]}
+            for vid, cfg in VOICE_PRESETS.items()
+        ]
+    }
 
 
 @app.post("/api/generate")
@@ -219,8 +230,14 @@ def speak_text(payload: SpeakRequest, request: Request):
             status_code=400,
             detail="voice_gender must be 'male' or 'female'.",
         )
+    voice_id = payload.voice_id.strip() if payload.voice_id else None
+    if voice_id is not None and voice_id not in VOICE_PRESETS:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported voice_id preset.",
+        )
     clean_text = payload.text.strip()
-    if voice_clone_service.is_available_for_city(payload.styleId, voice_gender=voice_gender):
+    if not voice_id and voice_clone_service.is_available_for_city(payload.styleId, voice_gender=voice_gender):
         try:
             return voice_clone_service.speak_text(
                 text=clean_text,
@@ -236,6 +253,7 @@ def speak_text(payload: SpeakRequest, request: Request):
             language_code=payload.language_code,
             style_id=payload.styleId,
             voice_gender=voice_gender,
+            voice_id=voice_id,
         )
         result.setdefault("voice_source", "ai")
         return result

@@ -79,11 +79,19 @@ export async function generateCityStyle({ text, styleId }) {
 }
 
 /**
+ * GET /api/voices
+ * Returns available recording-inspired voice presets.
+ */
+export async function getVoices() {
+  return apiFetch('/api/voices', { method: 'GET' });
+}
+
+/**
  * POST /api/speak
- * Request: { text, language_code, styleId?, voice_gender? }
+ * Request: { text, language_code, styleId?, voice_gender?, voice_id? }
  * Response: { audio_base64, voice_source? }
  */
-export async function speakText({ text, language_code = 'hi-IN', styleId, voiceGender }) {
+export async function speakText({ text, language_code = 'hi-IN', styleId, voiceGender, voiceId }) {
   return apiFetch('/api/speak', {
     method: 'POST',
     body: JSON.stringify({
@@ -91,6 +99,7 @@ export async function speakText({ text, language_code = 'hi-IN', styleId, voiceG
       language_code,
       ...(styleId ? { styleId } : {}),
       ...(voiceGender ? { voice_gender: voiceGender } : {}),
+      ...(voiceId ? { voice_id: voiceId } : {}),
     }),
   });
 }
