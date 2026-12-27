@@ -15,7 +15,14 @@ import {
   CheckCircle2,
   XCircle,
 } from 'lucide-react';
-import { getPhrases, speakText } from '../api.js';
+import {
+  getPhrases,
+  speakText,
+  stopActiveAudio,
+  beginAudioRequest,
+  isCurrentAudioRequest,
+  playManagedAudio,
+} from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
 
 const LANG_OPTIONS = [
@@ -250,8 +257,7 @@ export default function LearnTab() {
   const [correctCount, setCorrectCount] = useState(0);
   const [hearts, setHearts] = useState(3);
   const [quizAudioLoading, setQuizAudioLoading] = useState(false);
-
-  const audioRef = useRef(null);
+  const quizReqIdRef = useRef(0);
 
   async function loadPhrases() {
     setIsLoadingPhrases(true);
@@ -269,9 +275,7 @@ export default function LearnTab() {
   useEffect(() => {
     loadPhrases();
     return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
+      stopActiveAudio();
     };
   }, []);
 
@@ -280,14 +284,14 @@ export default function LearnTab() {
   async function handlePlay(item) {
     setError('');
     setNotice('');
-
-    if (audioRef.current) {
-      audioRef.current.pause();
-    }
+    quizReqIdRef.current += 1;
+    setQuizAudioLoading(false);
+    const token = beginAudioRequest();
 
     // Bhojpuri (Beta): play ONLY real recorded clips, never AI TTS.
     if (item.language === 'bhojpuri' || item.audio_type === 'recorded') {
       if (!item.audio_url) {
+        setPlayingId(null);
         setNotice(
           'Bhojpuri (Beta) plays only real speaker recordings with permission. Recording not uploaded yet.'
         );
@@ -295,18 +299,20 @@ export default function LearnTab() {
       }
       setPlayingId(item.id);
       try {
-        const audio = new Audio(item.audio_url);
-        audio.playbackRate = 0.85;
-        audioRef.current = audio;
-        audio.onended = () => setPlayingId(null);
-        audio.onerror = () => {
-          setPlayingId(null);
-          setError('Could not play this recorded clip.');
-        };
-        await audio.play();
+        await playManagedAudio(item.audio_url, {
+          expectedToken: token,
+          playbackRate: 0.85,
+          onEnded: () => setPlayingId(null),
+          onError: () => {
+            setPlayingId(null);
+            setError('Could not play this recorded clip.');
+          },
+        });
       } catch {
-        setPlayingId(null);
-        setError('Could not start audio playback.');
+        if (isCurrentAudioRequest(token)) {
+          setPlayingId(null);
+          setError('Could not start audio playback.');
+        }
       }
       return;
     }
@@ -318,16 +324,17 @@ export default function LearnTab() {
         text: item.phrase,
         language_code: item.language_code,
       });
+      if (!isCurrentAudioRequest(token)) return;
       if (data.audio_base64) {
-        const audio = new Audio(`data:audio/mp3;base64,${data.audio_base64}`);
-        audio.playbackRate = 0.8;
-        audioRef.current = audio;
-        audio.onended = () => setPlayingId(null);
-        audio.onerror = () => {
-          setPlayingId(null);
-          setError('Could not play generated audio.');
-        };
-        await audio.play();
+        await playManagedAudio(`data:audio/mp3;base64,${data.audio_base64}`, {
+          expectedToken: token,
+          playbackRate: 0.8,
+          onEnded: () => setPlayingId(null),
+          onError: () => {
+            setPlayingId(null);
+            setError('Could not play generated audio.');
+          },
+        });
       } else {
         setPlayingId(null);
         setNotice(
@@ -336,31 +343,42 @@ export default function LearnTab() {
         );
       }
     } catch (err) {
-      setPlayingId(null);
-      setError(err.message || 'Could not load audio for this phrase.');
+      if (isCurrentAudioRequest(token)) {
+        setPlayingId(null);
+        setError(err.message || 'Could not load audio for this phrase.');
+      }
     }
   }
 
   async function handlePlayQuizAudio(question) {
     if (!question?.speakLang || quizAudioLoading) return;
+    const reqId = ++quizReqIdRef.current;
     setQuizAudioLoading(true);
+    setPlayingId(null);
     setError('');
+    const token = beginAudioRequest();
     try {
-      if (audioRef.current) audioRef.current.pause();
       const data = await speakText({
         text: question.phrase,
         language_code: question.speakLang,
         ...(question.styleId ? { styleId: question.styleId } : {}),
       });
+      if (quizReqIdRef.current !== reqId || !isCurrentAudioRequest(token)) return;
       if (data.audio_base64) {
-        const audio = new Audio(`data:audio/mp3;base64,${data.audio_base64}`);
-        audioRef.current = audio;
-        await audio.play();
+        setQuizAudioLoading(false);
+        await playManagedAudio(`data:audio/mp3;base64,${data.audio_base64}`, {
+          expectedToken: token,
+          onError: () => setError('Could not play quiz audio.'),
+        });
       }
     } catch (err) {
-      setError(err.message || 'Could not play quiz audio.');
+      if (quizReqIdRef.current === reqId && isCurrentAudioRequest(token)) {
+        setError(err.message || 'Could not play quiz audio.');
+      }
     } finally {
-      setQuizAudioLoading(false);
+      if (quizReqIdRef.current === reqId) {
+        setQuizAudioLoading(false);
+      }
     }
   }
 

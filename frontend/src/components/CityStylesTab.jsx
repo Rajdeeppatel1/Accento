@@ -19,10 +19,15 @@ import {
   getLocations,
   getVoices,
   DEFAULT_VOICE_OPTIONS,
+  getDefaultVoiceForCity,
   generateCityStyle,
   speakText,
   transcribeAudio,
   getApprovedContributions,
+  stopActiveAudio,
+  beginAudioRequest,
+  isCurrentAudioRequest,
+  playManagedAudio,
 } from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
 
@@ -525,8 +530,9 @@ export default function CityStylesTab() {
   const [recordingElapsed, setRecordingElapsed] = useState(0);
   const [isTranscribing, setIsTranscribing] = useState(false);
 
-  const audioRef = useRef(null);
   const composerRef = useRef(null);
+  const speakReqIdRef = useRef(0);
+  const convertReqIdRef = useRef(0);
   const mediaRecorderRef = useRef(null);
   const streamRef = useRef(null);
   const chunksRef = useRef([]);
@@ -555,9 +561,7 @@ export default function CityStylesTab() {
 
     return () => {
       cancelActiveRecording();
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
+      stopActiveAudio();
     };
   }, []);
 
@@ -590,6 +594,12 @@ export default function CityStylesTab() {
 
   function resetComposer() {
     cancelActiveRecording();
+    speakReqIdRef.current += 1;
+    convertReqIdRef.current += 1;
+    stopActiveAudio();
+    setLocalPlayingUrl('');
+    setIsSpeaking(false);
+    setIsConverting(false);
     setText('');
     setResult(null);
     setError('');
@@ -603,6 +613,7 @@ export default function CityStylesTab() {
     setSelectedCity(city);
     setApprovedClips([]);
     resetComposer();
+    setSelectedVoiceId(getDefaultVoiceForCity(city.id));
     getApprovedContributions(city.name)
       .then((data) => {
         const list = [];
@@ -642,17 +653,17 @@ export default function CityStylesTab() {
 
   function handleHearLocal(clip) {
     if (!clip?.audio_url) return;
+    speakReqIdRef.current += 1;
+    setIsSpeaking(false);
     setError('');
-    if (audioRef.current) audioRef.current.pause();
-    const audio = new Audio(clip.audio_url);
-    audioRef.current = audio;
     setLocalPlayingUrl(clip.audio_url);
-    audio.onended = () => setLocalPlayingUrl('');
-    audio.onerror = () => {
-      setLocalPlayingUrl('');
-      setError('Could not play this local speaker recording.');
-    };
-    audio.play().catch(() => {
+    playManagedAudio(clip.audio_url, {
+      onEnded: () => setLocalPlayingUrl(''),
+      onError: () => {
+        setLocalPlayingUrl('');
+        setError('Could not play this local speaker recording.');
+      },
+    }).catch(() => {
       setLocalPlayingUrl('');
       setError('Could not play this local speaker recording.');
     });
@@ -794,17 +805,28 @@ export default function CityStylesTab() {
       setError(`Type a sentence first (up to ${MAX_CHARS} characters).`);
       return;
     }
+    speakReqIdRef.current += 1;
+    stopActiveAudio();
+    setLocalPlayingUrl('');
+    setIsSpeaking(false);
+    const reqId = ++convertReqIdRef.current;
     setIsConverting(true);
     try {
       const data = await generateCityStyle({
         text: text.trim(),
         styleId: selectedCity.id,
       });
-      setResult(data);
+      if (convertReqIdRef.current === reqId) {
+        setResult(data);
+      }
     } catch (err) {
-      setError(err.message || 'Could not convert text into this city style.');
+      if (convertReqIdRef.current === reqId) {
+        setError(err.message || 'Could not convert text into this city style.');
+      }
     } finally {
-      setIsConverting(false);
+      if (convertReqIdRef.current === reqId) {
+        setIsConverting(false);
+      }
     }
   }
 
@@ -817,6 +839,9 @@ export default function CityStylesTab() {
       setError('Type or convert a phrase first before listening.');
       return;
     }
+    const token = beginAudioRequest();
+    const reqId = ++speakReqIdRef.current;
+    setLocalPlayingUrl('');
     setIsSpeaking(true);
     try {
       const data = await speakText({
@@ -826,18 +851,25 @@ export default function CityStylesTab() {
         voiceGender,
         ...(selectedVoiceId ? { voiceId: selectedVoiceId } : {}),
       });
+      if (speakReqIdRef.current !== reqId || !isCurrentAudioRequest(token)) return;
       if (data.audio_base64) {
         setVoiceSource(data.voice_source === 'cloned' ? 'cloned' : 'ai');
-        const audio = new Audio(`data:audio/mp3;base64,${data.audio_base64}`);
-        audioRef.current = audio;
-        await audio.play();
+        setIsSpeaking(false);
+        await playManagedAudio(`data:audio/mp3;base64,${data.audio_base64}`, {
+          expectedToken: token,
+          onError: () => setError('Could not play audio for this phrase.'),
+        });
       } else {
         setNotice(data.message || 'No audio returned for this phrase.');
       }
     } catch (err) {
-      setError(err.message || 'Could not play audio for this phrase.');
+      if (speakReqIdRef.current === reqId && isCurrentAudioRequest(token)) {
+        setError(err.message || 'Could not play audio for this phrase.');
+      }
     } finally {
-      setIsSpeaking(false);
+      if (speakReqIdRef.current === reqId) {
+        setIsSpeaking(false);
+      }
     }
   }
 
@@ -1081,12 +1113,12 @@ export default function CityStylesTab() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <button
                 type="button"
-                disabled={isConverting || isSpeaking || isRecording || isTranscribing}
+                disabled={isConverting || isRecording || isTranscribing}
                 onClick={handleConvert}
                 className="accento-btn inline-flex items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FF5533] px-4 py-2.5 text-sm font-extrabold text-[#1C2150] disabled:opacity-50"
               >
                 <Sparkles className="h-4 w-4" />
-                <span>Convert</span>
+                <span>{isConverting ? 'Converting...' : 'Convert'}</span>
               </button>
 
               <button
@@ -1096,7 +1128,7 @@ export default function CityStylesTab() {
                 className="accento-btn inline-flex items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#F4F6FA] px-4 py-2.5 text-sm font-extrabold text-[#1C2150] disabled:opacity-50"
               >
                 <Volume2 className="h-4 w-4" />
-                <span>Listen</span>
+                <span>{isSpeaking ? 'Loading...' : 'Listen'}</span>
               </button>
             </div>
 

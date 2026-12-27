@@ -13,7 +13,10 @@ import {
   getLocations,
   getVoices,
   DEFAULT_VOICE_OPTIONS,
+  getDefaultVoiceForCity,
   generateCityStyle,
+  stopActiveAudio,
+  playManagedAudio,
 } from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
 
@@ -74,7 +77,6 @@ export default function TalkTab() {
   const streamRef = useRef(null);
   const chunksRef = useRef([]);
   const activeSlotRef = useRef(null);
-  const audioRef = useRef(null);
 
   useEffect(() => {
     getLocations()
@@ -98,9 +100,7 @@ export default function TalkTab() {
 
     return () => {
       cleanupRecorder();
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
+      stopActiveAudio();
     };
   }, []);
 
@@ -209,18 +209,14 @@ export default function TalkTab() {
       return;
     }
     try {
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-      const audio = new Audio(`data:audio/mp3;base64,${base64}`);
-      audioRef.current = audio;
       setIsPlaying(true);
-      audio.onended = () => setIsPlaying(false);
-      audio.onerror = () => {
-        setIsPlaying(false);
-        setError('Could not play the generated audio.');
-      };
-      await audio.play();
+      await playManagedAudio(`data:audio/mp3;base64,${base64}`, {
+        onEnded: () => setIsPlaying(false),
+        onError: () => {
+          setIsPlaying(false);
+          setError('Could not play the generated audio.');
+        },
+      });
     } catch {
       setIsPlaying(false);
       setError('Tap Play to hear the translated audio.');
@@ -330,25 +326,48 @@ export default function TalkTab() {
     startRecording(slot);
   }
 
+  function syncVoiceForSelection(langKey) {
+    if (langKey && langKey.startsWith('city:')) {
+      setSelectedVoiceId(getDefaultVoiceForCity(langKey.slice(5)));
+    } else if (langKey === 'mr-IN') {
+      setSelectedVoiceId('marathi-female');
+    } else {
+      setSelectedVoiceId('');
+    }
+  }
+
   function handleSwap() {
-    setSourceLang(targetLang);
-    setTargetLang(sourceLang);
+    const nextSource = targetLang;
+    const nextTarget = sourceLang;
+    setSourceLang(nextSource);
+    setTargetLang(nextTarget);
+    syncVoiceForSelection(nextTarget.startsWith('city:') ? nextTarget : nextSource);
     setError('');
   }
 
   function handleSourceChange(newCode) {
+    let nextTarget = targetLang;
     if (newCode === targetLang) {
-      setTargetLang(sourceLang);
+      nextTarget = sourceLang;
+      setTargetLang(nextTarget);
     }
     setSourceLang(newCode);
+    if (newCode.startsWith('city:')) {
+      syncVoiceForSelection(newCode);
+    } else if (!nextTarget.startsWith('city:')) {
+      syncVoiceForSelection(nextTarget);
+    }
     setError('');
   }
 
   function handleTargetChange(newCode) {
+    let nextSource = sourceLang;
     if (newCode === sourceLang) {
-      setSourceLang(targetLang);
+      nextSource = targetLang;
+      setSourceLang(nextSource);
     }
     setTargetLang(newCode);
+    syncVoiceForSelection(newCode.startsWith('city:') ? newCode : nextSource);
     setError('');
   }
 
@@ -565,7 +584,7 @@ export default function TalkTab() {
           <div className="mt-4 flex flex-col items-center gap-2 sm:mt-6 sm:gap-3">
             <button
               type="button"
-              disabled={!result?.audioBase64 || isPlaying}
+              disabled={!result?.audioBase64}
               onClick={() => result?.audioBase64 && playAudioBase64(result.audioBase64)}
               aria-label="Play translated audio"
               className="accento-btn inline-flex w-full items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FF5533] px-3 py-2.5 text-xs font-extrabold text-[#1C2150] disabled:opacity-45 sm:w-auto sm:px-6 sm:text-sm"

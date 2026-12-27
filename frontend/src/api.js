@@ -10,10 +10,10 @@ function buildUrl(path) {
 }
 
 async function parseErrorMessage(response) {
-  if (response.status === 429) {
-    return 'Rate limit reached (10 requests/minute). Please wait a moment and try again.';
-  }
-  let fallback = `Request failed (${response.status})`;
+  let fallback =
+    response.status === 429
+      ? 'Too many requests right now. Please wait a moment and try again.'
+      : `Request failed (${response.status})`;
   try {
     const data = await response.json();
     if (typeof data?.detail === 'string' && data.detail) return data.detail;
@@ -82,7 +82,18 @@ export const DEFAULT_VOICE_OPTIONS = [
   { id: 'bundeli-didi', label: 'Bundelkhandi Didi (Female Storytelling)' },
   { id: 'bundeli-bhaiya', label: 'Bundelkhandi Bhaiya (Male Conversational)' },
   { id: 'bhopali-bhaijaan', label: 'Bhopali Bhaijaan (Deep Sukoon Style)' },
+  { id: 'kmkda-bhopal', label: 'Kmkda Bhopali (13s Fast Street Tone)' },
+  { id: 'indori-bhaiya', label: 'Indori / Malwi Bhaiya (Cheerful Male)' },
   { id: 'bagheli-yaar', label: 'Bagheli / Rewa Storyteller (Lively Male)' },
+  { id: 'lucknowi-nawabi', label: 'Lucknowi Tehzeeb (Polite Nawabi)' },
+  { id: 'kanpuriya-guru', label: 'Kanpuriya Guru (Sharp Street Male)' },
+  { id: 'banarasi-guru', label: 'Banarasi Guru (Warm Ghat Style)' },
+  { id: 'bhojpuri-local', label: 'Bhojpuri / Patna Local (Expressive)' },
+  { id: 'maithili-sweet', label: 'Maithili / Mithila Sweet (Female)' },
+  { id: 'haryanvi-tau', label: 'Haryanvi Desi (Bold Earthy Male)' },
+  { id: 'punjabi-paaji', label: 'Punjabi Paaji (Energetic North)' },
+  { id: 'mumbaiya-bhidu', label: 'Mumbaiya Bhidu (Crisp Street Style)' },
+  { id: 'braj-local', label: 'Braj / Chambal Local (Friendly Male)' },
   { id: 'lively-female', label: 'Lively Didi (Expressive Female)' },
   { id: 'desi-dada', label: 'Desi Dada (Character Storytelling)' },
   { id: 'youth-male', label: 'Upbeat Youth (Energetic Male)' },
@@ -91,6 +102,108 @@ export const DEFAULT_VOICE_OPTIONS = [
   { id: 'marathi-female', label: 'Marathi Local (Female)' },
   { id: 'marathi-male', label: 'Marathi Local (Male)' },
 ];
+
+const CITY_DEFAULT_VOICES = {
+  bhopal: 'bhopali-bhaijaan',
+  indore: 'indori-bhaiya',
+  ujjain: 'indori-bhaiya',
+  dewas: 'indori-bhaiya',
+  ratlam: 'indori-bhaiya',
+  khargone: 'indori-bhaiya',
+  khandwa: 'indori-bhaiya',
+  barwani: 'soft-female',
+  sagar: 'bundeli-didi',
+  chhatarpur: 'bundeli-didi',
+  damoh: 'bundeli-didi',
+  jhansi: 'bundeli-didi',
+  tikamgarh: 'bundeli-bhaiya',
+  lalitpur: 'bundeli-bhaiya',
+  jalaun: 'bundeli-bhaiya',
+  rewa: 'bagheli-yaar',
+  satna: 'bagheli-yaar',
+  sidhi: 'bagheli-yaar',
+  sonbhadra: 'bagheli-yaar',
+  gwalior: 'braj-local',
+  bhind: 'braj-local',
+  mathura: 'braj-local',
+  agra: 'braj-local',
+  aligarh: 'braj-local',
+  palwal: 'braj-local',
+  faridabad: 'braj-local',
+  lucknow: 'lucknowi-nawabi',
+  ayodhya: 'lucknowi-nawabi',
+  sultanpur: 'lucknowi-nawabi',
+  raebareli: 'lucknowi-nawabi',
+  sitapur: 'lucknowi-nawabi',
+  kanpur: 'kanpuriya-guru',
+  kannauj: 'kanpuriya-guru',
+  farrukhabad: 'kanpuriya-guru',
+  etawah: 'kanpuriya-guru',
+  varanasi: 'banarasi-guru',
+  gorakhpur: 'bhojpuri-local',
+  ballia: 'bhojpuri-local',
+  azamgarh: 'bhojpuri-local',
+  patna: 'bhojpuri-local',
+  bhojpur: 'bhojpuri-local',
+  buxar: 'bhojpuri-local',
+  rohtas: 'bhojpuri-local',
+  saran: 'bhojpuri-local',
+  siwan: 'bhojpuri-local',
+  champaran: 'bhojpuri-local',
+  gaya: 'bhojpuri-local',
+  nalanda: 'bhojpuri-local',
+  nawada: 'bhojpuri-local',
+  darbhanga: 'maithili-sweet',
+  madhubani: 'maithili-sweet',
+  samastipur: 'maithili-sweet',
+  supaul: 'maithili-sweet',
+  bhagalpur: 'maithili-sweet',
+  banka: 'maithili-sweet',
+  munger: 'maithili-sweet',
+  muzaffarpur: 'maithili-sweet',
+  vaishali: 'maithili-sweet',
+  sitamarhi: 'maithili-sweet',
+  kishanganj: 'maithili-sweet',
+  purnia: 'maithili-sweet',
+  rohtak: 'haryanvi-tau',
+  jind: 'haryanvi-tau',
+  sonipat: 'haryanvi-tau',
+  hisar: 'haryanvi-tau',
+  sirsa: 'haryanvi-tau',
+  fatehabad: 'haryanvi-tau',
+  rewari: 'haryanvi-tau',
+  mahendragarh: 'haryanvi-tau',
+  nuh: 'haryanvi-tau',
+  meerut: 'haryanvi-tau',
+  muzaffarnagar: 'haryanvi-tau',
+  saharanpur: 'haryanvi-tau',
+  amritsar: 'punjabi-paaji',
+  ambala: 'punjabi-paaji',
+  panchkula: 'punjabi-paaji',
+  kurukshetra: 'punjabi-paaji',
+  mumbai: 'mumbaiya-bhidu',
+  delhi: 'youth-male',
+  pune: 'marathi-female',
+  'chhatrapati-sambhajinagar': 'marathi-female',
+  beed: 'marathi-female',
+  latur: 'marathi-female',
+  nanded: 'marathi-female',
+  sindhudurg: 'marathi-female',
+  nagpur: 'marathi-male',
+  amravati: 'marathi-male',
+  akola: 'marathi-male',
+  yavatmal: 'marathi-male',
+  dhule: 'marathi-male',
+  jalgaon: 'marathi-male',
+  nandurbar: 'marathi-male',
+  raigad: 'marathi-male',
+  thane: 'marathi-male',
+  kolhapur: 'marathi-male',
+};
+
+export function getDefaultVoiceForCity(cityId) {
+  return CITY_DEFAULT_VOICES[cityId] || '';
+}
 
 /**
  * GET /api/voices
@@ -203,4 +316,59 @@ export async function submitAccentContribution(formData) {
 export async function getApprovedContributions(city) {
   const query = city ? `?city=${encodeURIComponent(city)}` : '';
   return apiFetch(`/api/contributions/approved${query}`, { method: 'GET' });
+}
+
+let activeAudio = null;
+let activeAudioToken = 0;
+
+/**
+ * Stops any currently playing audio across Accento and invalidates pending requests.
+ */
+export function stopActiveAudio() {
+  activeAudioToken += 1;
+  if (activeAudio) {
+    activeAudio.onended = null;
+    activeAudio.onerror = null;
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
+  }
+}
+
+export function beginAudioRequest() {
+  stopActiveAudio();
+  return activeAudioToken;
+}
+
+export function isCurrentAudioRequest(token) {
+  return token === activeAudioToken;
+}
+
+export async function playManagedAudio(
+  src,
+  { playbackRate = 1, onEnded, onError, expectedToken } = {}
+) {
+  if (expectedToken !== undefined && !isCurrentAudioRequest(expectedToken)) {
+    return null;
+  }
+  stopActiveAudio();
+  const playToken = activeAudioToken;
+  const audio = new Audio(src);
+  audio.playbackRate = playbackRate;
+  activeAudio = audio;
+  audio.onended = () => {
+    if (activeAudio === audio) activeAudio = null;
+    onEnded?.();
+  };
+  audio.onerror = () => {
+    if (activeAudio === audio) activeAudio = null;
+    onError?.();
+  };
+  await audio.play();
+  if (playToken !== activeAudioToken) {
+    audio.pause();
+    audio.currentTime = 0;
+    return null;
+  }
+  return audio;
 }

@@ -62,12 +62,89 @@ VOICE_PRESETS = {
         "pace": 0.90,
         "temperature": 0.92,
     },
+    "kmkda-bhopal": {
+        "label": "Kmkda Bhopali (13s Fast Street Tone)",
+        "speaker": "rehan_hi_social",
+        "pitch": 0.08,
+        "pace": 1.03,
+        "temperature": 0.72,
+    },
+    "indori-bhaiya": {
+        "label": "Indori / Malwi Bhaiya (Cheerful Male)",
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.05,
+        "pace": 0.97,
+        "temperature": 0.85,
+    },
     "bagheli-yaar": {
         "label": "Bagheli / Rewa Storyteller (Lively Male)",
         "speaker": "chirag_hi_social",
         "pitch": 0.02,
         "pace": 0.98,
         "temperature": 0.92,
+    },
+    "lucknowi-nawabi": {
+        "label": "Lucknowi Tehzeeb (Polite Nawabi)",
+        "speaker": "kabir_hi_conversational",
+        "pitch": -0.08,
+        "pace": 0.92,
+        "temperature": 0.80,
+    },
+    "kanpuriya-guru": {
+        "label": "Kanpuriya Guru (Sharp Street Male)",
+        "speaker": "vaibhav_hi_social",
+        "pitch": 0.04,
+        "pace": 1.02,
+        "temperature": 0.90,
+    },
+    "banarasi-guru": {
+        "label": "Banarasi Guru (Warm Ghat Style)",
+        "speaker": "rehan_hi_social",
+        "pitch": -0.06,
+        "pace": 0.94,
+        "temperature": 0.88,
+    },
+    "bhojpuri-local": {
+        "label": "Bhojpuri / Patna Local (Expressive)",
+        "speaker": "rahul_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.96,
+        "temperature": 0.91,
+    },
+    "maithili-sweet": {
+        "label": "Maithili / Mithila Sweet (Female)",
+        "speaker": "simran_hi_conversation",
+        "pitch": 0.04,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "haryanvi-tau": {
+        "label": "Haryanvi Desi (Bold Earthy Male)",
+        "speaker": "ashok_hi_character",
+        "pitch": -0.08,
+        "pace": 0.98,
+        "temperature": 0.92,
+    },
+    "punjabi-paaji": {
+        "label": "Punjabi Paaji (Energetic North)",
+        "speaker": "sunny_hi_reels",
+        "pitch": 0.04,
+        "pace": 1.01,
+        "temperature": 0.90,
+    },
+    "mumbaiya-bhidu": {
+        "label": "Mumbaiya Bhidu (Crisp Street Style)",
+        "speaker": "mukul_hi_ads",
+        "pitch": 0.05,
+        "pace": 1.05,
+        "temperature": 0.88,
+    },
+    "braj-local": {
+        "label": "Braj / Chambal Local (Friendly Male)",
+        "speaker": "amit_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.96,
+        "temperature": 0.90,
     },
     "lively-female": {
         "label": "Lively Didi (Expressive Female)",
@@ -828,7 +905,20 @@ class SarvamService:
                 text,
                 flags=re.IGNORECASE,
             )
+            text = re.sub(
+                r"\bla+th?i\b|लाठी",
+                "लट्ठ",
+                text,
+                flags=re.IGNORECASE,
+            )
         return text
+
+    def _postprocess_city_result(
+        self, result: dict[str, Any], style_id: str
+    ) -> dict[str, Any]:
+        if style_id == "bhopal" and isinstance(result.get("adapted_text"), str):
+            result["adapted_text"] = result["adapted_text"].replace("लाठी", "लट्ठ")
+        return result
 
     def generate_city_style(
         self, text: str, style_id: str, style_config: dict[str, Any]
@@ -841,7 +931,7 @@ class SarvamService:
         for provider in (self._generate_with_gemini, self._generate_with_grok):
             offloaded = provider(system_prompt, user_message)
             if offloaded is not None:
-                return offloaded
+                return self._postprocess_city_result(offloaded, style_id)
 
         client = self._get_client()
 
@@ -867,7 +957,7 @@ class SarvamService:
                 )
                 content = response.choices[0].message.content or ""
                 parsed = self._extract_json(content)
-                return parsed
+                return self._postprocess_city_result(parsed, style_id)
             except (ValueError, json.JSONDecodeError, KeyError, IndexError) as exc:
                 last_error = exc
                 continue

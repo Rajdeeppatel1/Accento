@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Mic, Square, Play, Trash2, Upload, CheckCircle2, Send } from 'lucide-react';
-import { getLocations, submitAccentContribution } from '../api.js';
+import { getLocations, submitAccentContribution, playManagedAudio, stopActiveAudio } from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
 
 const MAX_CLIP_SECONDS = 10;
@@ -56,6 +56,7 @@ export default function AddAccentTab() {
     return () => {
       cancelled = true;
       cleanupRecorder();
+      stopActiveAudio();
     };
   }, []);
 
@@ -193,8 +194,9 @@ export default function AddAccentTab() {
 
   function playPreview(url) {
     if (!url) return;
-    const audio = new Audio(url);
-    audio.play().catch(() => setError('Could not play preview audio.'));
+    playManagedAudio(url, {
+      onError: () => setError('Could not play preview audio.'),
+    }).catch(() => setError('Could not play preview audio.'));
   }
 
   async function handleSubmit(e) {

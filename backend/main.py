@@ -31,8 +31,8 @@ MAX_TEXT_LENGTH = 1000
 MAX_AUDIO_BYTES = 5 * 1024 * 1024  # generous ceiling for 20-second voice clips
 MAX_CONTRIBUTION_AUDIO_BYTES = 2 * 1024 * 1024  # max 2 MB per 10-second clip
 REQUIRED_CONTRIBUTION_PHRASES = 5
-RATE_LIMIT_REQUESTS = 10
-CONTRIBUTION_RATE_LIMIT = 3
+RATE_LIMIT_REQUESTS = 60
+CONTRIBUTION_RATE_LIMIT = 5
 RATE_LIMIT_WINDOW_SECONDS = 60
 
 SUPPORTED_TALK_LANGUAGES = {
@@ -101,34 +101,48 @@ def _prune_rate_log(log: dict[str, deque[float]], now: float) -> None:
         del log[ip]
 
 
-def _check_rate_limit(request: Request) -> None:
-    client_ip = request.client.host if request.client else "unknown"
+def _get_client_ip(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "").strip()
+    if forwarded:
+        first = forwarded.split(",")[0].strip()
+        if first:
+            return first
+    return request.client.host if request.client else "unknown"
+
+
+def _enforce_rate_limit(
+    request: Request,
+    log: dict[str, deque[float]],
+    limit: int,
+    detail: str,
+) -> None:
+    client_ip = _get_client_ip(request)
     now = time.monotonic()
-    _prune_rate_log(_request_log, now)
-    window = _request_log[client_ip]
+    _prune_rate_log(log, now)
+    window = log[client_ip]
     while window and (now - window[0]) > RATE_LIMIT_WINDOW_SECONDS:
         window.popleft()
-    if len(window) >= RATE_LIMIT_REQUESTS:
-        raise HTTPException(
-            status_code=429,
-            detail="Rate limit reached (10 requests/minute). Please wait a moment and try again.",
-        )
+    if len(window) >= limit:
+        raise HTTPException(status_code=429, detail=detail)
     window.append(now)
+
+
+def _check_rate_limit(request: Request) -> None:
+    _enforce_rate_limit(
+        request,
+        _request_log,
+        RATE_LIMIT_REQUESTS,
+        f"Rate limit reached ({RATE_LIMIT_REQUESTS} requests/minute). Please wait a moment and try again.",
+    )
 
 
 def _check_contribution_rate_limit(request: Request) -> None:
-    client_ip = request.client.host if request.client else "unknown"
-    now = time.monotonic()
-    _prune_rate_log(_contribution_log, now)
-    window = _contribution_log[client_ip]
-    while window and (now - window[0]) > RATE_LIMIT_WINDOW_SECONDS:
-        window.popleft()
-    if len(window) >= CONTRIBUTION_RATE_LIMIT:
-        raise HTTPException(
-            status_code=429,
-            detail="Too many submissions. Please wait a minute before trying again.",
-        )
-    window.append(now)
+    _enforce_rate_limit(
+        request,
+        _contribution_log,
+        CONTRIBUTION_RATE_LIMIT,
+        "Too many submissions. Please wait a minute before trying again.",
+    )
 
 
 def _load_json(filename: str) -> dict:
@@ -238,11 +252,12 @@ def speak_text(payload: SpeakRequest, request: Request):
             detail="Unsupported voice_id preset.",
         )
     clean_text = payload.text.strip()
-    if not voice_id and voice_clone_service.is_available_for_city(payload.styleId, voice_gender=voice_gender):
+    clone_style = "bhopal" if voice_id == "kmkda-bhopal" else payload.styleId
+    if (not voice_id or voice_id == "kmkda-bhopal") and voice_clone_service.is_available_for_city(clone_style, voice_gender=voice_gender):
         try:
             return voice_clone_service.speak_text(
                 text=clean_text,
-                style_id=payload.styleId,
+                style_id=clone_style,
                 voice_gender=voice_gender,
             )
         except VoiceCloneError:
