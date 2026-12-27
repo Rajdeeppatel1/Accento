@@ -11,7 +11,7 @@
       "framework": "vite",
       "rewrites": [
         {
-          "source": "/((?!accento\\.apk$|\\.well-known/).*)",
+          "source": "/((?!accento\\.apk$|googlea6ab6f55a6a1ad45\\.html$|\\.well-known/).*)",
           "destination": "/index.html"
         }
       ]
