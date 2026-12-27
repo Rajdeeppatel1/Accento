@@ -619,6 +619,7 @@ class SarvamService:
     def __init__(self) -> None:
         self._client: SarvamAI | None = None
         self._tts_cache: OrderedDict[str, str] = OrderedDict()
+        self._grok_auth_failed: bool = False
 
     def _get_client(self) -> SarvamAI:
         if self._client is None:
@@ -690,12 +691,14 @@ class SarvamService:
     def _generate_with_grok(
         self, system_prompt: str, user_message: str
     ) -> dict[str, Any] | None:
-        api_key = os.getenv("GROK_API_KEY", "").strip()
+        if self._grok_auth_failed:
+            return None
+        api_key = (os.getenv("XAI_API_KEY") or os.getenv("GROK_API_KEY") or "").strip()
         if not api_key:
             return None
-        model = os.getenv("GROK_MODEL", "grok-2-latest").strip()
+        model = os.getenv("GROK_MODEL", "grok-3-mini").strip()
         try:
-            with httpx.Client(timeout=20.0) as client:
+            with httpx.Client(timeout=12.0) as client:
                 resp = client.post(
                     "https://api.x.ai/v1/chat/completions",
                     headers={
@@ -711,6 +714,9 @@ class SarvamService:
                         "temperature": 0.4,
                     },
                 )
+            if resp.status_code in (400, 401, 403):
+                self._grok_auth_failed = True
+                return None
             if not resp.is_success:
                 return None
             raw = resp.json()["choices"][0]["message"]["content"] or ""
