@@ -78,6 +78,20 @@ export async function generateCityStyle({ text, styleId }) {
   });
 }
 
+export const DEFAULT_VOICE_OPTIONS = [
+  { id: 'bundeli-didi', label: 'Bundelkhandi Didi (Female Storytelling)' },
+  { id: 'bundeli-bhaiya', label: 'Bundelkhandi Bhaiya (Male Conversational)' },
+  { id: 'bhopali-bhaijaan', label: 'Bhopali Bhaijaan (Deep Sukoon Style)' },
+  { id: 'bagheli-yaar', label: 'Bagheli / Rewa Storyteller (Lively Male)' },
+  { id: 'lively-female', label: 'Lively Didi (Expressive Female)' },
+  { id: 'desi-dada', label: 'Desi Dada (Character Storytelling)' },
+  { id: 'youth-male', label: 'Upbeat Youth (Energetic Male)' },
+  { id: 'soft-female', label: 'Soft Female (Calm Conversational)' },
+  { id: 'warm-male', label: 'Warm Male (Calm Conversational)' },
+  { id: 'marathi-female', label: 'Marathi Local (Female)' },
+  { id: 'marathi-male', label: 'Marathi Local (Male)' },
+];
+
 /**
  * GET /api/voices
  * Returns available recording-inspired voice presets.

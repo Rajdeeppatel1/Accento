@@ -811,11 +811,18 @@ class SarvamService:
         except Exception:
             return None
 
+    def _preprocess_city_text(self, text: str, style_id: str) -> str:
+        if style_id == "bhopal":
+            text = re.sub(r"\bmother\s*fucker\b|मादरचोद", "माकड़ा", text, flags=re.IGNORECASE)
+            text = re.sub(r"\bbh?ee?n\s*chod\b|बहनचोद|भेनचोद|भेंचोद", "भेंकड़ा", text, flags=re.IGNORECASE)
+        return text
+
     def generate_city_style(
         self, text: str, style_id: str, style_config: dict[str, Any]
     ) -> dict[str, Any]:
+        processed_text = self._preprocess_city_text(text, style_id)
         system_prompt = build_style_system_prompt(style_config)
-        user_message = build_style_user_message(text)
+        user_message = build_style_user_message(processed_text)
 
         # Offload text style generation to Gemini or Grok when configured to reduce load on Sarvam
         for provider in (self._generate_with_gemini, self._generate_with_grok):

@@ -14,6 +14,7 @@ import {
 import {
   getLocations,
   getVoices,
+  DEFAULT_VOICE_OPTIONS,
   generateCityStyle,
   speakText,
   getApprovedContributions,
@@ -221,7 +222,7 @@ export default function CityStylesTab() {
   const [notice, setNotice] = useState('');
   const [voiceSource, setVoiceSource] = useState('ai');
   const [voiceGender, setVoiceGender] = useState('female');
-  const [voiceOptions, setVoiceOptions] = useState([]);
+  const [voiceOptions, setVoiceOptions] = useState(DEFAULT_VOICE_OPTIONS);
   const [selectedVoiceId, setSelectedVoiceId] = useState('');
   const [result, setResult] = useState(null);
   const [approvedClips, setApprovedClips] = useState([]);

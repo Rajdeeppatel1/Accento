@@ -12,6 +12,7 @@ import {
   speakText,
   getLocations,
   getVoices,
+  DEFAULT_VOICE_OPTIONS,
   generateCityStyle,
 } from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
@@ -58,7 +59,7 @@ export default function TalkTab() {
   const [sourceLang, setSourceLang] = useState('hi-IN');
   const [targetLang, setTargetLang] = useState('mr-IN');
   const [cityOptions, setCityOptions] = useState([]);
-  const [voiceOptions, setVoiceOptions] = useState([]);
+  const [voiceOptions, setVoiceOptions] = useState(DEFAULT_VOICE_OPTIONS);
   const [selectedVoiceId, setSelectedVoiceId] = useState('');
   const [recordingSlot, setRecordingSlot] = useState(null);
   const [elapsed, setElapsed] = useState(0);
