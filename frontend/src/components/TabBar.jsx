@@ -9,7 +9,10 @@ const TABS = [
 export default function TabBar({ activeTab, onChange }) {
   return (
     <nav aria-label="Primary modes">
-      <div role="tablist" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+      <div
+        role="tablist"
+        className="grid grid-cols-2 gap-1.5 rounded-[16px] bg-[#14183D]/55 p-1.5 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-1 sm:p-1 xl:flex-nowrap"
+      >
         {TABS.map(({ id, label }) => {
           const isActive = activeTab === id;
           return (
@@ -21,7 +24,7 @@ export default function TabBar({ activeTab, onChange }) {
               aria-controls={`panel-${id}`}
               id={`tab-${id}`}
               onClick={() => onChange(id)}
-              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[14px] px-4 py-2 text-sm font-bold transition-transform active:translate-y-[4px] ${
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[14px] px-4 py-2 text-sm font-bold whitespace-nowrap transition-transform active:translate-y-[4px] ${
                 id === 'add-accent' ? 'col-span-2 sm:col-span-1' : ''
               } ${
                 isActive

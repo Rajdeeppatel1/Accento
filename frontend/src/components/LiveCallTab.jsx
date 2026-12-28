@@ -121,7 +121,7 @@ function formatDuration(totalSeconds) {
 
 export default function LiveCallTab() {
   // Setup state
-  const [personaName, setPersonaName] = useState('Aarav');
+  const [personaName, setPersonaName] = useState('');
   const [relationship, setRelationship] = useState('friend');
   const [cityOptions, setCityOptions] = useState([]);
   const [selectedCityId, setSelectedCityId] = useState('bhopal');
@@ -743,23 +743,23 @@ export default function LiveCallTab() {
                   maxLength={60}
                   value={personaName}
                   onChange={(e) => setPersonaName(e.target.value)}
-                  placeholder="e.g. Mom, Aarav, Bhopali Dost, Dadi"
-                  className="w-full rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-3.5 py-2.5 text-sm font-bold text-[#1C2150]"
+                  placeholder="Enter a person's name you want to talk to"
+                  className="w-full rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-3.5 py-2.5 text-sm font-bold text-[#1C2150] placeholder:text-[#8B93B8]"
                 />
               </div>
 
-              <div className="space-y-2 rounded-[14px] bg-[#4A5596]/45 p-3.5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="space-y-2.5 rounded-[14px] bg-[#4A5596]/45 p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]">
                     Person’s Voice
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsCloneModalOpen(true)}
-                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[12px] border border-[#FF5533] bg-[#FF5533] px-3 py-1 text-xs font-extrabold text-[#1C2150]"
+                    className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-[12px] border-2 border-[#FF5533] bg-[#FF5533] px-3.5 py-1.5 text-xs font-extrabold text-[#1C2150] shadow-[0_3px_0_#1C2150] transition-transform hover:bg-[#FF7052] active:translate-y-0.5 sm:text-sm"
                   >
-                    <Mic className="h-3.5 w-3.5" />
-                    <span>Upload / Record Voice</span>
+                    <Mic className="h-4 w-4" />
+                    <span>Clone / Upload Voice</span>
                   </button>
                 </div>
 
@@ -1061,8 +1061,8 @@ export default function LiveCallTab() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Active Phone Console */}
-          <div className="accento-panel flex flex-col justify-between border-2 border-[#1C2150] bg-[#1C2150] p-5 text-[#F4F6FA] sm:p-7 lg:col-span-5">
-            <div className="flex items-start justify-between gap-2">
+          <div className="accento-panel flex flex-col justify-between border-2 border-[#1C2150] bg-[#1C2150] p-4 text-[#F4F6FA] sm:p-7 lg:col-span-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#FF5533]">
                   On Call With
@@ -1215,7 +1215,7 @@ export default function LiveCallTab() {
           </div>
 
           {/* Right: Live Transcript + Type Input */}
-          <div className="accento-panel-soft flex min-h-[420px] flex-col justify-between border-2 border-[#1C2150] bg-[#FFFFFF] p-5 text-[#1C2150] sm:p-6 lg:col-span-7">
+          <div className="accento-panel-soft flex min-h-[340px] flex-col justify-between border-2 border-[#1C2150] bg-[#FFFFFF] p-4 text-[#1C2150] sm:min-h-[420px] sm:p-6 lg:col-span-7">
             <div>
               <h3
                 className="text-base font-extrabold text-[#1C2150]"

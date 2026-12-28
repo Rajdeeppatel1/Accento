@@ -477,12 +477,12 @@ function VoiceGlobe({ selectedCityId, onSelectCityId }) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
         <button
           type="button"
           onClick={() => rotateBy(-45)}
           aria-label="Turn globe left"
-          className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#1C2150]"
+          className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1C2150] sm:px-4 sm:text-sm"
         >
           <RotateCcw className="h-4 w-4" />
           <span>Turn left</span>
@@ -493,7 +493,7 @@ function VoiceGlobe({ selectedCityId, onSelectCityId }) {
             onClick={() => setIsAutoSpinning((prev) => !prev)}
             aria-label={isAutoSpinning ? 'Pause globe rotation' : 'Spin globe'}
             aria-pressed={isAutoSpinning}
-            className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FF5533] px-3.5 py-2 text-sm font-bold text-[#1C2150]"
+            className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FF5533] px-3 py-2 text-xs font-bold text-[#1C2150] sm:px-3.5 sm:text-sm"
           >
             {isAutoSpinning ? (
               <Pause className="h-4 w-4" />
@@ -507,7 +507,7 @@ function VoiceGlobe({ selectedCityId, onSelectCityId }) {
           type="button"
           onClick={() => rotateBy(45)}
           aria-label="Turn globe right"
-          className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FFFFFF] px-4 py-2 text-sm font-bold text-[#1C2150]"
+          className="accento-btn inline-flex items-center gap-1.5 border-2 border-[#1C2150] bg-[#FFFFFF] px-3 py-2 text-xs font-bold text-[#1C2150] sm:px-4 sm:text-sm"
         >
           <span>Turn right</span>
           <RotateCw className="h-4 w-4" />
@@ -1000,33 +1000,38 @@ export default function CityStylesTab() {
     >
       {/* Hero + Voice Globe (2 cols desktop, 1 col phone) */}
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
-        <div className="space-y-5">
-          <h1 className="text-[36px] leading-[1.08] font-extrabold tracking-tight text-[#1C2150] sm:text-[56px]">
+        <div className="space-y-4 sm:space-y-5">
+          <h1 className="text-[32px] leading-[1.1] font-extrabold tracking-tight text-[#1C2150] sm:text-[48px] lg:text-[54px]">
             Every city has a voice.
           </h1>
-          <p className="text-[18px] font-semibold text-[#1C2150]/85">
+          <p className="text-base font-semibold text-[#1C2150]/85 sm:text-[18px]">
             Spin the voice globe, or tap a city.
           </p>
 
           {/* Featured City Chips */}
-          <div className="flex flex-wrap gap-3 pt-1">
-            {quickCities.map(({ place, city }) => {
-              const isSelected = selectedCity?.id === city.id;
-              return (
-                <button
-                  key={city.id}
-                  type="button"
-                  onClick={() => handleSelectCity(place, city)}
-                  className={`accento-chip border-2 border-[#1C2150] px-5 py-2 text-sm font-bold ${
-                    isSelected
-                      ? 'bg-[#FF5533] text-[#1C2150]'
-                      : 'bg-[#FFFFFF] text-[#1C2150] hover:bg-[#F4F6FA]'
-                  }`}
-                >
-                  {city.name}
-                </button>
-              );
-            })}
+          <div className="space-y-3 pt-1">
+            <h2 className="text-xl font-extrabold tracking-tight text-[#1C2150] sm:text-2xl">
+              Select your city
+            </h2>
+            <div className="flex flex-wrap gap-2 sm:gap-2.5">
+              {quickCities.map(({ place, city }) => {
+                const isSelected = selectedCity?.id === city.id;
+                return (
+                  <button
+                    key={city.id}
+                    type="button"
+                    onClick={() => handleSelectCity(place, city)}
+                    className={`accento-chip border-2 border-[#1C2150] px-4 py-2 text-xs font-bold sm:px-5 sm:text-sm ${
+                      isSelected
+                        ? 'bg-[#FF5533] text-[#1C2150]'
+                        : 'bg-[#FFFFFF] text-[#1C2150] hover:bg-[#F4F6FA]'
+                    }`}
+                  >
+                    {city.name}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -1040,8 +1045,8 @@ export default function CityStylesTab() {
 
       {/* Selected City Composer (Navy Panel) */}
       {selectedCity && (
-        <div ref={composerRef} className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="accento-panel bg-[#1C2150] p-5 text-[#F4F6FA] sm:p-6">
+        <div ref={composerRef} className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+          <div className="accento-panel bg-[#1C2150] p-4 text-[#F4F6FA] sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <MapPin className="h-5 w-5 text-[#FF5533]" />
@@ -1170,8 +1175,8 @@ export default function CityStylesTab() {
               </div>
 
               {(voiceOptions.length > 0 || clonedVoices.length > 0) && (
-                <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center justify-between gap-2 sm:justify-start">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 sm:justify-start">
                     <label
                       htmlFor="city-change-voice"
                       className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]/85"
@@ -1181,9 +1186,9 @@ export default function CityStylesTab() {
                     <button
                       type="button"
                       onClick={() => setIsCloneModalOpen(true)}
-                      className="inline-flex min-h-[30px] items-center gap-1 rounded-[10px] border border-[#FF5533] bg-[#FF5533]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#F4F6FA] hover:bg-[#FF5533] hover:text-[#1C2150]"
+                      className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-[12px] border-2 border-[#FF5533] bg-[#FF5533] px-4 py-2 text-xs font-extrabold text-[#1C2150] shadow-[0_3px_0_#1C2150] transition-transform hover:bg-[#FF7052] active:translate-y-0.5 sm:text-sm"
                     >
-                      <Mic className="h-3 w-3" />
+                      <Mic className="h-4 w-4" />
                       <span>Clone Voice</span>
                     </button>
                   </div>
@@ -1372,9 +1377,14 @@ export default function CityStylesTab() {
       {/* Search & All States/Cities Explorer */}
       <div className="space-y-5 pt-2">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-2xl font-extrabold text-[#1C2150]">
-            All States &amp; Cities
-          </h2>
+          <div>
+            <h2 className="text-2xl font-extrabold text-[#1C2150]">
+              All States &amp; Cities
+            </h2>
+            <p className="mt-0.5 text-base font-extrabold text-[#1C2150]/85 sm:text-lg">
+              Select your city
+            </p>
+          </div>
           <div className="relative w-full sm:max-w-xs">
             <Search
               className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#1C2150]"
@@ -1401,14 +1411,14 @@ export default function CityStylesTab() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
           {[...filteredStates, ...filteredUTs].map((place) => {
             const isActive = place.status === 'active';
             const cities = place.cities || [];
             return (
               <article
                 key={place.id}
-                className={`accento-panel-soft border-2 border-[#1C2150] bg-[#FFFFFF] p-5 ${
+                className={`accento-panel-soft border-2 border-[#1C2150] bg-[#FFFFFF] p-4 sm:p-5 ${
                   isActive ? '' : 'opacity-65'
                 }`}
               >

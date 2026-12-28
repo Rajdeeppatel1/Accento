@@ -6,15 +6,21 @@ import CityStylesTab from './components/CityStylesTab.jsx';
 import LearnTab from './components/LearnTab.jsx';
 import AddAccentTab from './components/AddAccentTab.jsx';
 import TermsAgreementModal from './components/TermsAgreementModal.jsx';
+import TutorialModal from './components/TutorialModal.jsx';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('city-styles');
   const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const [isTutorialOpen, setIsTutorialOpen] = useState(false);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#F4F6FA] text-[#1C2150]">
-      <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pt-4 pb-8 sm:px-6 sm:pt-6">
-        <Header activeTab={activeTab} onChange={setActiveTab} />
+      <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-3.5 pt-3.5 pb-8 sm:px-6 sm:pt-6">
+        <Header
+          activeTab={activeTab}
+          onChange={setActiveTab}
+          onOpenTutorial={() => setIsTutorialOpen(true)}
+        />
 
         <main className="mt-6 flex-1">
           {activeTab === 'talk' && <TalkTab />}
@@ -35,7 +41,7 @@ export default function App() {
               Terms &amp; Voice Usage Agreement
             </button>
           </p>
-          <p className="mt-2 text-right text-xs font-semibold text-[#1C2150]">
+          <p className="mt-2 text-center text-xs font-semibold text-[#1C2150] sm:text-right">
             Developed by Rajdeep Patel
           </p>
         </footer>
@@ -44,6 +50,11 @@ export default function App() {
       <TermsAgreementModal
         isOpen={isTermsOpen}
         onClose={() => setIsTermsOpen(false)}
+      />
+
+      <TutorialModal
+        isOpen={isTutorialOpen}
+        onClose={() => setIsTutorialOpen(false)}
       />
     </div>
   );

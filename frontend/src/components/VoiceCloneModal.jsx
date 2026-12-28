@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Mic, Square, Upload, Play, Sparkles, Trash2, X, KeyRound, Copy, Check, Info } from 'lucide-react';
+import { Mic, Square, Upload, Play, Sparkles, Trash2, X, KeyRound, Copy, Check, Info, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import {
   createClonedVoice,
   getSavedClonedVoices,
@@ -104,6 +104,7 @@ export default function VoiceCloneModal({ isOpen, onClose, onVoicesChange, onSel
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [copiedVoiceId, setCopiedVoiceId] = useState('');
+  const [clonedPopup, setClonedPopup] = useState(null);
 
   const recorderRef = useRef(null);
   const streamRef = useRef(null);
@@ -120,6 +121,7 @@ export default function VoiceCloneModal({ isOpen, onClose, onVoicesChange, onSel
       setSavedVoices(getSavedClonedVoices());
       setError('');
       setSuccess('');
+      setClonedPopup(null);
     }
   }, [isOpen]);
 
@@ -286,6 +288,7 @@ export default function VoiceCloneModal({ isOpen, onClose, onVoicesChange, onSel
       onVoicesChange?.(nextList);
       onSelectVoice?.(created.voice_id);
       setSuccess(`Cloned voice ready (${created.voice_id}) and selected!`);
+      setClonedPopup({ id: created.voice_id, name: cleanName });
       setVoiceName('');
       clearSample();
     } catch (err) {
@@ -352,6 +355,7 @@ export default function VoiceCloneModal({ isOpen, onClose, onVoicesChange, onSel
   function handleClose() {
     stopRecording();
     stopActiveAudio();
+    setClonedPopup(null);
     onClose?.();
   }
 
@@ -722,6 +726,71 @@ export default function VoiceCloneModal({ isOpen, onClose, onVoicesChange, onSel
           setAgreedToTerms(true);
         }}
       />
+
+      {clonedPopup && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1C2150]/75 p-4 backdrop-blur-xs"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="voice-cloned-popup-title"
+        >
+          <div className="accento-panel relative w-full max-w-sm border-2 border-[#1C2150] bg-[#F4F6FA] p-6 text-center text-[#1C2150]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#1C2150] bg-[#22C55E] text-[#1C2150]">
+              <CheckCircle2 className="h-8 w-8" />
+            </div>
+
+            <h3
+              id="voice-cloned-popup-title"
+              className="mt-4 text-2xl font-extrabold text-[#1C2150]"
+              style={{ fontFamily: 'var(--font-heading)' }}
+            >
+              Voice Cloned!
+            </h3>
+            <p className="mt-1.5 text-sm font-semibold text-[#1C2150]/80">
+              Your voice <span className="font-extrabold text-[#1C2150]">“{clonedPopup.name}”</span> is cloned and selected.
+            </p>
+
+            <div className="mt-4 flex items-center justify-between gap-2 rounded-[14px] border-2 border-[#1C2150]/25 bg-[#FFFFFF] px-3 py-2 text-left">
+              <div className="min-w-0">
+                <p className="text-[10px] font-extrabold uppercase tracking-wide text-[#1C2150]/60">
+                  Voice Code
+                </p>
+                <p className="truncate text-xs font-bold text-[#1C2150]">{clonedPopup.id}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyVoiceCode(clonedPopup.id)}
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-[10px] border border-[#1C2150]/30 bg-[#F4F6FA] px-2.5 text-[11px] font-extrabold text-[#1C2150] hover:bg-[#FF5533]"
+              >
+                {copiedVoiceId === clonedPopup.id ? (
+                  <Check className="h-3 w-3" />
+                ) : (
+                  <Copy className="h-3 w-3" />
+                )}
+                <span>{copiedVoiceId === clonedPopup.id ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+
+            <div className="mt-5 flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="accento-btn inline-flex w-full items-center justify-center gap-2 border-2 border-[#1C2150] bg-[#FF5533] px-4 py-2.5 text-sm font-extrabold text-[#1C2150]"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Go Back</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setClonedPopup(null)}
+                className="inline-flex min-h-[38px] w-full items-center justify-center rounded-[14px] border-2 border-[#1C2150]/25 bg-[#FFFFFF] px-4 py-1.5 text-xs font-extrabold text-[#1C2150] hover:bg-[#4A5596]/10"
+              >
+                Clone Another Voice
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -75,10 +75,8 @@
 
 /* Voice Globe (only allowed gradient besides mic orbs) */
 .voice-globe-sphere {
-  width: 300px;
-  height: 300px;
-  max-width: calc(100vw - 2rem);
-  max-height: calc(100vw - 2rem);
+  width: min(300px, calc(100vw - 3rem));
+  height: min(300px, calc(100vw - 3rem));
   border-radius: 9999px;
   border: 3px solid #1C2150;
   background: radial-gradient(circle at 30% 25%, #6270BA 0%, #4A5596 28%, #1C2150 72%, #13173A 100%);

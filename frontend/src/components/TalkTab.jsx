@@ -536,13 +536,13 @@ export default function TalkTab() {
               </div>
 
               <div
-                className={`grid grid-cols-1 gap-2 ${
-                  voiceOptions.length > 0 ? 'sm:grid-cols-2' : ''
+                className={`grid grid-cols-1 gap-2.5 ${
+                  voiceOptions.length > 0 || clonedVoices.length > 0 ? 'sm:grid-cols-2' : ''
                 }`}
               >
                 {(voiceOptions.length > 0 || clonedVoices.length > 0) && (
-                  <div className="min-w-0">
-                    <div className="mb-1 flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 flex-col justify-end">
+                    <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                       <label
                         htmlFor="talk-change-voice"
                         className="block text-[10px] font-bold uppercase tracking-wide text-[#F4F6FA]/80 sm:text-xs"
@@ -553,9 +553,9 @@ export default function TalkTab() {
                         type="button"
                         disabled={Boolean(recordingSlot) || isBusy}
                         onClick={() => setIsCloneModalOpen(true)}
-                        className="inline-flex items-center gap-1 rounded-[10px] border border-[#FF5533] bg-[#FF5533]/20 px-2 py-0.5 text-[10px] font-bold text-[#F4F6FA] hover:bg-[#FF5533] hover:text-[#1C2150] disabled:opacity-45"
+                        className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-[12px] border-2 border-[#FF5533] bg-[#FF5533] px-3.5 py-1.5 text-xs font-extrabold text-[#1C2150] shadow-[0_3px_0_#1C2150] transition-transform hover:bg-[#FF7052] active:translate-y-0.5 disabled:opacity-45 sm:text-sm"
                       >
-                        <Mic className="h-2.5 w-2.5" />
+                        <Mic className="h-4 w-4" />
                         <span>Clone Voice</span>
                       </button>
                     </div>
@@ -587,10 +587,10 @@ export default function TalkTab() {
                   </div>
                 )}
 
-                <div className="min-w-0">
+                <div className="flex min-w-0 flex-col justify-end">
                   <label
                     htmlFor="talk-source-lang"
-                    className="mb-1 block text-[10px] font-bold uppercase tracking-wide text-[#F4F6FA]/80 sm:text-xs"
+                    className="mb-1.5 block text-[10px] font-bold uppercase tracking-wide text-[#F4F6FA]/80 sm:text-xs"
                   >
                     Language
                   </label>
@@ -740,7 +740,7 @@ export default function TalkTab() {
           </div>
 
           <div className="mt-4 flex flex-col items-center gap-2 sm:mt-6 sm:gap-3">
-            <div className="flex w-full flex-wrap items-center justify-center gap-2">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:justify-center">
               <button
                 type="button"
                 disabled={!result?.audioUrl && !result?.audioBase64}
