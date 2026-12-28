@@ -10,8 +10,8 @@ from typing import Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from fastapi.responses import FileResponse, StreamingResponse
+from pydantic import BaseModel, ConfigDict, Field
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -19,7 +19,12 @@ DATA_DIR = BASE_DIR / "data"
 load_dotenv(BASE_DIR / ".env")
 
 from sarvam_client import VOICE_PRESETS, SarvamServiceError, sarvam_service  # noqa: E402
-from voice_clone_client import VoiceCloneError, voice_clone_service  # noqa: E402
+from voice_clone_client import (  # noqa: E402
+    ALLOWED_SAMPLE_EXTS,
+    VoiceCloneError,
+    is_valid_sarvam_voice_id,
+    voice_clone_service,
+)
 from supabase_client import (  # noqa: E402
     ALLOWED_AUDIO_MIME_TYPES,
     SupabaseConfigError,
@@ -30,6 +35,7 @@ from supabase_client import (  # noqa: E402
 MAX_TEXT_LENGTH = 1000
 MAX_AUDIO_BYTES = 5 * 1024 * 1024  # generous ceiling for 20-second voice clips
 MAX_CONTRIBUTION_AUDIO_BYTES = 2 * 1024 * 1024  # max 2 MB per 10-second clip
+MAX_VOICE_CLONE_AUDIO_BYTES = 15 * 1024 * 1024  # max 15 MB for 5–60s voice-clone sample
 REQUIRED_CONTRIBUTION_PHRASES = 5
 RATE_LIMIT_REQUESTS = 60
 CONTRIBUTION_RATE_LIMIT = 5
@@ -71,6 +77,7 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["X-Voice-Source", "X-Voice-Id"],
 )
 
 
@@ -151,23 +158,45 @@ def _load_json(filename: str) -> dict:
         return json.load(f)
 
 
-class GenerateRequest(BaseModel):
+class _StrippedModel(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+
+class GenerateRequest(_StrippedModel):
     text: str = Field(..., min_length=1, max_length=MAX_TEXT_LENGTH)
     styleId: str = Field(..., min_length=1)
 
 
-class SpeakRequest(BaseModel):
+class SpeakRequest(_StrippedModel):
     text: str = Field(..., min_length=1, max_length=MAX_TEXT_LENGTH)
     language_code: str = Field(default="hi-IN")
     styleId: Optional[str] = None
     voice_gender: Optional[str] = Field(default=None)
     voice_id: Optional[str] = Field(default=None)
+    pace: Optional[float] = Field(default=None, ge=0.5, le=2.0)
 
 
-class TranslateRequest(BaseModel):
+class TranslateRequest(_StrippedModel):
     text: str = Field(..., min_length=1, max_length=MAX_TEXT_LENGTH)
     source: str
     target: str
+
+
+class LiveCallTurnItem(_StrippedModel):
+    role: str
+    content: str = Field(..., min_length=1, max_length=MAX_TEXT_LENGTH)
+
+
+class LiveCallTurnRequest(_StrippedModel):
+    message: str = Field(default="__OPENING_CALL__", min_length=1, max_length=MAX_TEXT_LENGTH)
+    history: list[LiveCallTurnItem] = Field(default_factory=list)
+    persona_name: str = Field(default="Dost", min_length=1, max_length=60)
+    styleId: Optional[str] = None
+    language_code: str = Field(default="hi-IN")
+    talking_way: str = Field(default="warm")
+    relationship: str = Field(default="friend")
+    custom_note: Optional[str] = Field(default=None, max_length=300)
+    is_opening: bool = Field(default=False)
 
 
 @app.get("/health")
@@ -198,11 +227,9 @@ def get_voices():
     }
 
 
-@app.post("/api/generate")
-def generate_city_style(payload: GenerateRequest, request: Request):
-    _check_rate_limit(request)
+def _get_merged_style_config(style_id: str) -> dict:
     styles = _load_json("styles.json")
-    style_config = styles.get(payload.styleId)
+    style_config = styles.get(style_id)
     if not style_config:
         raise HTTPException(
             status_code=404,
@@ -220,6 +247,13 @@ def generate_city_style(payload: GenerateRequest, request: Request):
                 base_expressions.append(expr)
                 seen.add(expr["phrase"])
     merged_config["expressions"] = base_expressions
+    return merged_config
+
+
+@app.post("/api/generate")
+def generate_city_style(payload: GenerateRequest, request: Request):
+    _check_rate_limit(request)
+    merged_config = _get_merged_style_config(payload.styleId)
 
     try:
         return sarvam_service.generate_city_style(
@@ -231,9 +265,53 @@ def generate_city_style(payload: GenerateRequest, request: Request):
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
-@app.post("/api/speak")
-def speak_text(payload: SpeakRequest, request: Request):
+@app.post("/api/live-call/turn")
+def live_call_turn(payload: LiveCallTurnRequest, request: Request):
     _check_rate_limit(request)
+    if payload.language_code not in SUPPORTED_TALK_LANGUAGES:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported language code for live call.",
+        )
+    allowed_ways = {"warm", "casual", "playful", "respectful", "supportive", "motivational"}
+    talking_way = payload.talking_way.strip().lower()
+    if talking_way not in allowed_ways:
+        talking_way = "warm"
+
+    allowed_relationships = {"friend", "parent", "partner", "sibling", "elder", "custom"}
+    relationship = payload.relationship.strip().lower()
+    if relationship not in allowed_relationships:
+        relationship = "friend"
+
+    style_id = payload.styleId.strip() if payload.styleId else None
+    style_config = _get_merged_style_config(style_id) if style_id else None
+
+    clean_history = [
+        {"role": "assistant" if item.role == "assistant" else "user", "content": item.content.strip()}
+        for item in payload.history[-12:]
+        if item.content.strip()
+    ]
+
+    try:
+        return sarvam_service.generate_live_call_reply(
+            message=payload.message.strip(),
+            history=clean_history,
+            persona_name=payload.persona_name.strip(),
+            talking_way=talking_way,
+            relationship=relationship,
+            custom_note=payload.custom_note,
+            language_code=payload.language_code,
+            style_id=style_id,
+            style_config=style_config,
+            is_opening=payload.is_opening,
+        )
+    except SarvamServiceError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+def _validate_speak_request(
+    payload: SpeakRequest,
+) -> tuple[str, Optional[str], Optional[str], bool]:
     if payload.language_code not in SUPPORTED_TALK_LANGUAGES:
         raise HTTPException(
             status_code=400,
@@ -246,12 +324,44 @@ def speak_text(payload: SpeakRequest, request: Request):
             detail="voice_gender must be 'male' or 'female'.",
         )
     voice_id = payload.voice_id.strip() if payload.voice_id else None
-    if voice_id is not None and voice_id not in VOICE_PRESETS:
+    is_sarvam_clone = is_valid_sarvam_voice_id(voice_id)
+    if voice_id is not None and not is_sarvam_clone and voice_id not in VOICE_PRESETS:
         raise HTTPException(
             status_code=400,
-            detail="Unsupported voice_id preset.",
+            detail="Unsupported voice_id preset or invalid cloned voice ID (expected svc-...).",
         )
-    clean_text = payload.text.strip()
+    return payload.text.strip(), voice_gender, voice_id, is_sarvam_clone
+
+
+def _prime_audio_stream(chunks):
+    iterator = iter(chunks)
+    first_chunk = next(iterator, None)
+    if not first_chunk:
+        raise RuntimeError("Audio stream returned empty data.")
+
+    def _generator():
+        yield first_chunk
+        yield from iterator
+
+    return _generator()
+
+
+@app.post("/api/speak")
+def speak_text(payload: SpeakRequest, request: Request):
+    _check_rate_limit(request)
+    clean_text, voice_gender, voice_id, is_sarvam_clone = _validate_speak_request(payload)
+
+    if is_sarvam_clone and voice_id:
+        try:
+            return voice_clone_service.speak_with_voice_id(
+                text=clean_text,
+                voice_id=voice_id,
+                language_code=payload.language_code,
+                pace=payload.pace if payload.pace is not None else 1.0,
+            )
+        except VoiceCloneError as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+
     clone_style = "bhopal" if voice_id == "kmkda-bhopal" else payload.styleId
     if (not voice_id or voice_id == "kmkda-bhopal") and voice_clone_service.is_available_for_city(clone_style, voice_gender=voice_gender):
         try:
@@ -259,6 +369,8 @@ def speak_text(payload: SpeakRequest, request: Request):
                 text=clean_text,
                 style_id=clone_style,
                 voice_gender=voice_gender,
+                language_code=payload.language_code,
+                pace=payload.pace if payload.pace is not None else 1.0,
             )
         except VoiceCloneError:
             pass  # Fall back to Sarvam TTS if cloning fails or quota is exhausted
@@ -270,6 +382,7 @@ def speak_text(payload: SpeakRequest, request: Request):
             style_id=payload.styleId,
             voice_gender=voice_gender,
             voice_id=voice_id,
+            pace=payload.pace,
         )
         result.setdefault("voice_source", "ai")
         return result
@@ -277,14 +390,166 @@ def speak_text(payload: SpeakRequest, request: Request):
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
+@app.post("/api/speak/stream")
+def speak_text_stream(payload: SpeakRequest, request: Request):
+    _check_rate_limit(request)
+    clean_text, voice_gender, voice_id, is_sarvam_clone = _validate_speak_request(payload)
+
+    if is_sarvam_clone and voice_id:
+        try:
+            gen = _prime_audio_stream(
+                voice_clone_service.stream_with_voice_id(
+                    text=clean_text,
+                    voice_id=voice_id,
+                    language_code=payload.language_code,
+                    pace=payload.pace if payload.pace is not None else 1.0,
+                )
+            )
+            return StreamingResponse(
+                gen,
+                media_type="audio/mpeg",
+                headers={
+                    "Cache-Control": "no-store",
+                    "X-Voice-Source": "cloned",
+                    "X-Voice-Id": voice_id,
+                },
+            )
+        except (VoiceCloneError, RuntimeError) as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    clone_style = "bhopal" if voice_id == "kmkda-bhopal" else payload.styleId
+    if (not voice_id or voice_id == "kmkda-bhopal") and voice_clone_service.is_available_for_city(clone_style, voice_gender=voice_gender):
+        try:
+            gen = _prime_audio_stream(
+                voice_clone_service.stream_city_text(
+                    text=clean_text,
+                    style_id=clone_style,
+                    voice_gender=voice_gender,
+                    language_code=payload.language_code,
+                    pace=payload.pace if payload.pace is not None else 1.0,
+                )
+            )
+            return StreamingResponse(
+                gen,
+                media_type="audio/mpeg",
+                headers={
+                    "Cache-Control": "no-store",
+                    "X-Voice-Source": "cloned",
+                },
+            )
+        except (VoiceCloneError, RuntimeError):
+            pass  # Fall back to Sarvam TTS streaming
+
+    try:
+        gen = _prime_audio_stream(
+            sarvam_service.stream_speak_text(
+                text=clean_text,
+                language_code=payload.language_code,
+                style_id=payload.styleId,
+                voice_gender=voice_gender,
+                voice_id=voice_id,
+                pace=payload.pace,
+            )
+        )
+        return StreamingResponse(
+            gen,
+            media_type="audio/mpeg",
+            headers={
+                "Cache-Control": "no-store",
+                "X-Voice-Source": "ai",
+            },
+        )
+    except (SarvamServiceError, RuntimeError) as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.post("/api/voice-clone/create")
+async def create_voice_clone(
+    request: Request,
+    file: UploadFile = File(...),
+    name: str = Form(...),
+    language: str = Form("hi-IN"),
+    consent: str = Form(...),
+    gender: Optional[str] = Form(default=None),
+):
+    _check_contribution_rate_limit(request)
+
+    if consent.lower() not in {"true", "1", "yes", "on"}:
+        await file.close()
+        raise HTTPException(
+            status_code=400,
+            detail="You must agree to the Voice Usage & Terms Agreement before cloning a voice.",
+        )
+
+    clean_name = name.strip()
+    if not clean_name or len(clean_name) > 60:
+        await file.close()
+        raise HTTPException(
+            status_code=400,
+            detail="Please enter a voice name (1–60 characters).",
+        )
+    if language not in SUPPORTED_TALK_LANGUAGES:
+        await file.close()
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported language code for voice cloning.",
+        )
+
+    clean_gender = gender.strip().lower() if gender else None
+    if clean_gender is not None and clean_gender not in {"male", "female", ""}:
+        await file.close()
+        raise HTTPException(
+            status_code=400,
+            detail="gender must be 'male' or 'female'.",
+        )
+    if clean_gender == "":
+        clean_gender = None
+
+    filename = file.filename or "voice_sample.wav"
+    ext = Path(filename).suffix.lower()
+    content_type = (file.content_type or "").split(";")[0].strip().lower()
+    if content_type not in ALLOWED_AUDIO_MIME_TYPES and ext not in ALLOWED_SAMPLE_EXTS:
+        await file.close()
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported audio format. Use wav, mp3, m4a, ogg, or webm.",
+        )
+
+    audio_bytes = await file.read()
+    await file.close()
+
+    if not audio_bytes:
+        raise HTTPException(
+            status_code=400,
+            detail="Audio clip is empty. Please record or upload a 5–15 second clip.",
+        )
+    if len(audio_bytes) > MAX_VOICE_CLONE_AUDIO_BYTES:
+        raise HTTPException(
+            status_code=400,
+            detail="Audio clip is too large (max 15 MB).",
+        )
+
+    try:
+        return voice_clone_service.create_cloned_voice(
+            audio_bytes=audio_bytes,
+            filename=filename,
+            name=clean_name,
+            language=language,
+            gender=clean_gender,
+        )
+    except VoiceCloneError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
 @app.post("/api/transcribe")
 async def transcribe_audio(
     request: Request,
     audio: UploadFile = File(...),
-    language_code: str = Form("hi-IN"),
+    language_code: str = Form("auto"),
 ):
     _check_rate_limit(request)
-    if language_code not in SUPPORTED_TALK_LANGUAGES:
+    if language_code != "auto" and language_code not in SUPPORTED_TALK_LANGUAGES:
+        await audio.close()
         raise HTTPException(
             status_code=400,
             detail="Unsupported language code for speech transcription.",
@@ -334,6 +599,15 @@ def translate_text(payload: TranslateRequest, request: Request):
         )
     except SarvamServiceError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+_EXT_TO_AUDIO_MIME = {
+    ".webm": "audio/webm",
+    ".mp3": "audio/mpeg",
+    ".wav": "audio/wav",
+    ".ogg": "audio/ogg",
+    ".m4a": "audio/mp4",
+}
 
 
 @app.post("/api/contributions")
@@ -393,6 +667,9 @@ async def create_contribution(
             )
 
         content_type = (upload.content_type or "").split(";")[0].strip().lower()
+        if content_type not in ALLOWED_AUDIO_MIME_TYPES:
+            ext = Path(upload.filename or "").suffix.lower()
+            content_type = _EXT_TO_AUDIO_MIME.get(ext, "")
         if content_type not in ALLOWED_AUDIO_MIME_TYPES:
             await upload.close()
             raise HTTPException(

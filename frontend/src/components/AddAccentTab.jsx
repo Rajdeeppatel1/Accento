@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Mic, Square, Play, Trash2, Upload, CheckCircle2, Send } from 'lucide-react';
 import { getLocations, submitAccentContribution, playManagedAudio, stopActiveAudio } from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
+import TermsAgreementModal from './TermsAgreementModal.jsx';
 
 const MAX_CLIP_SECONDS = 10;
 const PHRASE_COUNT = 5;
@@ -24,6 +25,8 @@ export default function AddAccentTab() {
   const [selectedCity, setSelectedCity] = useState('');
   const [phrases, setPhrases] = useState(emptyPhrases);
   const [consent, setConsent] = useState(false);
+  const [hasAcceptedTermsModal, setHasAcceptedTermsModal] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   const [recordingIndex, setRecordingIndex] = useState(null);
   const [elapsed, setElapsed] = useState(0);
@@ -458,11 +461,33 @@ export default function AddAccentTab() {
             <input
               type="checkbox"
               checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
+              onChange={(e) => {
+                if (!hasAcceptedTermsModal) {
+                  setIsTermsOpen(true);
+                  return;
+                }
+                setConsent(e.target.checked);
+              }}
               className="mt-0.5 h-4 w-4 shrink-0 accent-[#FF5533]"
             />
             <span>
-              I give permission for these recordings and phrases to be reviewed. Approved clips will be public on Accento.
+              I give permission for these recordings and phrases to be reviewed and used by Accento with no future claims, and I agree to the{' '}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsTermsOpen(true);
+                }}
+                className="font-extrabold text-[#F4F6FA] underline decoration-[#FF5533] decoration-2 underline-offset-2 hover:text-[#FF5533]"
+              >
+                Terms &amp; Voice Usage Agreement
+              </button>
+              . Approved clips will be public on Accento.
+              {!hasAcceptedTermsModal && (
+                <span className="mt-1 block text-[11px] font-bold text-[#FF5533]">
+                  Click to open &amp; read the Terms &amp; Agreement before checking.
+                </span>
+              )}
             </span>
           </label>
 
@@ -488,6 +513,15 @@ export default function AddAccentTab() {
           </button>
         </form>
       </div>
+
+      <TermsAgreementModal
+        isOpen={isTermsOpen}
+        onClose={() => setIsTermsOpen(false)}
+        onAccept={() => {
+          setHasAcceptedTermsModal(true);
+          setConsent(true);
+        }}
+      />
     </section>
   );
 }

@@ -236,7 +236,24 @@ function buildQuizDeck() {
   });
 }
 
+const LEARN_PROGRESS_KEY = 'accento_learn_progress_v1';
+
+function loadLearnProgress() {
+  try {
+    const raw = localStorage.getItem(LEARN_PROGRESS_KEY);
+    if (!raw) return { xp: 0, bestStreak: 0 };
+    const parsed = JSON.parse(raw);
+    return {
+      xp: Number.isFinite(parsed?.xp) && parsed.xp >= 0 ? parsed.xp : 0,
+      bestStreak: Number.isFinite(parsed?.bestStreak) && parsed.bestStreak >= 0 ? parsed.bestStreak : 0,
+    };
+  } catch {
+    return { xp: 0, bestStreak: 0 };
+  }
+}
+
 export default function LearnTab() {
+  const [initialProgress] = useState(() => loadLearnProgress());
   const [mode, setMode] = useState('quiz'); // 'quiz' | 'phrasebook'
   const [selectedLang, setSelectedLang] = useState('hindi');
   const [phrases, setPhrases] = useState([]);
@@ -251,13 +268,21 @@ export default function LearnTab() {
   const [deck, setDeck] = useState(() => buildQuizDeck());
   const [qIndex, setQIndex] = useState(0);
   const [selectedOpt, setSelectedOpt] = useState(null);
-  const [xp, setXp] = useState(0);
+  const [xp, setXp] = useState(initialProgress.xp);
   const [streak, setStreak] = useState(0);
-  const [bestStreak, setBestStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(initialProgress.bestStreak);
   const [correctCount, setCorrectCount] = useState(0);
   const [hearts, setHearts] = useState(3);
   const [quizAudioLoading, setQuizAudioLoading] = useState(false);
   const quizReqIdRef = useRef(0);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LEARN_PROGRESS_KEY, JSON.stringify({ xp, bestStreak }));
+    } catch {
+      // ignore storage errors
+    }
+  }, [xp, bestStreak]);
 
   async function loadPhrases() {
     setIsLoadingPhrases(true);
@@ -409,9 +434,7 @@ export default function LearnTab() {
     setDeck(buildQuizDeck());
     setQIndex(0);
     setSelectedOpt(null);
-    setXp(0);
     setStreak(0);
-    setBestStreak(0);
     setCorrectCount(0);
     setHearts(3);
     setError('');

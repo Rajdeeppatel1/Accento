@@ -10,12 +10,16 @@ import io
 import json
 import os
 import re
-from typing import Any
+from typing import Any, Iterator
 
 from sarvamai import SarvamAI
 import httpx
 
-from prompts import build_style_system_prompt, build_style_user_message
+from prompts import (
+    build_live_call_system_prompt,
+    build_style_system_prompt,
+    build_style_user_message,
+)
 
 MAX_TTS_CACHE_ITEMS = 128
 FLUENT_PACE_OFFSET = 0.20
@@ -822,9 +826,14 @@ class SarvamService:
             "expressions": data["expressions"],
         }
 
-    def _generate_with_gemini(
-        self, system_prompt: str, user_message: str
-    ) -> dict[str, Any] | None:
+    def _call_gemini_chat(
+        self,
+        system_prompt: str,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float = 0.3,
+        response_mime_type: str | None = None,
+    ) -> str | None:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not api_key:
             return None
@@ -833,13 +842,21 @@ class SarvamService:
             f"https://generativelanguage.googleapis.com/v1beta/models/"
             f"{model}:generateContent?key={api_key}"
         )
+        contents = [
+            {
+                "role": "model" if msg.get("role") == "assistant" else "user",
+                "parts": [{"text": msg.get("content", "")}],
+            }
+            for msg in messages
+            if msg.get("content")
+        ]
+        gen_cfg: dict[str, Any] = {"temperature": temperature}
+        if response_mime_type:
+            gen_cfg["responseMimeType"] = response_mime_type
         payload = {
             "system_instruction": {"parts": [{"text": system_prompt}]},
-            "contents": [{"role": "user", "parts": [{"text": user_message}]}],
-            "generationConfig": {
-                "temperature": 0.3,
-                "responseMimeType": "application/json",
-            },
+            "contents": contents,
+            "generationConfig": gen_cfg,
         }
         try:
             with httpx.Client(timeout=20.0) as client:
@@ -850,22 +867,27 @@ class SarvamService:
             if not candidates:
                 return None
             parts = candidates[0].get("content", {}).get("parts") or []
-            raw = "".join(p.get("text", "") for p in parts)
-            return self._extract_json(raw)
+            raw = "".join(p.get("text", "") for p in parts).strip()
+            return raw or None
         except Exception:
             return None
 
-    def _generate_with_grok(
-        self, system_prompt: str, user_message: str
-    ) -> dict[str, Any] | None:
+    def _call_grok_chat(
+        self,
+        system_prompt: str,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float = 0.3,
+    ) -> str | None:
         if self._grok_auth_failed:
             return None
         api_key = (os.getenv("XAI_API_KEY") or os.getenv("GROK_API_KEY") or "").strip()
         if not api_key:
             return None
         model = os.getenv("GROK_MODEL", "grok-3-mini").strip()
+        full_messages = [{"role": "system", "content": system_prompt}, *messages]
         try:
-            with httpx.Client(timeout=12.0) as client:
+            with httpx.Client(timeout=15.0) as client:
                 resp = client.post(
                     "https://api.x.ai/v1/chat/completions",
                     headers={
@@ -874,11 +896,8 @@ class SarvamService:
                     },
                     json={
                         "model": model,
-                        "messages": [
-                            {"role": "system", "content": system_prompt},
-                            {"role": "user", "content": user_message},
-                        ],
-                        "temperature": 0.3,
+                        "messages": full_messages,
+                        "temperature": temperature,
                     },
                 )
             if resp.status_code in (400, 401, 403):
@@ -886,7 +905,38 @@ class SarvamService:
                 return None
             if not resp.is_success:
                 return None
-            raw = resp.json()["choices"][0]["message"]["content"] or ""
+            raw = (resp.json()["choices"][0]["message"]["content"] or "").strip()
+            return raw or None
+        except Exception:
+            return None
+
+    def _generate_with_gemini(
+        self, system_prompt: str, user_message: str
+    ) -> dict[str, Any] | None:
+        raw = self._call_gemini_chat(
+            system_prompt,
+            [{"role": "user", "content": user_message}],
+            temperature=0.3,
+            response_mime_type="application/json",
+        )
+        if not raw:
+            return None
+        try:
+            return self._extract_json(raw)
+        except Exception:
+            return None
+
+    def _generate_with_grok(
+        self, system_prompt: str, user_message: str
+    ) -> dict[str, Any] | None:
+        raw = self._call_grok_chat(
+            system_prompt,
+            [{"role": "user", "content": user_message}],
+            temperature=0.3,
+        )
+        if not raw:
+            return None
+        try:
             return self._extract_json(raw)
         except Exception:
             return None
@@ -970,6 +1020,78 @@ class SarvamService:
             "Model did not return valid JSON after retry. Please try again."
         ) from last_error
 
+    def generate_live_call_reply(
+        self,
+        *,
+        message: str,
+        history: list[dict[str, str]],
+        persona_name: str,
+        talking_way: str,
+        relationship: str = "friend",
+        custom_note: str | None = None,
+        language_code: str = "hi-IN",
+        style_id: str | None = None,
+        style_config: dict[str, Any] | None = None,
+        is_opening: bool = False,
+    ) -> dict[str, str]:
+        processed_msg = (
+            "The caller just dialed you and you picked up the phone. Say your natural opening hello in character."
+            if is_opening
+            else self._preprocess_city_text(message, style_id or "")
+        )
+        system_prompt = build_live_call_system_prompt(
+            persona_name=persona_name,
+            talking_way=talking_way,
+            relationship=relationship,
+            custom_note=custom_note,
+            language_code=language_code,
+            style_config=style_config,
+            is_opening=is_opening,
+        )
+        chat_messages = [
+            *history[-10:],
+            {"role": "user", "content": processed_msg},
+        ]
+
+        def _clean_spoken_reply(raw_text: str) -> str:
+            cleaned = re.sub(r"\*\*(.+?)\*\*", r"\1", raw_text)
+            cleaned = re.sub(r"\*[^*]+\*", "", cleaned)
+            cleaned = re.sub(r"[#*_`~]+", "", cleaned)
+            cleaned = re.sub(r"\s+", " ", cleaned).strip()
+            if style_id == "bhopal":
+                cleaned = cleaned.replace("लाठी", "लट्ठ")
+            return cleaned[:900]
+
+        for offloader in (
+            lambda: self._call_gemini_chat(system_prompt, chat_messages, temperature=0.7),
+            lambda: self._call_grok_chat(system_prompt, chat_messages, temperature=0.7),
+        ):
+            reply = offloader()
+            if reply:
+                cleaned = _clean_spoken_reply(reply)
+                if cleaned:
+                    return {"reply_text": cleaned}
+
+        client = self._get_client()
+        try:
+            response = client.chat.completions(
+                model="sarvam-105b-conversations",
+                messages=[{"role": "system", "content": system_prompt}, *chat_messages],
+                temperature=0.7,
+                max_tokens=300,
+            )
+            content = (response.choices[0].message.content or "").strip()
+            cleaned = _clean_spoken_reply(content)
+            if not cleaned:
+                raise SarvamServiceError("Live call reply was empty.")
+            return {"reply_text": cleaned}
+        except SarvamServiceError:
+            raise
+        except Exception as exc:
+            raise SarvamServiceError(
+                f"Live call reply failed: {type(exc).__name__}"
+            ) from exc
+
     def _cache_key(
         self,
         text: str,
@@ -977,8 +1099,10 @@ class SarvamService:
         style_id: str | None,
         voice_gender: str | None = None,
         voice_id: str | None = None,
+        pace: float | None = None,
     ) -> str:
-        payload = f"v2|{language_code}|{style_id or ''}|{voice_gender or ''}|{voice_id or ''}|{text.strip()}"
+        pace_key = round(float(pace), 2) if pace is not None else ""
+        payload = f"v3|{language_code}|{style_id or ''}|{voice_gender or ''}|{voice_id or ''}|{pace_key}|{text.strip()}"
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     def _put_cache(self, key: str, audio_base64: str) -> None:
@@ -987,20 +1111,15 @@ class SarvamService:
         while len(self._tts_cache) > MAX_TTS_CACHE_ITEMS:
             self._tts_cache.popitem(last=False)
 
-    def speak_text(
+    def _build_tts_kwargs(
         self,
         text: str,
-        language_code: str = "hi-IN",
-        style_id: str | None = None,
-        voice_gender: str | None = None,
-        voice_id: str | None = None,
-    ) -> dict[str, str]:
-        cache_key = self._cache_key(text, language_code, style_id, voice_gender, voice_id)
-        if cache_key in self._tts_cache:
-            self._tts_cache.move_to_end(cache_key)
-            return {"audio_base64": self._tts_cache[cache_key]}
-
-        client = self._get_client()
+        language_code: str,
+        style_id: str | None,
+        voice_gender: str | None,
+        voice_id: str | None,
+        pace: float | None = None,
+    ) -> tuple[dict[str, Any], str | None]:
         preset = VOICE_PRESETS.get(voice_id or "", {})
         city_profile = CITY_VOICE_PROFILES.get(style_id or "", {})
         active_profile = preset or city_profile
@@ -1012,24 +1131,54 @@ class SarvamService:
             or city_profile.get("speaker")
             or DEFAULT_SPEAKERS.get(language_code)
         )
+        base_pace = active_profile.get("pace", 1.0)
+        if pace is not None:
+            fluent_pace = round(min(2.0, max(0.5, float(pace))), 2)
+        else:
+            fluent_pace = round(min(2.0, max(MIN_FLUENT_PACE, base_pace + FLUENT_PACE_OFFSET)), 2)
+        base_temp = active_profile.get("temperature", 0.65)
+        fluent_temp = round(min(MAX_FLUENT_TEMPERATURE, max(0.01, base_temp)), 2)
+
+        kwargs: dict[str, Any] = {
+            "text": text,
+            "language_code": language_code,
+            "model": "bulbul:v4-flash",
+            "output_audio_codec": "mp3",
+            "speech_sample_rate": 24000,
+            "pace": fluent_pace,
+            "temperature": fluent_temp,
+            "enable_preprocessing": True,
+        }
+        if "pitch" in active_profile:
+            kwargs["pitch"] = active_profile["pitch"]
+        return kwargs, speaker
+
+    def speak_text(
+        self,
+        text: str,
+        language_code: str = "hi-IN",
+        style_id: str | None = None,
+        voice_gender: str | None = None,
+        voice_id: str | None = None,
+        pace: float | None = None,
+    ) -> dict[str, str]:
+        cache_key = self._cache_key(text, language_code, style_id, voice_gender, voice_id, pace)
+        if cache_key in self._tts_cache:
+            self._tts_cache.move_to_end(cache_key)
+            return {"audio_base64": self._tts_cache[cache_key]}
+
+        client = self._get_client()
+        base_kwargs, speaker = self._build_tts_kwargs(
+            text=text,
+            language_code=language_code,
+            style_id=style_id,
+            voice_gender=voice_gender,
+            voice_id=voice_id,
+            pace=pace,
+        )
 
         def _call(use_speaker: str | None):
-            base_pace = active_profile.get("pace", 1.0)
-            fluent_pace = round(min(2.0, max(MIN_FLUENT_PACE, base_pace + FLUENT_PACE_OFFSET)), 2)
-            base_temp = active_profile.get("temperature", 0.65)
-            fluent_temp = round(min(MAX_FLUENT_TEMPERATURE, max(0.01, base_temp)), 2)
-
-            kwargs: dict[str, Any] = {
-                "text": text,
-                "language_code": language_code,
-                "model": "bulbul:v4-flash",
-                "output_audio_codec": "mp3",
-                "pace": fluent_pace,
-                "temperature": fluent_temp,
-                "enable_preprocessing": True,
-            }
-            if "pitch" in active_profile:
-                kwargs["pitch"] = active_profile["pitch"]
+            kwargs = dict(base_kwargs)
             if use_speaker:
                 kwargs["speaker"] = use_speaker
             return client.text_to_speech.convert(**kwargs)
@@ -1057,27 +1206,97 @@ class SarvamService:
                 f"Speech synthesis failed: {type(exc).__name__}"
             ) from exc
 
-    def transcribe_audio(
-        self, audio_bytes: bytes, filename: str, language_code: str = "hi-IN"
-    ) -> dict[str, str]:
+    def stream_speak_text(
+        self,
+        text: str,
+        language_code: str = "hi-IN",
+        style_id: str | None = None,
+        voice_gender: str | None = None,
+        voice_id: str | None = None,
+        pace: float | None = None,
+    ) -> Iterator[bytes]:
+        """Streams MP3 audio bytes from Sarvam bulbul:v4-flash at 24 kHz."""
         client = self._get_client()
-        buffer = io.BytesIO(audio_bytes)
-        buffer.name = filename or "recording.webm"
+        base_kwargs, speaker = self._build_tts_kwargs(
+            text=text,
+            language_code=language_code,
+            style_id=style_id,
+            voice_gender=voice_gender,
+            voice_id=voice_id,
+            pace=pace,
+        )
+
+        def _call_stream(use_speaker: str | None):
+            kwargs = dict(base_kwargs)
+            if use_speaker:
+                kwargs["speaker"] = use_speaker
+            return client.text_to_speech.convert_stream(**kwargs)
+
         try:
-            response = client.speech_to_text.transcribe(
-                file=buffer,
-                model="saaras:v4",
-                mode="transcribe",
-                language_code=language_code,
-            )
-            transcript = getattr(response, "transcript", "") or ""
-            return {"text": transcript.strip()}
+            try:
+                stream = _call_stream(speaker)
+                for chunk in stream:
+                    if chunk:
+                        yield chunk
+            except Exception:
+                if speaker:
+                    stream = _call_stream(None)
+                    for chunk in stream:
+                        if chunk:
+                            yield chunk
+                else:
+                    raise
+        except SarvamServiceError:
+            raise
         except Exception as exc:
             raise SarvamServiceError(
-                f"Transcription failed: {type(exc).__name__}"
+                f"Speech streaming failed: {type(exc).__name__}"
             ) from exc
-        finally:
-            buffer.close()
+
+    def transcribe_audio(
+        self, audio_bytes: bytes, filename: str, language_code: str = "auto"
+    ) -> dict[str, str]:
+        client = self._get_client()
+        safe_name = filename or "recording.webm"
+        try:
+            with io.BytesIO(audio_bytes) as dictate_buf:
+                dictate_buf.name = safe_name
+                response = client.dictate.transcribe(
+                    file=(safe_name, dictate_buf),
+                    language_code=language_code or "auto",
+                )
+            text = (getattr(response, "text", None) or getattr(response, "transcript", None) or "").strip()
+            raw_transcript = (getattr(response, "transcript", None) or text).strip()
+            detected = getattr(response, "language_code", None) or language_code
+            return {
+                "text": text,
+                "transcript": raw_transcript,
+                "language_code": detected,
+                "engine": "dictate",
+            }
+        except Exception:
+            # Fall back to saaras:v4 speech-to-text if Dictate is unavailable or rejects a format
+            stt_lang = "unknown" if language_code == "auto" else language_code
+            with io.BytesIO(audio_bytes) as stt_buf:
+                stt_buf.name = safe_name
+                try:
+                    response = client.speech_to_text.transcribe(
+                        file=stt_buf,
+                        model="saaras:v4",
+                        mode="transcribe",
+                        language_code=stt_lang,
+                    )
+                    transcript = (getattr(response, "transcript", "") or "").strip()
+                    return {
+                        "text": transcript,
+                        "transcript": transcript,
+                        "language_code": getattr(response, "language_code", None) or stt_lang,
+                        "engine": "saaras:v4",
+                    }
+                except Exception as exc:
+                    raise SarvamServiceError(
+                        f"Transcription failed: {type(exc).__name__}"
+                    ) from exc
 
     def translate_text(
         self, text: str, source: str, target: str

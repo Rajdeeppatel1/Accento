@@ -205,6 +205,10 @@ export function getDefaultVoiceForCity(cityId) {
   return CITY_DEFAULT_VOICES[cityId] || '';
 }
 
+export function getLanguageForCity(cityId) {
+  return getDefaultVoiceForCity(cityId).startsWith('marathi-') ? 'mr-IN' : 'hi-IN';
+}
+
 /**
  * GET /api/voices
  * Returns available recording-inspired voice presets.
@@ -215,10 +219,10 @@ export async function getVoices() {
 
 /**
  * POST /api/speak
- * Request: { text, language_code, styleId?, voice_gender?, voice_id? }
- * Response: { audio_base64, voice_source? }
+ * Request: { text, language_code, styleId?, voice_gender?, voice_id?, pace? }
+ * Response: { audio_base64, voice_source?, voice_id?, request_id? }
  */
-export async function speakText({ text, language_code = 'hi-IN', styleId, voiceGender, voiceId }) {
+export async function speakText({ text, language_code = 'hi-IN', styleId, voiceGender, voiceId, pace }) {
   return apiFetch('/api/speak', {
     method: 'POST',
     body: JSON.stringify({
@@ -227,8 +231,141 @@ export async function speakText({ text, language_code = 'hi-IN', styleId, voiceG
       ...(styleId ? { styleId } : {}),
       ...(voiceGender ? { voice_gender: voiceGender } : {}),
       ...(voiceId ? { voice_id: voiceId } : {}),
+      ...(typeof pace === 'number' ? { pace } : {}),
     }),
   });
+}
+
+/**
+ * POST /api/speak/stream
+ * Streams MP3 audio from Sarvam (bulbul:v4-flash 24kHz or Instant Voice Cloning).
+ * Returns { audioUrl, voice_source }.
+ */
+export async function speakTextStream({
+  text,
+  language_code = 'hi-IN',
+  styleId,
+  voiceGender,
+  voiceId,
+  pace,
+}) {
+  let response;
+  try {
+    response = await fetch(buildUrl('/api/speak/stream'), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        text,
+        language_code,
+        ...(styleId ? { styleId } : {}),
+        ...(voiceGender ? { voice_gender: voiceGender } : {}),
+        ...(voiceId ? { voice_id: voiceId } : {}),
+        ...(typeof pace === 'number' ? { pace } : {}),
+      }),
+    });
+  } catch {
+    throw new Error(
+      'Unable to reach the Accento server for streaming audio. Check VITE_API_URL.'
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(await parseErrorMessage(response));
+  }
+
+  const voiceSource = response.headers.get('X-Voice-Source') === 'cloned' ? 'cloned' : 'ai';
+  const blob = await response.blob();
+  if (!blob.size) {
+    throw new Error('Streaming audio returned empty data.');
+  }
+  const mp3Blob = blob.type ? blob : new Blob([blob], { type: 'audio/mpeg' });
+  return {
+    audioUrl: URL.createObjectURL(mp3Blob),
+    voice_source: voiceSource,
+  };
+}
+
+/**
+ * POST /api/voice-clone/create
+ * Creates a saved Sarvam cloned voice (svc-...) from a 5-15s audio clip.
+ */
+export async function createClonedVoice({
+  audioFile,
+  name,
+  language = 'hi-IN',
+  gender,
+  consent = false,
+}) {
+  const formData = new FormData();
+  const filename = audioFile?.name || 'voice_sample.wav';
+  formData.append('file', audioFile, filename);
+  formData.append('name', name);
+  formData.append('language', language);
+  formData.append('consent', consent ? 'true' : 'false');
+  if (gender) {
+    formData.append('gender', gender);
+  }
+
+  let response;
+  try {
+    response = await fetch(buildUrl('/api/voice-clone/create'), {
+      method: 'POST',
+      body: formData,
+    });
+  } catch {
+    throw new Error(
+      'Unable to reach the Accento server for voice cloning. Check VITE_API_URL.'
+    );
+  }
+
+  if (!response.ok) {
+    throw new Error(await parseErrorMessage(response));
+  }
+
+  return response.json();
+}
+
+const CLONED_VOICES_STORAGE_KEY = 'accento_cloned_voices_v1';
+
+export function isSarvamClonedVoiceId(voiceId) {
+  return typeof voiceId === 'string' && /^svc-[A-Za-z0-9_-]{4,128}$/.test(voiceId.trim());
+}
+
+export function getSavedClonedVoices() {
+  try {
+    const raw = localStorage.getItem(CLONED_VOICES_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((v) => v && isSarvamClonedVoiceId(v.id) && typeof v.label === 'string');
+  } catch {
+    return [];
+  }
+}
+
+export function saveClonedVoice(voice) {
+  const cleanId = String(voice?.id || '').trim();
+  const cleanLabel = String(voice?.label || '').trim();
+  if (!isSarvamClonedVoiceId(cleanId) || !cleanLabel) return getSavedClonedVoices();
+  const existing = getSavedClonedVoices().filter((v) => v.id !== cleanId);
+  const next = [{ id: cleanId, label: cleanLabel, language: voice.language || 'hi-IN' }, ...existing].slice(0, 20);
+  try {
+    localStorage.setItem(CLONED_VOICES_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage quota errors
+  }
+  return next;
+}
+
+export function removeClonedVoice(voiceId) {
+  const next = getSavedClonedVoices().filter((v) => v.id !== voiceId);
+  try {
+    localStorage.setItem(CLONED_VOICES_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage quota errors
+  }
+  return next;
 }
 
 /**
@@ -270,6 +407,37 @@ export async function translateText({ text, source, target }) {
   return apiFetch('/api/translate', {
     method: 'POST',
     body: JSON.stringify({ text, source, target }),
+  });
+}
+
+/**
+ * POST /api/live-call/turn
+ * Generates an in-character spoken reply for a live call turn.
+ */
+export async function sendLiveCallTurn({
+  message = '__OPENING_CALL__',
+  history = [],
+  personaName = 'Dost',
+  styleId,
+  languageCode = 'hi-IN',
+  talkingWay = 'warm',
+  relationship = 'friend',
+  customNote,
+  isOpening = false,
+}) {
+  return apiFetch('/api/live-call/turn', {
+    method: 'POST',
+    body: JSON.stringify({
+      message,
+      history,
+      persona_name: personaName,
+      ...(styleId ? { styleId } : {}),
+      language_code: languageCode,
+      talking_way: talkingWay,
+      relationship,
+      ...(customNote ? { custom_note: customNote } : {}),
+      is_opening: isOpening,
+    }),
   });
 }
 

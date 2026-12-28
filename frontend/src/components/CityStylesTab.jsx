@@ -14,25 +14,38 @@ import {
   Play as PlayIcon,
   Mic,
   Square,
+  Copy,
+  Check,
 } from 'lucide-react';
 import {
   getLocations,
   getVoices,
   DEFAULT_VOICE_OPTIONS,
   getDefaultVoiceForCity,
+  getLanguageForCity,
   generateCityStyle,
   speakText,
+  speakTextStream,
   transcribeAudio,
   getApprovedContributions,
+  getSavedClonedVoices,
+  isSarvamClonedVoiceId,
   stopActiveAudio,
   beginAudioRequest,
   isCurrentAudioRequest,
   playManagedAudio,
 } from '../api.js';
 import { LoadingBanner, ErrorBanner } from './StatusFeedback.jsx';
+import VoiceCloneModal from './VoiceCloneModal.jsx';
 
 const MAX_CHARS = 1000;
 const MAX_RECORDING_SECONDS = 20;
+
+const SAMPLE_PROMPTS = [
+  'आज शाम को चाय पीने चलें?',
+  'भाई, जल्दी आ जाओ सब इंतज़ार कर रहे हैं।',
+  'आज का दिन बहुत बढ़िया रहा, अब थोड़ा आराम करते हैं।',
+];
 
 const GLOBE_ITEMS = [
   { id: 'bhopal', label: 'भोपाल', lat: 12, lon: 0, isCity: true },
@@ -522,6 +535,8 @@ export default function CityStylesTab() {
   const [voiceSource, setVoiceSource] = useState('ai');
   const [voiceGender, setVoiceGender] = useState('female');
   const [voiceOptions, setVoiceOptions] = useState(DEFAULT_VOICE_OPTIONS);
+  const [clonedVoices, setClonedVoices] = useState(() => getSavedClonedVoices());
+  const [isCloneModalOpen, setIsCloneModalOpen] = useState(false);
   const [selectedVoiceId, setSelectedVoiceId] = useState('');
   const [result, setResult] = useState(null);
   const [approvedClips, setApprovedClips] = useState([]);
@@ -529,10 +544,12 @@ export default function CityStylesTab() {
   const [isRecording, setIsRecording] = useState(false);
   const [recordingElapsed, setRecordingElapsed] = useState(0);
   const [isTranscribing, setIsTranscribing] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const composerRef = useRef(null);
   const speakReqIdRef = useRef(0);
   const convertReqIdRef = useRef(0);
+  const streamAudioUrlRef = useRef('');
   const mediaRecorderRef = useRef(null);
   const streamRef = useRef(null);
   const chunksRef = useRef([]);
@@ -562,6 +579,10 @@ export default function CityStylesTab() {
     return () => {
       cancelActiveRecording();
       stopActiveAudio();
+      if (streamAudioUrlRef.current) {
+        URL.revokeObjectURL(streamAudioUrlRef.current);
+        streamAudioUrlRef.current = '';
+      }
     };
   }, []);
 
@@ -605,6 +626,7 @@ export default function CityStylesTab() {
     setError('');
     setNotice('');
     setVoiceSource('ai');
+    setCopied(false);
   }
 
   function handleSelectCity(place, city) {
@@ -680,7 +702,7 @@ export default function CityStylesTab() {
     try {
       const data = await transcribeAudio({
         audioFile: blob,
-        language_code: 'hi-IN',
+        language_code: 'auto',
       });
       const spoken = (data?.text || '').trim();
       if (!spoken) {
@@ -811,6 +833,7 @@ export default function CityStylesTab() {
     setIsSpeaking(false);
     const reqId = ++convertReqIdRef.current;
     setIsConverting(true);
+    setCopied(false);
     try {
       const data = await generateCityStyle({
         text: text.trim(),
@@ -844,23 +867,55 @@ export default function CityStylesTab() {
     setLocalPlayingUrl('');
     setIsSpeaking(true);
     try {
-      const data = await speakText({
+      const speakPayload = {
         text: targetText,
-        language_code: 'hi-IN',
+        language_code: getLanguageForCity(selectedCity.id),
         styleId: selectedCity.id,
         voiceGender,
         ...(selectedVoiceId ? { voiceId: selectedVoiceId } : {}),
-      });
-      if (speakReqIdRef.current !== reqId || !isCurrentAudioRequest(token)) return;
-      if (data.audio_base64) {
-        setVoiceSource(data.voice_source === 'cloned' ? 'cloned' : 'ai');
+      };
+
+      let played = false;
+      try {
+        const streamRes = await speakTextStream(speakPayload);
+        if (speakReqIdRef.current !== reqId || !isCurrentAudioRequest(token)) {
+          URL.revokeObjectURL(streamRes.audioUrl);
+          return;
+        }
+        if (streamAudioUrlRef.current) {
+          URL.revokeObjectURL(streamAudioUrlRef.current);
+        }
+        streamAudioUrlRef.current = streamRes.audioUrl;
+        setVoiceSource(
+          streamRes.voice_source === 'cloned' || isSarvamClonedVoiceId(selectedVoiceId)
+            ? 'cloned'
+            : 'ai'
+        );
         setIsSpeaking(false);
-        await playManagedAudio(`data:audio/mp3;base64,${data.audio_base64}`, {
+        await playManagedAudio(streamRes.audioUrl, {
           expectedToken: token,
           onError: () => setError('Could not play audio for this phrase.'),
         });
-      } else {
-        setNotice(data.message || 'No audio returned for this phrase.');
+        played = true;
+      } catch (streamErr) {
+        if (isSarvamClonedVoiceId(selectedVoiceId)) {
+          throw streamErr;
+        }
+      }
+
+      if (!played) {
+        const data = await speakText(speakPayload);
+        if (speakReqIdRef.current !== reqId || !isCurrentAudioRequest(token)) return;
+        if (data.audio_base64) {
+          setVoiceSource(data.voice_source === 'cloned' ? 'cloned' : 'ai');
+          setIsSpeaking(false);
+          await playManagedAudio(`data:audio/mp3;base64,${data.audio_base64}`, {
+            expectedToken: token,
+            onError: () => setError('Could not play audio for this phrase.'),
+          });
+        } else {
+          setNotice(data.message || 'No audio returned for this phrase.');
+        }
       }
     } catch (err) {
       if (speakReqIdRef.current === reqId && isCurrentAudioRequest(token)) {
@@ -870,6 +925,17 @@ export default function CityStylesTab() {
       if (speakReqIdRef.current === reqId) {
         setIsSpeaking(false);
       }
+    }
+  }
+
+  async function handleCopyAdapted() {
+    if (!result?.adapted_text || !navigator?.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(result.adapted_text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // ignore clipboard restrictions
     }
   }
 
@@ -1025,6 +1091,24 @@ export default function CityStylesTab() {
               className="mt-2 w-full resize-none rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-4 py-3 text-base text-[#1C2150] placeholder:text-[#8B93B8] focus:border-[#FF5533] focus:outline-none"
             />
 
+            {/* 1-click sample prompts */}
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {SAMPLE_PROMPTS.map((sample) => (
+                <button
+                  key={sample}
+                  type="button"
+                  disabled={isConverting || isRecording || isTranscribing}
+                  onClick={() => {
+                    setText(sample);
+                    if (error) setError('');
+                  }}
+                  className="rounded-full border border-[#8B93B8]/60 bg-[#4A5596]/40 px-3 py-1 text-left text-[11px] font-semibold text-[#F4F6FA] transition-colors hover:border-[#FF5533] hover:bg-[#FF5533] hover:text-[#1C2150] disabled:opacity-45"
+                >
+                  {sample}
+                </button>
+              ))}
+            </div>
+
             {/* Voice input mic */}
             <div className="mt-3">
               <button
@@ -1085,14 +1169,24 @@ export default function CityStylesTab() {
                 </div>
               </div>
 
-              {voiceOptions.length > 0 && (
+              {(voiceOptions.length > 0 || clonedVoices.length > 0) && (
                 <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
-                  <label
-                    htmlFor="city-change-voice"
-                    className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]/85"
-                  >
-                    Change Voice
-                  </label>
+                  <div className="flex items-center justify-between gap-2 sm:justify-start">
+                    <label
+                      htmlFor="city-change-voice"
+                      className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]/85"
+                    >
+                      Change Voice
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setIsCloneModalOpen(true)}
+                      className="inline-flex min-h-[30px] items-center gap-1 rounded-[10px] border border-[#FF5533] bg-[#FF5533]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#F4F6FA] hover:bg-[#FF5533] hover:text-[#1C2150]"
+                    >
+                      <Mic className="h-3 w-3" />
+                      <span>Clone Voice</span>
+                    </button>
+                  </div>
                   <select
                     id="city-change-voice"
                     value={selectedVoiceId}
@@ -1100,11 +1194,22 @@ export default function CityStylesTab() {
                     className="min-h-[40px] w-full min-w-0 rounded-[14px] border-2 border-[#4A5596] bg-[#F4F6FA] px-3 py-1.5 text-xs font-bold text-[#1C2150] sm:max-w-[260px]"
                   >
                     <option value="">Auto ({selectedCity.name} · {voiceGender})</option>
-                    {voiceOptions.map((v) => (
-                      <option key={v.id} value={v.id}>
-                        {v.label}
-                      </option>
-                    ))}
+                    {clonedVoices.length > 0 && (
+                      <optgroup label="Cloned Voices">
+                        {clonedVoices.map((v) => (
+                          <option key={v.id} value={v.id}>
+                            {v.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                    <optgroup label="Accent Presets">
+                      {voiceOptions.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.label}
+                        </option>
+                      ))}
+                    </optgroup>
                   </select>
                 </div>
               )}
@@ -1136,7 +1241,7 @@ export default function CityStylesTab() {
               <Info className="h-4 w-4 shrink-0 text-[#FF5533]" />
               <span>
                 {voiceSource === 'cloned'
-                  ? 'Voice cloned from local speaker audio dataset'
+                  ? 'Voice cloned via Instant Voice Cloning'
                   : 'AI voice, not a verified local accent'}
               </span>
             </div>
@@ -1194,13 +1299,24 @@ export default function CityStylesTab() {
 
             {result ? (
               <article className="accento-panel space-y-4 bg-[#1C2150] p-5 text-[#F4F6FA] sm:p-6">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-[#F4F6FA]/80">
                     {selectedCity.name} style
                   </span>
-                  <span className="rounded-full bg-[#FF5533] px-3 py-0.5 text-xs font-bold text-[#1C2150]">
-                    Unverified local style
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyAdapted}
+                      aria-label="Copy adapted text"
+                      className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[#F4F6FA]/30 bg-[#4A5596] px-3 py-1 text-xs font-bold text-[#F4F6FA] hover:bg-[#FF5533] hover:text-[#1C2150]"
+                    >
+                      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                      <span>{copied ? 'Copied' : 'Copy'}</span>
+                    </button>
+                    <span className="rounded-full bg-[#FF5533] px-3 py-0.5 text-xs font-bold text-[#1C2150]">
+                      Unverified local style
+                    </span>
+                  </div>
                 </div>
 
                 <p className="text-xl font-bold leading-relaxed text-[#F4F6FA]">
@@ -1347,6 +1463,18 @@ export default function CityStylesTab() {
           })}
         </div>
       </div>
+
+      <VoiceCloneModal
+        isOpen={isCloneModalOpen}
+        onClose={() => setIsCloneModalOpen(false)}
+        onVoicesChange={(next) => {
+          setClonedVoices(next);
+          if (isSarvamClonedVoiceId(selectedVoiceId) && !next.some((v) => v.id === selectedVoiceId)) {
+            setSelectedVoiceId('');
+          }
+        }}
+        onSelectVoice={(voiceId) => setSelectedVoiceId(voiceId)}
+      />
     </section>
   );
 }
