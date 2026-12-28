@@ -199,6 +199,48 @@ const CITY_DEFAULT_VOICES = {
   raigad: 'marathi-male',
   thane: 'marathi-male',
   kolhapur: 'marathi-male',
+  panaji: 'marathi-female',
+  raipur: 'bagheli-yaar',
+  ranchi: 'bhojpuri-local',
+  gurugram: 'haryanvi-tau',
+  chandigarh: 'punjabi-paaji',
+  ludhiana: 'punjabi-paaji',
+  jaipur: 'braj-local',
+  jodhpur: 'braj-local',
+  shimla: 'soft-female',
+  dehradun: 'warm-male',
+  jammu: 'punjabi-paaji',
+  srinagar: 'soft-female',
+  leh: 'soft-female',
+  gangtok: 'soft-female',
+  itanagar: 'soft-female',
+  'sri-vijaya-puram': 'soft-female',
+};
+
+const CITY_LANGUAGES = {
+  visakhapatnam: 'te-IN',
+  vijayawada: 'te-IN',
+  hyderabad: 'te-IN',
+  chennai: 'ta-IN',
+  madurai: 'ta-IN',
+  puducherry: 'ta-IN',
+  bengaluru: 'kn-IN',
+  mysuru: 'kn-IN',
+  thiruvananthapuram: 'ml-IN',
+  kochi: 'ml-IN',
+  kavaratti: 'ml-IN',
+  kolkata: 'bn-IN',
+  agartala: 'bn-IN',
+  ahmedabad: 'gu-IN',
+  surat: 'gu-IN',
+  daman: 'gu-IN',
+  bhubaneswar: 'od-IN',
+  guwahati: 'en-IN',
+  imphal: 'en-IN',
+  shillong: 'en-IN',
+  aizawl: 'en-IN',
+  kohima: 'en-IN',
+  panaji: 'mr-IN',
 };
 
 export function getDefaultVoiceForCity(cityId) {
@@ -206,6 +248,9 @@ export function getDefaultVoiceForCity(cityId) {
 }
 
 export function getLanguageForCity(cityId) {
+  if (CITY_LANGUAGES[cityId]) {
+    return CITY_LANGUAGES[cityId];
+  }
   return getDefaultVoiceForCity(cityId).startsWith('marathi-') ? 'mr-IN' : 'hi-IN';
 }
 

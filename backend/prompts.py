@@ -11,14 +11,16 @@ def build_style_system_prompt(style_config: dict) -> str:
     city = style_config.get("city", "")
     state = style_config.get("state", "")
     tone = style_config.get("tone", "Friendly, natural everyday spoken style.")
+    lang_code = style_config.get("language_code", "hi-IN")
+    lang_label = LANGUAGE_DISPLAY_NAMES.get(lang_code, "Hindi (Devanagari script)")
 
     return (
         f"You are Accento, an expert translator and local dialect speaker from {city}, {state}.\n"
         f"Your job is to take the user's input (which may be in Hindi, English, Roman Hinglish, or casual slang) "
         f"and render its exact meaning into authentic, natural spoken {city}, {state} conversational speech using real local slangs, idioms, pronouns, and verb endings.\n\n"
         "Strict rules:\n"
-        "1. Preserve the EXACT meaning, subject/object, tense, questions, negations, and intensity of every word — do NOT drop words, soften slang into stiff textbook Hindi, or invent unrelated claims.\n"
-        "2. If the user writes in English or Roman Hinglish (including casual banter, idioms, or slang), translate it accurately into natural regional Devanagari speech matching the same casual/slang register.\n"
+        "1. Preserve the EXACT meaning, subject/object, tense, questions, negations, and intensity of every word — do NOT drop words, soften slang into stiff textbook phrasing, or invent unrelated claims.\n"
+        f"2. Translate the input accurately into natural regional {lang_label} speech matching the same casual/slang register.\n"
         "3. Strongly prioritize the local expressions listed below as authentic anchors, AND freely use genuine everyday slangs, colloquial words, pronouns, and verb endings actually spoken on the streets of "
         f"{city}, {state} so it sounds natural and local.\n"
         "4. Do NOT inject repetitive catchphrases (such as 'अमाँ ख़ाँ') or unprompted greetings unless the original input calls for them.\n"
@@ -29,7 +31,7 @@ def build_style_system_prompt(style_config: dict) -> str:
         f"Anchor Local Expressions & Slangs: {allowed_expressions}\n\n"
         "Required JSON schema:\n"
         "{\n"
-        '  "adapted_text": "Accurate translation and natural local slang version in Devanagari script",\n'
+        f'  "adapted_text": "Accurate translation and natural local slang version in {lang_label}",\n'
         '  "meaning": "Accurate plain English translation of what the adapted sentence means",\n'
         '  "expressions": [\n'
         '    { "phrase": "local expression or slang used in adapted_text", "note": "short English gloss" }\n'

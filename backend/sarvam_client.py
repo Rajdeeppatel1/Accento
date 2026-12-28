@@ -779,6 +779,212 @@ CITY_VOICE_PROFILES = {
         "pace": 1.01,
         "temperature": 0.92,
     },
+    "ludhiana": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 1.00,
+        "temperature": 0.91,
+    },
+    "chandigarh": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 1.00,
+        "temperature": 0.89,
+    },
+    "gurugram": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 1.02,
+        "temperature": 0.90,
+    },
+    "raipur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "ranchi": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "jaipur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.03,
+        "pace": 0.96,
+        "temperature": 0.90,
+    },
+    "jodhpur": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.06,
+        "pace": 0.94,
+        "temperature": 0.91,
+    },
+    "shimla": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "dehradun": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": -0.02,
+        "pace": 0.96,
+        "temperature": 0.88,
+    },
+    "srinagar": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.94,
+        "temperature": 0.88,
+    },
+    "jammu": {
+        "speaker": "aditya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.98,
+        "temperature": 0.90,
+    },
+    "leh": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.93,
+        "temperature": 0.86,
+    },
+    "itanagar": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "gangtok": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.03,
+        "pace": 0.94,
+        "temperature": 0.88,
+    },
+    "sri-vijaya-puram": {
+        "speaker": "kavya_hi_conversational",
+        "pitch": 0.01,
+        "pace": 0.96,
+        "temperature": 0.87,
+    },
+    "panaji": {
+        "speaker": "ishita_mr_conversational",
+        "pitch": 0.02,
+        "pace": 0.94,
+        "temperature": 0.88,
+    },
+    "visakhapatnam": {
+        "pitch": 0.01,
+        "pace": 0.97,
+        "temperature": 0.88,
+    },
+    "vijayawada": {
+        "pitch": 0.0,
+        "pace": 0.98,
+        "temperature": 0.89,
+    },
+    "hyderabad": {
+        "pitch": 0.02,
+        "pace": 1.00,
+        "temperature": 0.90,
+    },
+    "chennai": {
+        "pitch": 0.02,
+        "pace": 1.00,
+        "temperature": 0.90,
+    },
+    "madurai": {
+        "pitch": 0.0,
+        "pace": 0.96,
+        "temperature": 0.89,
+    },
+    "puducherry": {
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "bengaluru": {
+        "pitch": 0.01,
+        "pace": 0.98,
+        "temperature": 0.89,
+    },
+    "mysuru": {
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "thiruvananthapuram": {
+        "pitch": 0.01,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "kochi": {
+        "pitch": 0.02,
+        "pace": 0.98,
+        "temperature": 0.90,
+    },
+    "kavaratti": {
+        "pitch": 0.01,
+        "pace": 0.94,
+        "temperature": 0.87,
+    },
+    "kolkata": {
+        "pitch": 0.02,
+        "pace": 0.96,
+        "temperature": 0.89,
+    },
+    "agartala": {
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "ahmedabad": {
+        "pitch": 0.02,
+        "pace": 0.98,
+        "temperature": 0.89,
+    },
+    "surat": {
+        "pitch": 0.03,
+        "pace": 1.00,
+        "temperature": 0.90,
+    },
+    "daman": {
+        "pitch": 0.01,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "bhubaneswar": {
+        "pitch": 0.01,
+        "pace": 0.96,
+        "temperature": 0.88,
+    },
+    "guwahati": {
+        "pitch": 0.01,
+        "pace": 0.96,
+        "temperature": 0.88,
+    },
+    "imphal": {
+        "pitch": 0.02,
+        "pace": 0.95,
+        "temperature": 0.88,
+    },
+    "shillong": {
+        "pitch": 0.02,
+        "pace": 0.96,
+        "temperature": 0.88,
+    },
+    "aizawl": {
+        "pitch": 0.01,
+        "pace": 0.95,
+        "temperature": 0.87,
+    },
+    "kohima": {
+        "pitch": 0.01,
+        "pace": 0.96,
+        "temperature": 0.88,
+    },
 }
 
 
@@ -1125,10 +1331,15 @@ class SarvamService:
         active_profile = preset or city_profile
         normalized_gender = (voice_gender or "").strip().lower()
         gender_speaker = GENDER_SPEAKERS.get(language_code, {}).get(normalized_gender)
+        city_speaker = (
+            city_profile.get("speaker")
+            if language_code in ("hi-IN", "mr-IN")
+            else None
+        )
         speaker = (
             preset.get("speaker")
             or gender_speaker
-            or city_profile.get("speaker")
+            or city_speaker
             or DEFAULT_SPEAKERS.get(language_code)
         )
         base_pace = active_profile.get("pace", 1.0)

@@ -77,6 +77,14 @@ const QUICK_FEATURED_IDS = [
   'amritsar',
   'mumbai',
   'pune',
+  'hyderabad',
+  'chennai',
+  'bengaluru',
+  'kochi',
+  'kolkata',
+  'ahmedabad',
+  'jaipur',
+  'bhubaneswar',
 ];
 
 function sortActiveFirst(items) {

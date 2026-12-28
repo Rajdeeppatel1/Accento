@@ -5,28 +5,94 @@
     "verified": false,
     "tone": "Warm, expressive Old Bhopal everyday & street Hindi ('सुकून से' or lively banter cadence) — relaxed or punchy delivery with -रिये/-रिया/-रा verb endings (कर रिया, हो रिया, मांग रा), मती, अपन, लाला, मियां, and कोई मसला थोड़ी है phrasing. Never add 'अमाँ ख़ाँ' or forced catchphrases to sentences; only use a greeting/address if the original sentence addresses someone.",
     "expressions": [
-      { "phrase": "साब", "note": "Warm, respectful Bhopali address (sir / buddy)" },
-      { "phrase": "भाईजान", "note": "Friendly, brotherly address" },
-      { "phrase": "उस्ताद", "note": "Classic Bhopali friendly address for a buddy or guy" },
-      { "phrase": "लाला", "note": "Classic casual Old Bhopal street address for buddy / guy" },
-      { "phrase": "मियां", "note": "Classic warm Old Bhopal address for friend / guy" },
-      { "phrase": "अपन", "note": "Casual, brotherly way of saying I / we instead of main/hum" },
-      { "phrase": "माकड़ा", "note": "Bhopali slang equivalent used ONLY when translating strong swear/cuss banter" },
-      { "phrase": "भेंकड़ा", "note": "Bhopali slang equivalent used ONLY when translating strong swear/cuss banter" },
-      { "phrase": "अरे भिया", "note": "Friendly, casual way to address someone" },
-      { "phrase": "कर रिया / हो रिया / मांग रा", "note": "Fast everyday Old Bhopal spoken verb cadence" },
-      { "phrase": "बोल रिए / कर रिये हैं", "note": "Relaxed Bhopali verb cadence" },
-      { "phrase": "सुकून से", "note": "Unhurriedly, peacefully, without rush" },
-      { "phrase": "मसला नहीं है / कोई मसला थोड़ी है", "note": "No problem / not an issue at all" },
-      { "phrase": "कोई लाइन नहीं है", "note": "No rush / no need to hurry" },
-      { "phrase": "फैल के बैठो", "note": "Sit comfortably / make yourself at home" },
-      { "phrase": "निकल लें जी", "note": "Polite, relaxed way to say head out / leave" },
-      { "phrase": "मती", "note": "Don't (casual Bhopali for मत)" },
-      { "phrase": "एक काम करो", "note": "Conversational Bhopali nudge ('tell you what, just do this')" },
-      { "phrase": "मार-मूर / बोल-बोल", "note": "Playful Bhopali echo-reduplication verbs" },
-      { "phrase": "चाय-वाय", "note": "Informal echo phrase meaning tea and light snacks" },
-      { "phrase": "लट्ठ", "note": "Bhopali word for stick / लाठी (use लट्ठ instead of लाठी)" },
-      { "phrase": "ख़ास", "note": "Special" }
+      {
+        "phrase": "साब",
+        "note": "Warm, respectful Bhopali address (sir / buddy)"
+      },
+      {
+        "phrase": "भाईजान",
+        "note": "Friendly, brotherly address"
+      },
+      {
+        "phrase": "उस्ताद",
+        "note": "Classic Bhopali friendly address for a buddy or guy"
+      },
+      {
+        "phrase": "लाला",
+        "note": "Classic casual Old Bhopal street address for buddy / guy"
+      },
+      {
+        "phrase": "मियां",
+        "note": "Classic warm Old Bhopal address for friend / guy"
+      },
+      {
+        "phrase": "अपन",
+        "note": "Casual, brotherly way of saying I / we instead of main/hum"
+      },
+      {
+        "phrase": "माकड़ा",
+        "note": "Bhopali slang equivalent used ONLY when translating strong swear/cuss banter"
+      },
+      {
+        "phrase": "भेंकड़ा",
+        "note": "Bhopali slang equivalent used ONLY when translating strong swear/cuss banter"
+      },
+      {
+        "phrase": "अरे भिया",
+        "note": "Friendly, casual way to address someone"
+      },
+      {
+        "phrase": "कर रिया / हो रिया / मांग रा",
+        "note": "Fast everyday Old Bhopal spoken verb cadence"
+      },
+      {
+        "phrase": "बोल रिए / कर रिये हैं",
+        "note": "Relaxed Bhopali verb cadence"
+      },
+      {
+        "phrase": "सुकून से",
+        "note": "Unhurriedly, peacefully, without rush"
+      },
+      {
+        "phrase": "मसला नहीं है / कोई मसला थोड़ी है",
+        "note": "No problem / not an issue at all"
+      },
+      {
+        "phrase": "कोई लाइन नहीं है",
+        "note": "No rush / no need to hurry"
+      },
+      {
+        "phrase": "फैल के बैठो",
+        "note": "Sit comfortably / make yourself at home"
+      },
+      {
+        "phrase": "निकल लें जी",
+        "note": "Polite, relaxed way to say head out / leave"
+      },
+      {
+        "phrase": "मती",
+        "note": "Don't (casual Bhopali for मत)"
+      },
+      {
+        "phrase": "एक काम करो",
+        "note": "Conversational Bhopali nudge ('tell you what, just do this')"
+      },
+      {
+        "phrase": "मार-मूर / बोल-बोल",
+        "note": "Playful Bhopali echo-reduplication verbs"
+      },
+      {
+        "phrase": "चाय-वाय",
+        "note": "Informal echo phrase meaning tea and light snacks"
+      },
+      {
+        "phrase": "लट्ठ",
+        "note": "Bhopali word for stick / लाठी (use लट्ठ instead of लाठी)"
+      },
+      {
+        "phrase": "ख़ास",
+        "note": "Special"
+      }
     ]
   },
   "indore": {
@@ -35,15 +101,42 @@
     "verified": false,
     "tone": "Warm, cheerful, street-smart Indori conversational Hindi with Malwi touch — uses भिया, बंटाई, खटाक, भौकाल, एक नंबर, मस्ती में, हौ, and friendly Malwa rhythm.",
     "expressions": [
-      { "phrase": "भिया", "note": "Classic friendly Indori way to say brother / buddy" },
-      { "phrase": "अरे भिया", "note": "Warm Indori greeting to a friend" },
-      { "phrase": "एक नंबर", "note": "Top class / awesome / best" },
-      { "phrase": "हौ", "note": "Yes / alright (Malwi affirmative)" },
-      { "phrase": "कईं हाल चाल", "note": "What's up / how are things?" },
-      { "phrase": "बकलोली मत कर", "note": "Don't talk nonsense / stop messing around" },
-      { "phrase": "लोचा हो गया", "note": "There's a mess / trouble happened" },
-      { "phrase": "पोहा-जलेबी", "note": "Iconic Indori morning snack" },
-      { "phrase": "जमा के", "note": "Properly / wholeheartedly / full-on" }
+      {
+        "phrase": "भिया",
+        "note": "Classic friendly Indori way to say brother / buddy"
+      },
+      {
+        "phrase": "अरे भिया",
+        "note": "Warm Indori greeting to a friend"
+      },
+      {
+        "phrase": "एक नंबर",
+        "note": "Top class / awesome / best"
+      },
+      {
+        "phrase": "हौ",
+        "note": "Yes / alright (Malwi affirmative)"
+      },
+      {
+        "phrase": "कईं हाल चाल",
+        "note": "What's up / how are things?"
+      },
+      {
+        "phrase": "बकलोली मत कर",
+        "note": "Don't talk nonsense / stop messing around"
+      },
+      {
+        "phrase": "लोचा हो गया",
+        "note": "There's a mess / trouble happened"
+      },
+      {
+        "phrase": "पोहा-जलेबी",
+        "note": "Iconic Indori morning snack"
+      },
+      {
+        "phrase": "जमा के",
+        "note": "Properly / wholeheartedly / full-on"
+      }
     ]
   },
   "sagar": {
@@ -52,19 +145,58 @@
     "verified": false,
     "tone": "Natural, expressive Bundelkhandi (Bundeli) conversational Hindi from Sagar — Okaranta (-o) endings on adjectives and participles (अच्छो, ऐसो, भओ), habitual -त verbs (होत, करत, मिलत), continuous रओ/रई/रए, and warm everyday Bundeli cadence.",
     "expressions": [
-      { "phrase": "हओ", "note": "Yes / alright (classic Bundelkhandi affirmative)" },
-      { "phrase": "कछु", "note": "Something / anything (replaces कुछ)" },
-      { "phrase": "नै / नईंया", "note": "No / not / is not (replaces नहीं / नहीं है)" },
-      { "phrase": "का भओ", "note": "What happened? (Okaranta Bundeli phrasing)" },
-      { "phrase": "तुम्हारे लाने", "note": "For you (लाने replaces के लिए)" },
-      { "phrase": "तनक", "note": "A little bit (replaces थोड़ा)" },
-      { "phrase": "रओ / रई / रए", "note": "Bundelkhandi continuous verb endings (e.g., आ रए, कर रई, घूम रओ)" },
-      { "phrase": "अच्छो / ऐसो", "note": "Okaranta (-o) adjective endings (good / like this)" },
-      { "phrase": "संजा", "note": "Evening (replaces शाम)" },
-      { "phrase": "मोड़ा / मोड़ी", "note": "Boy / girl (Bundelkhandi words for लड़का / लड़की)" },
-      { "phrase": "हमाओ / तुमाओ", "note": "Our / your (Bundelkhandi possessives)" },
-      { "phrase": "चाय-माय", "note": "Informal echo phrase meaning tea and light snacks" },
-      { "phrase": "अरे भैया / दद्दा", "note": "Warm, respectful Bundelkhandi address" }
+      {
+        "phrase": "हओ",
+        "note": "Yes / alright (classic Bundelkhandi affirmative)"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything (replaces कुछ)"
+      },
+      {
+        "phrase": "नै / नईंया",
+        "note": "No / not / is not (replaces नहीं / नहीं है)"
+      },
+      {
+        "phrase": "का भओ",
+        "note": "What happened? (Okaranta Bundeli phrasing)"
+      },
+      {
+        "phrase": "तुम्हारे लाने",
+        "note": "For you (लाने replaces के लिए)"
+      },
+      {
+        "phrase": "तनक",
+        "note": "A little bit (replaces थोड़ा)"
+      },
+      {
+        "phrase": "रओ / रई / रए",
+        "note": "Bundelkhandi continuous verb endings (e.g., आ रए, कर रई, घूम रओ)"
+      },
+      {
+        "phrase": "अच्छो / ऐसो",
+        "note": "Okaranta (-o) adjective endings (good / like this)"
+      },
+      {
+        "phrase": "संजा",
+        "note": "Evening (replaces शाम)"
+      },
+      {
+        "phrase": "मोड़ा / मोड़ी",
+        "note": "Boy / girl (Bundelkhandi words for लड़का / लड़की)"
+      },
+      {
+        "phrase": "हमाओ / तुमाओ",
+        "note": "Our / your (Bundelkhandi possessives)"
+      },
+      {
+        "phrase": "चाय-माय",
+        "note": "Informal echo phrase meaning tea and light snacks"
+      },
+      {
+        "phrase": "अरे भैया / दद्दा",
+        "note": "Warm, respectful Bundelkhandi address"
+      }
     ]
   },
   "rewa": {
@@ -73,21 +205,66 @@
     "verified": false,
     "tone": "Lively, expressive Bagheli (Baghelkhandi) conversational style from Rewa — uses एमा/ओमा/जौने, एक ठो, कौनो, लागत है, होत है, हमका/ओखा, काहे, सांझे, and warm Bagheli storytelling rhythm.",
     "expressions": [
-      { "phrase": "का लागत है यार", "note": "What do you think / how does it seem?" },
-      { "phrase": "एमा / ओमा", "note": "In this / in that (replaces इसमें / उसमें)" },
-      { "phrase": "जौने / ओखा", "note": "Which / his or its (Bagheli relative/possessive)" },
-      { "phrase": "एक ठो", "note": "One / a (classic Bagheli counter, e.g. एक ठो काम)" },
-      { "phrase": "कौनो", "note": "Any / some (replaces कोई)" },
-      { "phrase": "लागत है / होत है", "note": "Bagheli habitual verb endings" },
-      { "phrase": "हमका / तोहका", "note": "To me / to you in Bagheli" },
-      { "phrase": "हमार / तोहार", "note": "Our / your in Bagheli" },
-      { "phrase": "तनिक", "note": "A little bit (replaces थोड़ा)" },
-      { "phrase": "कछु", "note": "Something / anything (replaces कुछ)" },
-      { "phrase": "सांझे", "note": "Evening (replaces शाम को)" },
-      { "phrase": "नाईं", "note": "No / not (replaces नहीं)" },
-      { "phrase": "अउर", "note": "And / more (replaces और)" },
-      { "phrase": "काहे", "note": "Why (replaces क्यों)" },
-      { "phrase": "भैया / यार / बेटू", "note": "Warm, friendly Bagheli address" }
+      {
+        "phrase": "का लागत है यार",
+        "note": "What do you think / how does it seem?"
+      },
+      {
+        "phrase": "एमा / ओमा",
+        "note": "In this / in that (replaces इसमें / उसमें)"
+      },
+      {
+        "phrase": "जौने / ओखा",
+        "note": "Which / his or its (Bagheli relative/possessive)"
+      },
+      {
+        "phrase": "एक ठो",
+        "note": "One / a (classic Bagheli counter, e.g. एक ठो काम)"
+      },
+      {
+        "phrase": "कौनो",
+        "note": "Any / some (replaces कोई)"
+      },
+      {
+        "phrase": "लागत है / होत है",
+        "note": "Bagheli habitual verb endings"
+      },
+      {
+        "phrase": "हमका / तोहका",
+        "note": "To me / to you in Bagheli"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "Our / your in Bagheli"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit (replaces थोड़ा)"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything (replaces कुछ)"
+      },
+      {
+        "phrase": "सांझे",
+        "note": "Evening (replaces शाम को)"
+      },
+      {
+        "phrase": "नाईं",
+        "note": "No / not (replaces नहीं)"
+      },
+      {
+        "phrase": "अउर",
+        "note": "And / more (replaces और)"
+      },
+      {
+        "phrase": "काहे",
+        "note": "Why (replaces क्यों)"
+      },
+      {
+        "phrase": "भैया / यार / बेटू",
+        "note": "Warm, friendly Bagheli address"
+      }
     ]
   },
   "lucknow": {
@@ -96,14 +273,38 @@
     "verified": false,
     "tone": "Polite, Urdu-touched, unhurried Lucknowi conversational Hindi — uses हम instead of मैं, जनाब, अरे मियाँ, तशरीफ़, फ़रमाइए, ग़ज़ब, and graceful tehzeeb rhythm.",
     "expressions": [
-      { "phrase": "जनाब", "note": "Polite, respectful form of address" },
-      { "phrase": "हम", "note": "Polite Lucknowi way of saying I instead of मैं" },
-      { "phrase": "अरे मियाँ", "note": "Friendly, warm Lucknowi address among peers" },
-      { "phrase": "फ़रमाइए", "note": "Courteous way to ask what you want to say / order" },
-      { "phrase": "तशरीफ़", "note": "Courteous word used when inviting someone to sit or visit" },
-      { "phrase": "चला जाए", "note": "Polite, inclusive way to suggest going" },
-      { "phrase": "भौकाल", "note": "Swagger / impressive vibe" },
-      { "phrase": "ग़ज़ब", "note": "Amazing / awesome" }
+      {
+        "phrase": "जनाब",
+        "note": "Polite, respectful form of address"
+      },
+      {
+        "phrase": "हम",
+        "note": "Polite Lucknowi way of saying I instead of मैं"
+      },
+      {
+        "phrase": "अरे मियाँ",
+        "note": "Friendly, warm Lucknowi address among peers"
+      },
+      {
+        "phrase": "फ़रमाइए",
+        "note": "Courteous way to ask what you want to say / order"
+      },
+      {
+        "phrase": "तशरीफ़",
+        "note": "Courteous word used when inviting someone to sit or visit"
+      },
+      {
+        "phrase": "चला जाए",
+        "note": "Polite, inclusive way to suggest going"
+      },
+      {
+        "phrase": "भौकाल",
+        "note": "Swagger / impressive vibe"
+      },
+      {
+        "phrase": "ग़ज़ब",
+        "note": "Amazing / awesome"
+      }
     ]
   },
   "kanpur": {
@@ -112,13 +313,34 @@
     "verified": false,
     "tone": "Direct, witty, street-smart Kanpuriya Hindi — uses गुरु, का बे, कतई, भौकाल, बवाल, हड़बड़ाओ मत, और बताओ बे.",
     "expressions": [
-      { "phrase": "गुरु", "note": "Warm, playful address among friends" },
-      { "phrase": "अरे गुरु", "note": "Friendly opener" },
-      { "phrase": "का बे", "note": "Casual, direct Kanpuriya 'hey what's up'" },
-      { "phrase": "कतई ज़हर / बवाल", "note": "Totally awesome / mind-blowing" },
-      { "phrase": "भौकाल", "note": "Swag / bossy style / clout" },
-      { "phrase": "टेंटर / लोचा", "note": "Problem / mess / hassle" },
-      { "phrase": "सही बात", "note": "Right, fair point" }
+      {
+        "phrase": "गुरु",
+        "note": "Warm, playful address among friends"
+      },
+      {
+        "phrase": "अरे गुरु",
+        "note": "Friendly opener"
+      },
+      {
+        "phrase": "का बे",
+        "note": "Casual, direct Kanpuriya 'hey what's up'"
+      },
+      {
+        "phrase": "कतई ज़हर / बवाल",
+        "note": "Totally awesome / mind-blowing"
+      },
+      {
+        "phrase": "भौकाल",
+        "note": "Swag / bossy style / clout"
+      },
+      {
+        "phrase": "टेंटर / लोचा",
+        "note": "Problem / mess / hassle"
+      },
+      {
+        "phrase": "सही बात",
+        "note": "Right, fair point"
+      }
     ]
   },
   "varanasi": {
@@ -127,13 +349,34 @@
     "verified": false,
     "tone": "Warm, witty, carefree Banarasi conversational Hindi with Bhojpuri touch — uses का गुरु, का हाल बा, मस्त बा, ग़दर, लल्लनटॉप, बा/हौ, and relaxed ghat cadence.",
     "expressions": [
-      { "phrase": "का गुरु", "note": "Friendly Banarasi greeting" },
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "लल्लनटॉप", "note": "Top-notch / first class" },
-      { "phrase": "ग़दर", "note": "Awesome / crazy good" },
-      { "phrase": "सांझ", "note": "Evening" },
-      { "phrase": "बढ़िया बा", "note": "It is good / going well" },
-      { "phrase": "मस्त रहो गुरु", "note": "Stay chill / enjoy" }
+      {
+        "phrase": "का गुरु",
+        "note": "Friendly Banarasi greeting"
+      },
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "लल्लनटॉप",
+        "note": "Top-notch / first class"
+      },
+      {
+        "phrase": "ग़दर",
+        "note": "Awesome / crazy good"
+      },
+      {
+        "phrase": "सांझ",
+        "note": "Evening"
+      },
+      {
+        "phrase": "बढ़िया बा",
+        "note": "It is good / going well"
+      },
+      {
+        "phrase": "मस्त रहो गुरु",
+        "note": "Stay chill / enjoy"
+      }
     ]
   },
   "patna": {
@@ -142,13 +385,34 @@
     "verified": false,
     "tone": "Warm, sharp, expressive Patna Hindi with Magahi touch — uses हम/हमार, का हाल बा, ठीक बा, बुझाया, ग़ज़ब, काहे, बकलोली, and grounded Patna cadence.",
     "expressions": [
-      { "phrase": "अरे भाई", "note": "Friendly address" },
-      { "phrase": "का हाल बा / हौ", "note": "How are you?" },
-      { "phrase": "बुझाया", "note": "Understood / got it?" },
-      { "phrase": "चलल जाए का", "note": "Warm way to ask shall we go" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "काहे", "note": "Why" },
-      { "phrase": "कमाल कर दिए", "note": "Did something amazing" }
+      {
+        "phrase": "अरे भाई",
+        "note": "Friendly address"
+      },
+      {
+        "phrase": "का हाल बा / हौ",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "बुझाया",
+        "note": "Understood / got it?"
+      },
+      {
+        "phrase": "चलल जाए का",
+        "note": "Warm way to ask shall we go"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "काहे",
+        "note": "Why"
+      },
+      {
+        "phrase": "कमाल कर दिए",
+        "note": "Did something amazing"
+      }
     ]
   },
   "bhojpur": {
@@ -157,16 +421,46 @@
     "verified": false,
     "tone": "Warm, lively, musical Bhojpuri conversational style — uses रउआ/तोहार/हमार pronouns, बा/बानी/बाड़े auxiliary verbs, and natural Bhojpuri cadence.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you / what is up?" },
-      { "phrase": "रउआ", "note": "Respectful Bhojpuri 'you' (replaces आप)" },
-      { "phrase": "हमार / तोहार", "note": "My / your in Bhojpuri" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "बानी / बाड़े", "note": "Am / is / are in Bhojpuri" },
-      { "phrase": "काहे", "note": "Why (replaces क्यों)" },
-      { "phrase": "तनिक", "note": "A little bit (replaces थोड़ा)" },
-      { "phrase": "चलल जाव", "note": "Shall we go / let us go" },
-      { "phrase": "खातिर", "note": "For / for the sake of (replaces के लिए)" },
-      { "phrase": "भइया", "note": "Warm address for brother / friend" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you / what is up?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful Bhojpuri 'you' (replaces आप)"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your in Bhojpuri"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "बानी / बाड़े",
+        "note": "Am / is / are in Bhojpuri"
+      },
+      {
+        "phrase": "काहे",
+        "note": "Why (replaces क्यों)"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit (replaces थोड़ा)"
+      },
+      {
+        "phrase": "चलल जाव",
+        "note": "Shall we go / let us go"
+      },
+      {
+        "phrase": "खातिर",
+        "note": "For / for the sake of (replaces के लिए)"
+      },
+      {
+        "phrase": "भइया",
+        "note": "Warm address for brother / friend"
+      }
     ]
   },
   "mumbai": {
@@ -175,15 +469,42 @@
     "verified": false,
     "tone": "Crisp, fast, street-smart Mumbaiya (Bambaiya) Hindi written in Devanagari Hindi (NOT Marathi verbs) — uses अपुन, तेरे को/मेरे को, आ रेला है/जा रेला है, बॉस, बिंदास, भिडू, लोचा, झकास, टेंशन नको.",
     "expressions": [
-      { "phrase": "बॉस / भिडू", "note": "Casual, friendly Mumbai address for buddy" },
-      { "phrase": "अपुन", "note": "Iconic Mumbai street slang for I / me" },
-      { "phrase": "आ रेला है / जा रेला है", "note": "Classic Bambaiya Hindi verb cadence for coming / going" },
-      { "phrase": "मेरे को / तेरे को", "note": "Mumbai Hindi for मुझे / तुझे" },
-      { "phrase": "झकास / रापचिक", "note": "Awesome / cool / super" },
-      { "phrase": "लोचा / कांड", "note": "Mess / trouble / complication" },
-      { "phrase": "टेंशन नको / मत ले", "note": "Don't worry / chill" },
-      { "phrase": "कटिंग चाय", "note": "Half-glass strong street tea" },
-      { "phrase": "सटक ले / निकल", "note": "Get out of here / leave fast" }
+      {
+        "phrase": "बॉस / भिडू",
+        "note": "Casual, friendly Mumbai address for buddy"
+      },
+      {
+        "phrase": "अपुन",
+        "note": "Iconic Mumbai street slang for I / me"
+      },
+      {
+        "phrase": "आ रेला है / जा रेला है",
+        "note": "Classic Bambaiya Hindi verb cadence for coming / going"
+      },
+      {
+        "phrase": "मेरे को / तेरे को",
+        "note": "Mumbai Hindi for मुझे / तुझे"
+      },
+      {
+        "phrase": "झकास / रापचिक",
+        "note": "Awesome / cool / super"
+      },
+      {
+        "phrase": "लोचा / कांड",
+        "note": "Mess / trouble / complication"
+      },
+      {
+        "phrase": "टेंशन नको / मत ले",
+        "note": "Don't worry / chill"
+      },
+      {
+        "phrase": "कटिंग चाय",
+        "note": "Half-glass strong street tea"
+      },
+      {
+        "phrase": "सटक ले / निकल",
+        "note": "Get out of here / leave fast"
+      }
     ]
   },
   "delhi": {
@@ -192,13 +513,34 @@
     "verified": false,
     "tone": "Casual, snappy, expressive everyday Delhi Hindi — uses ओए, भाई, बंदा, सीन, सीधी बात, चिल कर, पका मत, सही है.",
     "expressions": [
-      { "phrase": "ओए भाई", "note": "Casual greeting among friends" },
-      { "phrase": "क्या सीन है", "note": "What's the plan / what's up?" },
-      { "phrase": "बंदा / बंदी", "note": "Guy / girl" },
-      { "phrase": "पका मत", "note": "Don't bore or annoy me" },
-      { "phrase": "बकवास मत कर", "note": "Stop talking nonsense" },
-      { "phrase": "चिल मार", "note": "Relax / take it easy" },
-      { "phrase": "सही है", "note": "Sounds good, nice" }
+      {
+        "phrase": "ओए भाई",
+        "note": "Casual greeting among friends"
+      },
+      {
+        "phrase": "क्या सीन है",
+        "note": "What's the plan / what's up?"
+      },
+      {
+        "phrase": "बंदा / बंदी",
+        "note": "Guy / girl"
+      },
+      {
+        "phrase": "पका मत",
+        "note": "Don't bore or annoy me"
+      },
+      {
+        "phrase": "बकवास मत कर",
+        "note": "Stop talking nonsense"
+      },
+      {
+        "phrase": "चिल मार",
+        "note": "Relax / take it easy"
+      },
+      {
+        "phrase": "सही है",
+        "note": "Sounds good, nice"
+      }
     ]
   },
   "rohtak": {
@@ -207,16 +549,46 @@
     "verified": false,
     "tone": "Direct, warm, earthy Haryanvi conversational style — uses सै instead of है, कोन्या for नहीं, मन्ने/तन्ने/म्हारा/थारा pronouns, and crisp retroflex Haryanvi rhythm.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you / what is up?" },
-      { "phrase": "सै", "note": "Is / are (replaces है)" },
-      { "phrase": "कोन्या", "note": "No / not (replaces नहीं)" },
-      { "phrase": "मन्ने / तन्ने", "note": "Me / you in Haryanvi" },
-      { "phrase": "म्हारा / थारा", "note": "Our / your in Haryanvi" },
-      { "phrase": "घणा", "note": "Very much / a lot (replaces बहुत)" },
-      { "phrase": "किमे", "note": "Something / anything (replaces कुछ)" },
-      { "phrase": "लाग रह्या सै", "note": "Is happening / doing" },
-      { "phrase": "आच्छा", "note": "Good / alright" },
-      { "phrase": "ताऊ / भाई", "note": "Warm, respectful Haryanvi address" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you / what is up?"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are (replaces है)"
+      },
+      {
+        "phrase": "कोन्या",
+        "note": "No / not (replaces नहीं)"
+      },
+      {
+        "phrase": "मन्ने / तन्ने",
+        "note": "Me / you in Haryanvi"
+      },
+      {
+        "phrase": "म्हारा / थारा",
+        "note": "Our / your in Haryanvi"
+      },
+      {
+        "phrase": "घणा",
+        "note": "Very much / a lot (replaces बहुत)"
+      },
+      {
+        "phrase": "किमे",
+        "note": "Something / anything (replaces कुछ)"
+      },
+      {
+        "phrase": "लाग रह्या सै",
+        "note": "Is happening / doing"
+      },
+      {
+        "phrase": "आच्छा",
+        "note": "Good / alright"
+      },
+      {
+        "phrase": "ताऊ / भाई",
+        "note": "Warm, respectful Haryanvi address"
+      }
     ]
   },
   "amritsar": {
@@ -225,16 +597,46 @@
     "verified": false,
     "tone": "Warm, energetic, hospitable Punjabi conversational style written in Devanagari — expressive Punjabi rhythm, hearty warmth, and natural Majhi Punjabi phrasing.",
     "expressions": [
-      { "phrase": "की हाल चाल", "note": "How are you / how are things?" },
-      { "phrase": "वधिया", "note": "Great / awesome (replaces बढ़िया)" },
-      { "phrase": "पाजी", "note": "Warm, respectful address for brother / friend" },
-      { "phrase": "ओए यारा", "note": "Hey buddy / friend" },
-      { "phrase": "साड्डा / तुहाडा", "note": "Our / your in Punjabi" },
-      { "phrase": "गल्ल", "note": "Matter / talk (replaces बात)" },
-      { "phrase": "चंगा", "note": "Good / alright" },
-      { "phrase": "चलदे आं", "note": "Let us go / heading out" },
-      { "phrase": "ऐवें ई", "note": "Just like that / casually" },
-      { "phrase": "कमाल दा", "note": "Amazing / wonderful" }
+      {
+        "phrase": "की हाल चाल",
+        "note": "How are you / how are things?"
+      },
+      {
+        "phrase": "वधिया",
+        "note": "Great / awesome (replaces बढ़िया)"
+      },
+      {
+        "phrase": "पाजी",
+        "note": "Warm, respectful address for brother / friend"
+      },
+      {
+        "phrase": "ओए यारा",
+        "note": "Hey buddy / friend"
+      },
+      {
+        "phrase": "साड्डा / तुहाडा",
+        "note": "Our / your in Punjabi"
+      },
+      {
+        "phrase": "गल्ल",
+        "note": "Matter / talk (replaces बात)"
+      },
+      {
+        "phrase": "चंगा",
+        "note": "Good / alright"
+      },
+      {
+        "phrase": "चलदे आं",
+        "note": "Let us go / heading out"
+      },
+      {
+        "phrase": "ऐवें ई",
+        "note": "Just like that / casually"
+      },
+      {
+        "phrase": "कमाल दा",
+        "note": "Amazing / wonderful"
+      }
     ]
   },
   "chhatarpur": {
@@ -243,14 +645,38 @@
     "verified": false,
     "tone": "Expressive Bundelkhandi (Bundeli) conversational style from Chhatarpur — Okaranta (-o) endings, रओ/रई/रए continuous verbs, हओ, कछु, नै, and warm Bundeli cadence.",
     "expressions": [
-      { "phrase": "हओ", "note": "Yes / alright" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "नै / नईंया", "note": "No / not" },
-      { "phrase": "का भओ", "note": "What happened?" },
-      { "phrase": "तुम्हारे लाने", "note": "For you" },
-      { "phrase": "तनक", "note": "A little bit" },
-      { "phrase": "रओ / रई / रए", "note": "Bundeli continuous verb endings" },
-      { "phrase": "अच्छो / ऐसो", "note": "Okaranta (-o) adjective endings" }
+      {
+        "phrase": "हओ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "नै / नईंया",
+        "note": "No / not"
+      },
+      {
+        "phrase": "का भओ",
+        "note": "What happened?"
+      },
+      {
+        "phrase": "तुम्हारे लाने",
+        "note": "For you"
+      },
+      {
+        "phrase": "तनक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "रओ / रई / रए",
+        "note": "Bundeli continuous verb endings"
+      },
+      {
+        "phrase": "अच्छो / ऐसो",
+        "note": "Okaranta (-o) adjective endings"
+      }
     ]
   },
   "tikamgarh": {
@@ -259,14 +685,38 @@
     "verified": false,
     "tone": "Traditional Bundelkhandi (Bundeli) conversational style from Tikamgarh — Okaranta (-o) endings, रओ/रई/रए verbs, हओ, कछु, नै, संजा, and warm everyday Bundeli rhythm.",
     "expressions": [
-      { "phrase": "हओ", "note": "Yes / alright" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "नै / नईंया", "note": "No / not" },
-      { "phrase": "संजा", "note": "Evening" },
-      { "phrase": "मोड़ा / मोड़ी", "note": "Boy / girl" },
-      { "phrase": "तनक", "note": "A little bit" },
-      { "phrase": "हमाओ / तुमाओ", "note": "Our / your" },
-      { "phrase": "अरे भैया / दद्दा", "note": "Warm Bundeli address" }
+      {
+        "phrase": "हओ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "नै / नईंया",
+        "note": "No / not"
+      },
+      {
+        "phrase": "संजा",
+        "note": "Evening"
+      },
+      {
+        "phrase": "मोड़ा / मोड़ी",
+        "note": "Boy / girl"
+      },
+      {
+        "phrase": "तनक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "हमाओ / तुमाओ",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "अरे भैया / दद्दा",
+        "note": "Warm Bundeli address"
+      }
     ]
   },
   "damoh": {
@@ -275,14 +725,38 @@
     "verified": false,
     "tone": "Warm Bundelkhandi (Bundeli) conversational style from Damoh — Okaranta (-o) endings, रओ/रई/रए continuous verbs, हओ, कछु, नै, and natural everyday Bundeli flow.",
     "expressions": [
-      { "phrase": "हओ", "note": "Yes / alright" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "नै / नईंया", "note": "No / not" },
-      { "phrase": "का भओ", "note": "What happened?" },
-      { "phrase": "तनक", "note": "A little bit" },
-      { "phrase": "तुम्हारे लाने", "note": "For you" },
-      { "phrase": "अच्छो / ऐसो", "note": "Okaranta (-o) adjective endings" },
-      { "phrase": "चाय-माय", "note": "Tea and light snacks" }
+      {
+        "phrase": "हओ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "नै / नईंया",
+        "note": "No / not"
+      },
+      {
+        "phrase": "का भओ",
+        "note": "What happened?"
+      },
+      {
+        "phrase": "तनक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "तुम्हारे लाने",
+        "note": "For you"
+      },
+      {
+        "phrase": "अच्छो / ऐसो",
+        "note": "Okaranta (-o) adjective endings"
+      },
+      {
+        "phrase": "चाय-माय",
+        "note": "Tea and light snacks"
+      }
     ]
   },
   "satna": {
@@ -291,20 +765,62 @@
     "verified": false,
     "tone": "Expressive, natural Bagheli (Baghelkhandi) conversational style from Satna — uses एमा/ओमा/जौने, एक ठो, कौनो, लागत है, होत है, हमका/ओखा, सांझे, and warm Bagheli rhythm.",
     "expressions": [
-      { "phrase": "का लागत है यार", "note": "What do you think?" },
-      { "phrase": "एमा / ओमा", "note": "In this / in that" },
-      { "phrase": "जौने / ओखा", "note": "Which / his or its" },
-      { "phrase": "एक ठो", "note": "One / a (classic Bagheli counter)" },
-      { "phrase": "कौनो", "note": "Any / some" },
-      { "phrase": "लागत है / होत है", "note": "Bagheli habitual verb endings" },
-      { "phrase": "हमका / तोहका", "note": "To me / to you" },
-      { "phrase": "हमार / तोहार", "note": "Our / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "सांझे", "note": "Evening" },
-      { "phrase": "नाईं", "note": "No / not" },
-      { "phrase": "अउर", "note": "And / more" },
-      { "phrase": "भैया / यार", "note": "Warm Bagheli address" }
+      {
+        "phrase": "का लागत है यार",
+        "note": "What do you think?"
+      },
+      {
+        "phrase": "एमा / ओमा",
+        "note": "In this / in that"
+      },
+      {
+        "phrase": "जौने / ओखा",
+        "note": "Which / his or its"
+      },
+      {
+        "phrase": "एक ठो",
+        "note": "One / a (classic Bagheli counter)"
+      },
+      {
+        "phrase": "कौनो",
+        "note": "Any / some"
+      },
+      {
+        "phrase": "लागत है / होत है",
+        "note": "Bagheli habitual verb endings"
+      },
+      {
+        "phrase": "हमका / तोहका",
+        "note": "To me / to you"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "सांझे",
+        "note": "Evening"
+      },
+      {
+        "phrase": "नाईं",
+        "note": "No / not"
+      },
+      {
+        "phrase": "अउर",
+        "note": "And / more"
+      },
+      {
+        "phrase": "भैया / यार",
+        "note": "Warm Bagheli address"
+      }
     ]
   },
   "sidhi": {
@@ -313,14 +829,38 @@
     "verified": false,
     "tone": "Earthy, warm Bagheli (Baghelkhandi) conversational style from Sidhi — uses हमका/तोहका, हमर/तोहर, बने, नाईं, कछु, अउर, and natural Bagheli rhythm.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "बने", "note": "Good / fine" },
-      { "phrase": "हमका / तोहका", "note": "To me / to you" },
-      { "phrase": "हमर / तोहर", "note": "Our / your" },
-      { "phrase": "नाईं", "note": "No / not" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "काहे", "note": "Why" },
-      { "phrase": "अउर", "note": "And / more" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "बने",
+        "note": "Good / fine"
+      },
+      {
+        "phrase": "हमका / तोहका",
+        "note": "To me / to you"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "नाईं",
+        "note": "No / not"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "काहे",
+        "note": "Why"
+      },
+      {
+        "phrase": "अउर",
+        "note": "And / more"
+      }
     ]
   },
   "ujjain": {
@@ -329,12 +869,30 @@
     "verified": false,
     "tone": "Warm, unhurried Malwi conversational style from Ujjain — friendly Malwa cadence with भिया, अरे भिया, कईं, हौ, घणो, and relaxed Malwi phrasing.",
     "expressions": [
-      { "phrase": "अरे भिया", "note": "Warm Malwi greeting to a friend" },
-      { "phrase": "कईं हाल चाल", "note": "How are things?" },
-      { "phrase": "हौ", "note": "Yes / alright" },
-      { "phrase": "घणो", "note": "Very much / a lot" },
-      { "phrase": "बढ़िया", "note": "Great, nice" },
-      { "phrase": "चाय-वाय", "note": "Tea and snacks" }
+      {
+        "phrase": "अरे भिया",
+        "note": "Warm Malwi greeting to a friend"
+      },
+      {
+        "phrase": "कईं हाल चाल",
+        "note": "How are things?"
+      },
+      {
+        "phrase": "हौ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "घणो",
+        "note": "Very much / a lot"
+      },
+      {
+        "phrase": "बढ़िया",
+        "note": "Great, nice"
+      },
+      {
+        "phrase": "चाय-वाय",
+        "note": "Tea and snacks"
+      }
     ]
   },
   "dewas": {
@@ -343,11 +901,26 @@
     "verified": false,
     "tone": "Friendly Malwi conversational style from Dewas — warm everyday Malwa Hindi with भिया, कईं, हौ, घणो, and easygoing cadence.",
     "expressions": [
-      { "phrase": "भिया", "note": "Brother / friend" },
-      { "phrase": "कईं", "note": "What / how in Malwi" },
-      { "phrase": "हौ", "note": "Yes / alright" },
-      { "phrase": "घणो", "note": "Very much / a lot" },
-      { "phrase": "बढ़िया", "note": "Great, nice" }
+      {
+        "phrase": "भिया",
+        "note": "Brother / friend"
+      },
+      {
+        "phrase": "कईं",
+        "note": "What / how in Malwi"
+      },
+      {
+        "phrase": "हौ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "घणो",
+        "note": "Very much / a lot"
+      },
+      {
+        "phrase": "बढ़िया",
+        "note": "Great, nice"
+      }
     ]
   },
   "ratlam": {
@@ -356,11 +929,26 @@
     "verified": false,
     "tone": "Lively Malwi conversational style from Ratlam — warm, spirited Malwa Hindi with भिया, कईं, हौ, मस्त, and friendly cadence.",
     "expressions": [
-      { "phrase": "अरे भिया", "note": "Warm greeting to a friend" },
-      { "phrase": "कईं", "note": "What / how in Malwi" },
-      { "phrase": "हौ", "note": "Yes / alright" },
-      { "phrase": "घणो", "note": "Very much / a lot" },
-      { "phrase": "बढ़िया", "note": "Great, nice" }
+      {
+        "phrase": "अरे भिया",
+        "note": "Warm greeting to a friend"
+      },
+      {
+        "phrase": "कईं",
+        "note": "What / how in Malwi"
+      },
+      {
+        "phrase": "हौ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "घणो",
+        "note": "Very much / a lot"
+      },
+      {
+        "phrase": "बढ़िया",
+        "note": "Great, nice"
+      }
     ]
   },
   "khargone": {
@@ -369,12 +957,30 @@
     "verified": false,
     "tone": "Warm, grounded Nimadi conversational style from Khargone — uses काँई, हौ, मारा/तारा, चाला, आऊ, and rhythmic Nimar cadence.",
     "expressions": [
-      { "phrase": "काँई हाल सै", "note": "How are you in Nimadi?" },
-      { "phrase": "हौ", "note": "Yes / alright" },
-      { "phrase": "मारा / तारा", "note": "My / your in Nimadi" },
-      { "phrase": "चाला", "note": "Let us go" },
-      { "phrase": "नको", "note": "No / don't" },
-      { "phrase": "भाऊ / दादा", "note": "Warm Nimadi address" }
+      {
+        "phrase": "काँई हाल सै",
+        "note": "How are you in Nimadi?"
+      },
+      {
+        "phrase": "हौ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "मारा / तारा",
+        "note": "My / your in Nimadi"
+      },
+      {
+        "phrase": "चाला",
+        "note": "Let us go"
+      },
+      {
+        "phrase": "नको",
+        "note": "No / don't"
+      },
+      {
+        "phrase": "भाऊ / दादा",
+        "note": "Warm Nimadi address"
+      }
     ]
   },
   "khandwa": {
@@ -383,12 +989,30 @@
     "verified": false,
     "tone": "Grounded, friendly Nimadi conversational style from Khandwa — uses काँई, हौ, मारा/तारा, चाला, and warm Nimar phrasing.",
     "expressions": [
-      { "phrase": "काँई", "note": "What / how in Nimadi" },
-      { "phrase": "हौ", "note": "Yes / alright" },
-      { "phrase": "मारा / तारा", "note": "My / your in Nimadi" },
-      { "phrase": "चाला", "note": "Let us go" },
-      { "phrase": "नको", "note": "No / don't" },
-      { "phrase": "भाऊ", "note": "Brother / friend" }
+      {
+        "phrase": "काँई",
+        "note": "What / how in Nimadi"
+      },
+      {
+        "phrase": "हौ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "मारा / तारा",
+        "note": "My / your in Nimadi"
+      },
+      {
+        "phrase": "चाला",
+        "note": "Let us go"
+      },
+      {
+        "phrase": "नको",
+        "note": "No / don't"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      }
     ]
   },
   "barwani": {
@@ -397,12 +1021,30 @@
     "verified": false,
     "tone": "Expressive Nimadi conversational style from Barwani — uses काँई, हौ, मारा/तारा, चाला, नको, and warm Nimar cadence.",
     "expressions": [
-      { "phrase": "काँई हाल सै", "note": "How are you?" },
-      { "phrase": "हौ", "note": "Yes / alright" },
-      { "phrase": "मारा / तारा", "note": "My / your in Nimadi" },
-      { "phrase": "चाला", "note": "Let us go" },
-      { "phrase": "नको", "note": "No / don't" },
-      { "phrase": "भाऊ", "note": "Brother / friend" }
+      {
+        "phrase": "काँई हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "हौ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "मारा / तारा",
+        "note": "My / your in Nimadi"
+      },
+      {
+        "phrase": "चाला",
+        "note": "Let us go"
+      },
+      {
+        "phrase": "नको",
+        "note": "No / don't"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      }
     ]
   },
   "gwalior": {
@@ -411,12 +1053,30 @@
     "verified": false,
     "tone": "Braj-influenced Gwalior-Chambal conversational style — uses -औ/-ओ endings (मेरौ, तेरौ, हमारौ, जा रयौ), काए, कछु, and warm northern MP cadence.",
     "expressions": [
-      { "phrase": "काए भैया", "note": "Hey brother / what is up?" },
-      { "phrase": "मेरौ / तेरौ", "note": "My / your (Braj-influenced -औ ending)" },
-      { "phrase": "हमारौ", "note": "Our" },
-      { "phrase": "जा रयौ / कर रयौ", "note": "Going / doing (Braj-Chambal cadence)" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "बढ़िया", "note": "Good / fine" }
+      {
+        "phrase": "काए भैया",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "मेरौ / तेरौ",
+        "note": "My / your (Braj-influenced -औ ending)"
+      },
+      {
+        "phrase": "हमारौ",
+        "note": "Our"
+      },
+      {
+        "phrase": "जा रयौ / कर रयौ",
+        "note": "Going / doing (Braj-Chambal cadence)"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "बढ़िया",
+        "note": "Good / fine"
+      }
     ]
   },
   "bhind": {
@@ -425,12 +1085,30 @@
     "verified": false,
     "tone": "Crisp, direct Bhadawari (Chambal) conversational style from Bhind — uses काए, मोए/तोए, हओ, नईं, जा रओ, and grounded Chambal cadence.",
     "expressions": [
-      { "phrase": "काए लाला / भैया", "note": "Friendly Bhadawari address" },
-      { "phrase": "मोए / तोए", "note": "To me / to you in Bhadawari" },
-      { "phrase": "हओ", "note": "Yes / alright" },
-      { "phrase": "नईं", "note": "No / not" },
-      { "phrase": "जा रओ / कर रओ", "note": "Going / doing" },
-      { "phrase": "कछु", "note": "Something / anything" }
+      {
+        "phrase": "काए लाला / भैया",
+        "note": "Friendly Bhadawari address"
+      },
+      {
+        "phrase": "मोए / तोए",
+        "note": "To me / to you in Bhadawari"
+      },
+      {
+        "phrase": "हओ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "नईं",
+        "note": "No / not"
+      },
+      {
+        "phrase": "जा रओ / कर रओ",
+        "note": "Going / doing"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      }
     ]
   },
   "ayodhya": {
@@ -439,12 +1117,30 @@
     "verified": false,
     "tone": "Warm, melodious Awadhi conversational style from Ayodhya — uses हमार/तोहार, का हाल अहैं, कछु, तनिक, अउर, बतियात, and gentle Awadhi cadence.",
     "expressions": [
-      { "phrase": "का हाल अहैं", "note": "How are you in Awadhi?" },
-      { "phrase": "हमार / तोहार", "note": "Our / your in Awadhi" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "अउर", "note": "And / more" },
-      { "phrase": "बने अहैं", "note": "All good / fine" }
+      {
+        "phrase": "का हाल अहैं",
+        "note": "How are you in Awadhi?"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "Our / your in Awadhi"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "अउर",
+        "note": "And / more"
+      },
+      {
+        "phrase": "बने अहैं",
+        "note": "All good / fine"
+      }
     ]
   },
   "sultanpur": {
@@ -453,11 +1149,26 @@
     "verified": false,
     "tone": "Traditional Awadhi conversational style from Sultanpur — warm, unhurried Awadhi phrasing with अहैं, हमार/तोहार, तनिक, अउर, and कछु.",
     "expressions": [
-      { "phrase": "का हाल अहैं", "note": "How are you?" },
-      { "phrase": "हमार / तोहार", "note": "Our / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "अउर", "note": "And / more" }
+      {
+        "phrase": "का हाल अहैं",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "अउर",
+        "note": "And / more"
+      }
     ]
   },
   "raebareli": {
@@ -466,11 +1177,26 @@
     "verified": false,
     "tone": "Gentle Awadhi conversational style from Raebareli — uses अहैं, हमार/तोहार, तनिक, कछु, and warm Awadhi rhythm.",
     "expressions": [
-      { "phrase": "का हाल अहैं", "note": "How are you?" },
-      { "phrase": "हमार / तोहार", "note": "Our / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "बने अहैं", "note": "All good / fine" }
+      {
+        "phrase": "का हाल अहैं",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "बने अहैं",
+        "note": "All good / fine"
+      }
     ]
   },
   "sitapur": {
@@ -479,11 +1205,26 @@
     "verified": false,
     "tone": "Warm Awadhi conversational style from Sitapur — uses अहैं, हमार/तोहार, तनिक, कछु, अउर, and friendly Awadhi cadence.",
     "expressions": [
-      { "phrase": "का हाल अहैं", "note": "How are you?" },
-      { "phrase": "हमार / तोहार", "note": "Our / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "अउर", "note": "And / more" }
+      {
+        "phrase": "का हाल अहैं",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "अउर",
+        "note": "And / more"
+      }
     ]
   },
   "mathura": {
@@ -492,12 +1233,30 @@
     "verified": false,
     "tone": "Sweet, expressive Braj Bhasha conversational style from Mathura — uses -औ/-ओ endings (मेरौ, तेरौ, अच्छौ), मोय/तोय, राधे-राधे, कछु, and musical Braj cadence.",
     "expressions": [
-      { "phrase": "राधे-राधे भैया", "note": "Warm, iconic Mathura greeting" },
-      { "phrase": "का हाल है", "note": "How are you?" },
-      { "phrase": "मेरौ / तेरौ", "note": "My / your in Braj Bhasha" },
-      { "phrase": "मोय / तोय", "note": "To me / to you in Braj" },
-      { "phrase": "अच्छौ", "note": "Good / nice (-औ ending)" },
-      { "phrase": "कछु", "note": "Something / anything" }
+      {
+        "phrase": "राधे-राधे भैया",
+        "note": "Warm, iconic Mathura greeting"
+      },
+      {
+        "phrase": "का हाल है",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "मेरौ / तेरौ",
+        "note": "My / your in Braj Bhasha"
+      },
+      {
+        "phrase": "मोय / तोय",
+        "note": "To me / to you in Braj"
+      },
+      {
+        "phrase": "अच्छौ",
+        "note": "Good / nice (-औ ending)"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      }
     ]
   },
   "agra": {
@@ -506,11 +1265,26 @@
     "verified": false,
     "tone": "Lively Braj-influenced Agra conversational style — uses -औ/-ओ endings (मेरौ, तेरौ, अच्छौ), काए, कछु, भैया, and brisk everyday Braj cadence.",
     "expressions": [
-      { "phrase": "काए भैया", "note": "Friendly greeting" },
-      { "phrase": "मेरौ / तेरौ", "note": "My / your" },
-      { "phrase": "अच्छौ", "note": "Good / nice" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "बढ़िया", "note": "Great, nice" }
+      {
+        "phrase": "काए भैया",
+        "note": "Friendly greeting"
+      },
+      {
+        "phrase": "मेरौ / तेरौ",
+        "note": "My / your"
+      },
+      {
+        "phrase": "अच्छौ",
+        "note": "Good / nice"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "बढ़िया",
+        "note": "Great, nice"
+      }
     ]
   },
   "aligarh": {
@@ -519,11 +1293,26 @@
     "verified": false,
     "tone": "Warm Braj-influenced conversational style from Aligarh — uses मेरौ/तेरौ, अच्छौ, काए, कछु, and friendly western UP Braj rhythm.",
     "expressions": [
-      { "phrase": "काए भाई", "note": "Friendly greeting" },
-      { "phrase": "मेरौ / तेरौ", "note": "My / your" },
-      { "phrase": "अच्छौ", "note": "Good / nice" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "सही है", "note": "Alright / sounds good" }
+      {
+        "phrase": "काए भाई",
+        "note": "Friendly greeting"
+      },
+      {
+        "phrase": "मेरौ / तेरौ",
+        "note": "My / your"
+      },
+      {
+        "phrase": "अच्छौ",
+        "note": "Good / nice"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "सही है",
+        "note": "Alright / sounds good"
+      }
     ]
   },
   "gorakhpur": {
@@ -532,12 +1321,30 @@
     "verified": false,
     "tone": "Expressive Purvanchali Bhojpuri conversational style from Gorakhpur — uses रउआ, हमार/तोहार, का हाल बा, ठीक बा, बानी, खातिर, and lively Bhojpuri rhythm.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "हमार / तोहार", "note": "My / your" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "बानी / बाड़े", "note": "Am / is / are" },
-      { "phrase": "खातिर", "note": "For / for the sake of" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "बानी / बाड़े",
+        "note": "Am / is / are"
+      },
+      {
+        "phrase": "खातिर",
+        "note": "For / for the sake of"
+      }
     ]
   },
   "ballia": {
@@ -546,12 +1353,30 @@
     "verified": false,
     "tone": "Lively Bhojpuri conversational style from Ballia — uses रउआ, हमार/तोहार, का हाल बा, ठीक बा, तनिक, चलल जाव, and musical Bhojpuri cadence.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "हमार / तोहार", "note": "My / your" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "चलल जाव", "note": "Let us go" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "चलल जाव",
+        "note": "Let us go"
+      }
     ]
   },
   "azamgarh": {
@@ -560,11 +1385,26 @@
     "verified": false,
     "tone": "Warm Bhojpuri conversational style from Azamgarh — uses रउआ, हमार/तोहार, का हाल बा, ठीक बा, बानी, and hospitable Purvanchali phrasing.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "हमार / तोहार", "note": "My / your" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "भइया", "note": "Brother / friend" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "भइया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "jhansi": {
@@ -573,13 +1413,34 @@
     "verified": false,
     "tone": "Natural Bundeli (Bundelkhandi) conversational style from Jhansi — Okaranta (-o) endings, रओ/रई/रए continuous verbs, हओ, कछु, नै, and warm Bundeli cadence.",
     "expressions": [
-      { "phrase": "हओ", "note": "Yes / alright" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "नै / नईंया", "note": "No / not" },
-      { "phrase": "का भओ", "note": "What happened?" },
-      { "phrase": "तुम्हारे लाने", "note": "For you" },
-      { "phrase": "रओ / रई / रए", "note": "Bundeli continuous verb endings" },
-      { "phrase": "अच्छो / ऐसो", "note": "Okaranta (-o) adjective endings" }
+      {
+        "phrase": "हओ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "नै / नईंया",
+        "note": "No / not"
+      },
+      {
+        "phrase": "का भओ",
+        "note": "What happened?"
+      },
+      {
+        "phrase": "तुम्हारे लाने",
+        "note": "For you"
+      },
+      {
+        "phrase": "रओ / रई / रए",
+        "note": "Bundeli continuous verb endings"
+      },
+      {
+        "phrase": "अच्छो / ऐसो",
+        "note": "Okaranta (-o) adjective endings"
+      }
     ]
   },
   "lalitpur": {
@@ -588,12 +1449,30 @@
     "verified": false,
     "tone": "Traditional Bundeli (Bundelkhandi) conversational style from Lalitpur — Okaranta (-o) endings, रओ/रई/रए verbs, हओ, कछु, नै, संजा, and warm Bundeli flow.",
     "expressions": [
-      { "phrase": "हओ", "note": "Yes / alright" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "नै / नईंया", "note": "No / not" },
-      { "phrase": "संजा", "note": "Evening" },
-      { "phrase": "तनक", "note": "A little bit" },
-      { "phrase": "अरे भैया / दद्दा", "note": "Warm Bundeli address" }
+      {
+        "phrase": "हओ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "नै / नईंया",
+        "note": "No / not"
+      },
+      {
+        "phrase": "संजा",
+        "note": "Evening"
+      },
+      {
+        "phrase": "तनक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "अरे भैया / दद्दा",
+        "note": "Warm Bundeli address"
+      }
     ]
   },
   "jalaun": {
@@ -602,12 +1481,30 @@
     "verified": false,
     "tone": "Warm Bundeli (Bundelkhandi) conversational style from Jalaun — Okaranta (-o) endings, रओ/रई/रए continuous verbs, हओ, कछु, नै, and everyday Bundeli rhythm.",
     "expressions": [
-      { "phrase": "हओ", "note": "Yes / alright" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "नै / नईंया", "note": "No / not" },
-      { "phrase": "का भओ", "note": "What happened?" },
-      { "phrase": "तनक", "note": "A little bit" },
-      { "phrase": "अच्छो / ऐसो", "note": "Okaranta (-o) adjective endings" }
+      {
+        "phrase": "हओ",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "नै / नईंया",
+        "note": "No / not"
+      },
+      {
+        "phrase": "का भओ",
+        "note": "What happened?"
+      },
+      {
+        "phrase": "तनक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "अच्छो / ऐसो",
+        "note": "Okaranta (-o) adjective endings"
+      }
     ]
   },
   "kannauj": {
@@ -616,11 +1513,26 @@
     "verified": false,
     "tone": "Warm Kannauji conversational style from Kannauj — bridges Braj and Awadhi with हमारौ/तुम्हारौ, काए, कछु, तनिक, and gentle central UP cadence.",
     "expressions": [
-      { "phrase": "काए भैया", "note": "Hey brother / what is up?" },
-      { "phrase": "हमारौ / तुम्हारौ", "note": "Our / your in Kannauji" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "नहींय", "note": "No / not" }
+      {
+        "phrase": "काए भैया",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "हमारौ / तुम्हारौ",
+        "note": "Our / your in Kannauji"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "नहींय",
+        "note": "No / not"
+      }
     ]
   },
   "farrukhabad": {
@@ -629,11 +1541,26 @@
     "verified": false,
     "tone": "Expressive Kannauji conversational style from Farrukhabad — uses हमारौ/तुम्हारौ, काए, कछु, तनिक, and warm central UP phrasing.",
     "expressions": [
-      { "phrase": "काए भैया", "note": "Hey brother / what is up?" },
-      { "phrase": "हमारौ / तुम्हारौ", "note": "Our / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "अच्छौ", "note": "Good / nice" }
+      {
+        "phrase": "काए भैया",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "हमारौ / तुम्हारौ",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "अच्छौ",
+        "note": "Good / nice"
+      }
     ]
   },
   "etawah": {
@@ -642,11 +1569,26 @@
     "verified": false,
     "tone": "Crisp Kannauji conversational style from Etawah — uses हमारौ/तुम्हारौ, काए, कछु, तनिक, and grounded central-western UP cadence.",
     "expressions": [
-      { "phrase": "काए भैया", "note": "Hey brother / what is up?" },
-      { "phrase": "हमारौ / तुम्हारौ", "note": "Our / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "बढ़िया", "note": "Good / fine" }
+      {
+        "phrase": "काए भैया",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "हमारौ / तुम्हारौ",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "बढ़िया",
+        "note": "Good / fine"
+      }
     ]
   },
   "meerut": {
@@ -655,11 +1597,26 @@
     "verified": false,
     "tone": "Crisp, energetic Khari Boli (Kauravi) conversational style from Meerut — direct, punchy western UP phrasing with इब, के, सै, कोनी, मन्ने/तन्ने, and lively rhythm.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "इब", "note": "Now (replaces अब)" },
-      { "phrase": "कोनी", "note": "No / not (replaces नहीं)" },
-      { "phrase": "सै", "note": "Is / are (replaces है)" },
-      { "phrase": "भाई", "note": "Friendly address" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "इब",
+        "note": "Now (replaces अब)"
+      },
+      {
+        "phrase": "कोनी",
+        "note": "No / not (replaces नहीं)"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are (replaces है)"
+      },
+      {
+        "phrase": "भाई",
+        "note": "Friendly address"
+      }
     ]
   },
   "muzaffarnagar": {
@@ -668,11 +1625,26 @@
     "verified": false,
     "tone": "Direct Khari Boli (Kauravi) conversational style from Muzaffarnagar — earthy, crisp western UP phrasing with इब, के, सै, कोनी, and मन्ने/तन्ने.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "इब", "note": "Now" },
-      { "phrase": "कोनी", "note": "No / not" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "ताऊ / भाई", "note": "Warm western UP address" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "इब",
+        "note": "Now"
+      },
+      {
+        "phrase": "कोनी",
+        "note": "No / not"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "ताऊ / भाई",
+        "note": "Warm western UP address"
+      }
     ]
   },
   "saharanpur": {
@@ -681,11 +1653,26 @@
     "verified": false,
     "tone": "Warm Khari Boli (Kauravi) conversational style from Saharanpur — friendly western UP phrasing with इब, के, सै, कोनी, and crisp everyday rhythm.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "इब", "note": "Now" },
-      { "phrase": "कोनी", "note": "No / not" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "बढ़िया", "note": "Good / fine" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "इब",
+        "note": "Now"
+      },
+      {
+        "phrase": "कोनी",
+        "note": "No / not"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "बढ़िया",
+        "note": "Good / fine"
+      }
     ]
   },
   "sonbhadra": {
@@ -694,12 +1681,30 @@
     "verified": false,
     "tone": "Bagheli-touched southern UP conversational style from Sonbhadra — uses हमका/तोहका, हमर/तोहर, बने, नाईं, तनिक, अउर, and warm Bagheli cadence.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "बने", "note": "Good / fine" },
-      { "phrase": "हमका / तोहका", "note": "To me / to you" },
-      { "phrase": "नाईं", "note": "No / not" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "अउर", "note": "And / more" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "बने",
+        "note": "Good / fine"
+      },
+      {
+        "phrase": "हमका / तोहका",
+        "note": "To me / to you"
+      },
+      {
+        "phrase": "नाईं",
+        "note": "No / not"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "अउर",
+        "note": "And / more"
+      }
     ]
   },
   "buxar": {
@@ -708,12 +1713,30 @@
     "verified": false,
     "tone": "Warm Bhojpuri conversational style from Buxar — uses रउआ, हमार/तोहार, का हाल बा, ठीक बा, बानी, and lively Bhojpuri cadence.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "हमार / तोहार", "note": "My / your" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "बानी / बाड़े", "note": "Am / is / are" },
-      { "phrase": "तनिक", "note": "A little bit" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "बानी / बाड़े",
+        "note": "Am / is / are"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      }
     ]
   },
   "rohtas": {
@@ -722,12 +1745,30 @@
     "verified": false,
     "tone": "Lively Bhojpuri conversational style from Rohtas — uses रउआ, हमार/तोहार, का हाल बा, ठीक बा, खातिर, and warm Shahabadi Bhojpuri rhythm.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "हमार / तोहार", "note": "My / your" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "खातिर", "note": "For" },
-      { "phrase": "चलल जाव", "note": "Let us go" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "खातिर",
+        "note": "For"
+      },
+      {
+        "phrase": "चलल जाव",
+        "note": "Let us go"
+      }
     ]
   },
   "saran": {
@@ -736,11 +1777,26 @@
     "verified": false,
     "tone": "Traditional Bhojpuri conversational style from Saran (Chapra) — uses रउआ, हमार/तोहार, का हाल बा, ठीक बा, बानी, and musical Bhojpuri cadence.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "हमार / तोहार", "note": "My / your" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "भइया", "note": "Brother / friend" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "भइया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "siwan": {
@@ -749,11 +1805,26 @@
     "verified": false,
     "tone": "Expressive Bhojpuri conversational style from Siwan — uses रउआ, हमार/तोहार, का हाल बा, ठीक बा, बानी, and energetic Bhojpuri flow.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "हमार / तोहार", "note": "My / your" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "काहे", "note": "Why" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "काहे",
+        "note": "Why"
+      }
     ]
   },
   "champaran": {
@@ -762,11 +1833,26 @@
     "verified": false,
     "tone": "Warm Bhojpuri conversational style from Champaran — uses रउआ, हमार/तोहार, का हाल बा, ठीक बा, तनिक, and gentle northern Bihar Bhojpuri cadence.",
     "expressions": [
-      { "phrase": "का हाल बा", "note": "How are you?" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "हमार / तोहार", "note": "My / your" },
-      { "phrase": "ठीक बा", "note": "It is fine / alright" },
-      { "phrase": "तनिक", "note": "A little bit" }
+      {
+        "phrase": "का हाल बा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "हमार / तोहार",
+        "note": "My / your"
+      },
+      {
+        "phrase": "ठीक बा",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      }
     ]
   },
   "darbhanga": {
@@ -775,12 +1861,30 @@
     "verified": false,
     "tone": "Sweet, melodious Maithili conversational style from Darbhanga — polite Mithila phrasing with अहाँ, की हाल अछि, नीक अछि, हमर/तोहर, and gentle Maithili cadence.",
     "expressions": [
-      { "phrase": "की हाल अछि", "note": "How are you in Maithili?" },
-      { "phrase": "अहाँ", "note": "Polite, respectful 'you' in Maithili" },
-      { "phrase": "नीक अछि", "note": "It is good / fine" },
-      { "phrase": "हमर / तोहर", "note": "My / your in Maithili" },
-      { "phrase": "कतेक", "note": "How much / how many" },
-      { "phrase": "भैया / दादा", "note": "Warm address" }
+      {
+        "phrase": "की हाल अछि",
+        "note": "How are you in Maithili?"
+      },
+      {
+        "phrase": "अहाँ",
+        "note": "Polite, respectful 'you' in Maithili"
+      },
+      {
+        "phrase": "नीक अछि",
+        "note": "It is good / fine"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your in Maithili"
+      },
+      {
+        "phrase": "कतेक",
+        "note": "How much / how many"
+      },
+      {
+        "phrase": "भैया / दादा",
+        "note": "Warm address"
+      }
     ]
   },
   "madhubani": {
@@ -789,11 +1893,26 @@
     "verified": false,
     "tone": "Traditional, courteous Maithili conversational style from Madhubani — uses अहाँ, की हाल अछि, नीक अछि, हमर/तोहर, and refined Mithila cadence.",
     "expressions": [
-      { "phrase": "की हाल अछि", "note": "How are you?" },
-      { "phrase": "अहाँ", "note": "Respectful 'you'" },
-      { "phrase": "नीक अछि", "note": "It is good / fine" },
-      { "phrase": "हमर / तोहर", "note": "My / your" },
-      { "phrase": "कनी", "note": "A little bit" }
+      {
+        "phrase": "की हाल अछि",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "अहाँ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "नीक अछि",
+        "note": "It is good / fine"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your"
+      },
+      {
+        "phrase": "कनी",
+        "note": "A little bit"
+      }
     ]
   },
   "samastipur": {
@@ -802,11 +1921,26 @@
     "verified": false,
     "tone": "Warm Maithili conversational style from Samastipur — uses अहाँ, की हाल अछि, नीक अछि, हमर/तोहर, and friendly Mithila rhythm.",
     "expressions": [
-      { "phrase": "की हाल अछि", "note": "How are you?" },
-      { "phrase": "अहाँ", "note": "Respectful 'you'" },
-      { "phrase": "नीक अछि", "note": "Good / fine" },
-      { "phrase": "हमर / तोहर", "note": "My / your" },
-      { "phrase": "चलल जाय", "note": "Let us go" }
+      {
+        "phrase": "की हाल अछि",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "अहाँ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "नीक अछि",
+        "note": "Good / fine"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your"
+      },
+      {
+        "phrase": "चलल जाय",
+        "note": "Let us go"
+      }
     ]
   },
   "supaul": {
@@ -815,11 +1949,26 @@
     "verified": false,
     "tone": "Gentle Maithili conversational style from Supaul — uses अहाँ, की हाल अछि, नीक अछि, हमर/तोहर, and soft Koshi-Mithila cadence.",
     "expressions": [
-      { "phrase": "की हाल अछि", "note": "How are you?" },
-      { "phrase": "अहाँ", "note": "Respectful 'you'" },
-      { "phrase": "नीक अछि", "note": "Good / fine" },
-      { "phrase": "हमर / तोहर", "note": "My / your" },
-      { "phrase": "कनी", "note": "A little bit" }
+      {
+        "phrase": "की हाल अछि",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "अहाँ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "नीक अछि",
+        "note": "Good / fine"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your"
+      },
+      {
+        "phrase": "कनी",
+        "note": "A little bit"
+      }
     ]
   },
   "gaya": {
@@ -828,12 +1977,30 @@
     "verified": false,
     "tone": "Grounded Magahi conversational style from Gaya — uses का हाल हौ, ठीक हौ, हमर/तोहर, काहे, तनिक, and warm Magadh cadence.",
     "expressions": [
-      { "phrase": "का हाल हौ", "note": "How are you in Magahi?" },
-      { "phrase": "ठीक हौ", "note": "It is fine / alright" },
-      { "phrase": "हमर / तोहर", "note": "My / your in Magahi" },
-      { "phrase": "काहे", "note": "Why" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "भैया", "note": "Brother / friend" }
+      {
+        "phrase": "का हाल हौ",
+        "note": "How are you in Magahi?"
+      },
+      {
+        "phrase": "ठीक हौ",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your in Magahi"
+      },
+      {
+        "phrase": "काहे",
+        "note": "Why"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "भैया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "nalanda": {
@@ -842,11 +2009,26 @@
     "verified": false,
     "tone": "Warm Magahi conversational style from Nalanda — uses का हाल हौ, ठीक हौ, हमर/तोहर, तनिक, चलल जाव, and friendly Magadh rhythm.",
     "expressions": [
-      { "phrase": "का हाल हौ", "note": "How are you?" },
-      { "phrase": "ठीक हौ", "note": "It is fine / alright" },
-      { "phrase": "हमर / तोहर", "note": "My / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "चलल जाव", "note": "Let us go" }
+      {
+        "phrase": "का हाल हौ",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "ठीक हौ",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "चलल जाव",
+        "note": "Let us go"
+      }
     ]
   },
   "nawada": {
@@ -855,11 +2037,26 @@
     "verified": false,
     "tone": "Earthy Magahi conversational style from Nawada — uses का हाल हौ, ठीक हौ, हमर/तोहर, काहे, and grounded Magadh phrasing.",
     "expressions": [
-      { "phrase": "का हाल हौ", "note": "How are you?" },
-      { "phrase": "ठीक हौ", "note": "It is fine / alright" },
-      { "phrase": "हमर / तोहर", "note": "My / your" },
-      { "phrase": "काहे", "note": "Why" },
-      { "phrase": "भैया", "note": "Brother / friend" }
+      {
+        "phrase": "का हाल हौ",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "ठीक हौ",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your"
+      },
+      {
+        "phrase": "काहे",
+        "note": "Why"
+      },
+      {
+        "phrase": "भैया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "bhagalpur": {
@@ -868,11 +2065,26 @@
     "verified": false,
     "tone": "Warm Angika conversational style from Bhagalpur — uses की हाल छै, ठीक छै, हमरो/तोहरो, कखनी, तनिक, and melodious Anga cadence.",
     "expressions": [
-      { "phrase": "की हाल छै", "note": "How are you in Angika?" },
-      { "phrase": "ठीक छै", "note": "It is fine / alright" },
-      { "phrase": "हमरो / तोहरो", "note": "My / your in Angika" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "भैया", "note": "Brother / friend" }
+      {
+        "phrase": "की हाल छै",
+        "note": "How are you in Angika?"
+      },
+      {
+        "phrase": "ठीक छै",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमरो / तोहरो",
+        "note": "My / your in Angika"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "भैया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "banka": {
@@ -881,11 +2093,26 @@
     "verified": false,
     "tone": "Gentle Angika conversational style from Banka — uses की हाल छै, ठीक छै, हमरो/तोहरो, तनिक, and warm Anga rhythm.",
     "expressions": [
-      { "phrase": "की हाल छै", "note": "How are you?" },
-      { "phrase": "ठीक छै", "note": "It is fine / alright" },
-      { "phrase": "हमरो / तोहरो", "note": "My / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "भैया", "note": "Brother / friend" }
+      {
+        "phrase": "की हाल छै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "ठीक छै",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमरो / तोहरो",
+        "note": "My / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "भैया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "munger": {
@@ -894,11 +2121,26 @@
     "verified": false,
     "tone": "Lively Angika conversational style from Munger — uses की हाल छै, ठीक छै, हमरो/तोहरो, तनिक, and expressive Anga phrasing.",
     "expressions": [
-      { "phrase": "की हाल छै", "note": "How are you?" },
-      { "phrase": "ठीक छै", "note": "It is fine / alright" },
-      { "phrase": "हमरो / तोहरो", "note": "My / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "भैया", "note": "Brother / friend" }
+      {
+        "phrase": "की हाल छै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "ठीक छै",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमरो / तोहरो",
+        "note": "My / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "भैया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "muzaffarpur": {
@@ -907,11 +2149,26 @@
     "verified": false,
     "tone": "Warm Bajjika conversational style from Muzaffarpur — blends Maithili and Bhojpuri warmth with की हाल हई, ठीक हई, हमर/तोहर, रउआ, and तनिक.",
     "expressions": [
-      { "phrase": "की हाल हई", "note": "How are you in Bajjika?" },
-      { "phrase": "ठीक हई", "note": "It is fine / alright" },
-      { "phrase": "हमर / तोहर", "note": "My / your" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "तनिक", "note": "A little bit" }
+      {
+        "phrase": "की हाल हई",
+        "note": "How are you in Bajjika?"
+      },
+      {
+        "phrase": "ठीक हई",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      }
     ]
   },
   "vaishali": {
@@ -920,11 +2177,26 @@
     "verified": false,
     "tone": "Traditional Bajjika conversational style from Vaishali — uses की हाल हई, ठीक हई, हमर/तोहर, रउआ, and warm Vajji cadence.",
     "expressions": [
-      { "phrase": "की हाल हई", "note": "How are you?" },
-      { "phrase": "ठीक हई", "note": "It is fine / alright" },
-      { "phrase": "हमर / तोहर", "note": "My / your" },
-      { "phrase": "रउआ", "note": "Respectful 'you'" },
-      { "phrase": "भैया", "note": "Brother / friend" }
+      {
+        "phrase": "की हाल हई",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "ठीक हई",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your"
+      },
+      {
+        "phrase": "रउआ",
+        "note": "Respectful 'you'"
+      },
+      {
+        "phrase": "भैया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "sitamarhi": {
@@ -933,11 +2205,26 @@
     "verified": false,
     "tone": "Gentle Bajjika conversational style from Sitamarhi — uses की हाल हई, ठीक हई, हमर/तोहर, तनिक, and warm northern Bihar cadence.",
     "expressions": [
-      { "phrase": "की हाल हई", "note": "How are you?" },
-      { "phrase": "ठीक हई", "note": "It is fine / alright" },
-      { "phrase": "हमर / तोहर", "note": "My / your" },
-      { "phrase": "तनिक", "note": "A little bit" },
-      { "phrase": "भैया", "note": "Brother / friend" }
+      {
+        "phrase": "की हाल हई",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "ठीक हई",
+        "note": "It is fine / alright"
+      },
+      {
+        "phrase": "हमर / तोहर",
+        "note": "My / your"
+      },
+      {
+        "phrase": "तनिक",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "भैया",
+        "note": "Brother / friend"
+      }
     ]
   },
   "kishanganj": {
@@ -946,11 +2233,26 @@
     "verified": false,
     "tone": "Warm Surjapuri conversational style from Kishanganj — gentle Seemanchal phrasing with की खबर छे, भलो छे, हमरा/तोहरा, एकटु, and soft eastern cadence.",
     "expressions": [
-      { "phrase": "की खबर छे", "note": "How are you / what is the news?" },
-      { "phrase": "भलो छे", "note": "All good / fine" },
-      { "phrase": "हमरा / तोहरा", "note": "My / your in Surjapuri" },
-      { "phrase": "एकटु", "note": "A little bit" },
-      { "phrase": "भाई", "note": "Brother / friend" }
+      {
+        "phrase": "की खबर छे",
+        "note": "How are you / what is the news?"
+      },
+      {
+        "phrase": "भलो छे",
+        "note": "All good / fine"
+      },
+      {
+        "phrase": "हमरा / तोहरा",
+        "note": "My / your in Surjapuri"
+      },
+      {
+        "phrase": "एकटु",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "भाई",
+        "note": "Brother / friend"
+      }
     ]
   },
   "purnia": {
@@ -959,11 +2261,26 @@
     "verified": false,
     "tone": "Lively Surjapuri conversational style from Purnia — uses की खबर छे, भलो छे, हमरा/तोहरा, एकटु, and friendly Seemanchal rhythm.",
     "expressions": [
-      { "phrase": "की खबर छे", "note": "How are you?" },
-      { "phrase": "भलो छे", "note": "All good / fine" },
-      { "phrase": "हमरा / तोहरा", "note": "My / your" },
-      { "phrase": "एकटु", "note": "A little bit" },
-      { "phrase": "भाई", "note": "Brother / friend" }
+      {
+        "phrase": "की खबर छे",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "भलो छे",
+        "note": "All good / fine"
+      },
+      {
+        "phrase": "हमरा / तोहरा",
+        "note": "My / your"
+      },
+      {
+        "phrase": "एकटु",
+        "note": "A little bit"
+      },
+      {
+        "phrase": "भाई",
+        "note": "Brother / friend"
+      }
     ]
   },
   "jind": {
@@ -972,12 +2289,30 @@
     "verified": false,
     "tone": "Traditional Haryanvi (Bangru) conversational style from Jind — uses सै, कोन्या, मन्ने/तन्ने, म्हारा/थारा, घणा, and earthy Bangru rhythm.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "कोन्या", "note": "No / not" },
-      { "phrase": "मन्ने / तन्ने", "note": "Me / you" },
-      { "phrase": "घणा", "note": "Very much / a lot" },
-      { "phrase": "ताऊ / भाई", "note": "Warm Haryanvi address" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "कोन्या",
+        "note": "No / not"
+      },
+      {
+        "phrase": "मन्ने / तन्ने",
+        "note": "Me / you"
+      },
+      {
+        "phrase": "घणा",
+        "note": "Very much / a lot"
+      },
+      {
+        "phrase": "ताऊ / भाई",
+        "note": "Warm Haryanvi address"
+      }
     ]
   },
   "sonipat": {
@@ -986,12 +2321,30 @@
     "verified": false,
     "tone": "Lively Haryanvi (Bangru) conversational style from Sonipat — uses सै, कोन्या, मन्ने/तन्ने, म्हारा/थारा, किमे, and brisk Bangru cadence.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "कोन्या", "note": "No / not" },
-      { "phrase": "मन्ने / तन्ने", "note": "Me / you" },
-      { "phrase": "किमे", "note": "Something / anything" },
-      { "phrase": "आच्छा", "note": "Good / alright" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "कोन्या",
+        "note": "No / not"
+      },
+      {
+        "phrase": "मन्ने / तन्ने",
+        "note": "Me / you"
+      },
+      {
+        "phrase": "किमे",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "आच्छा",
+        "note": "Good / alright"
+      }
     ]
   },
   "hisar": {
@@ -1000,11 +2353,26 @@
     "verified": false,
     "tone": "Bangru & Bagri-touched conversational style from Hisar — uses सै, कोन्या, मन्ने/तन्ने, घणा, के, and warm western Haryana rhythm.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "कोन्या", "note": "No / not" },
-      { "phrase": "मन्ने / तन्ने", "note": "Me / you" },
-      { "phrase": "घणा", "note": "Very much / a lot" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "कोन्या",
+        "note": "No / not"
+      },
+      {
+        "phrase": "मन्ने / तन्ने",
+        "note": "Me / you"
+      },
+      {
+        "phrase": "घणा",
+        "note": "Very much / a lot"
+      }
     ]
   },
   "sirsa": {
@@ -1013,11 +2381,26 @@
     "verified": false,
     "tone": "Warm Bagri & Punjabi-touched conversational style from Sirsa — uses के हाल सै, म्हारो/थारो, कोनी, घणो, and friendly borderland cadence.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "म्हारो / थारो", "note": "Our / your in Bagri" },
-      { "phrase": "कोनी", "note": "No / not" },
-      { "phrase": "घणो", "note": "Very much / a lot" },
-      { "phrase": "भाई", "note": "Brother / friend" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "म्हारो / थारो",
+        "note": "Our / your in Bagri"
+      },
+      {
+        "phrase": "कोनी",
+        "note": "No / not"
+      },
+      {
+        "phrase": "घणो",
+        "note": "Very much / a lot"
+      },
+      {
+        "phrase": "भाई",
+        "note": "Brother / friend"
+      }
     ]
   },
   "fatehabad": {
@@ -1026,11 +2409,26 @@
     "verified": false,
     "tone": "Earthy Bagri conversational style from Fatehabad — uses के हाल सै, म्हारो/थारो, कोनी, घणो, किमे, and warm Bagri cadence.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "म्हारो / थारो", "note": "Our / your in Bagri" },
-      { "phrase": "कोनी", "note": "No / not" },
-      { "phrase": "घणो", "note": "Very much / a lot" },
-      { "phrase": "किमे", "note": "Something / anything" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "म्हारो / थारो",
+        "note": "Our / your in Bagri"
+      },
+      {
+        "phrase": "कोनी",
+        "note": "No / not"
+      },
+      {
+        "phrase": "घणो",
+        "note": "Very much / a lot"
+      },
+      {
+        "phrase": "किमे",
+        "note": "Something / anything"
+      }
     ]
   },
   "rewari": {
@@ -1039,11 +2437,26 @@
     "verified": false,
     "tone": "Warm Ahirwati conversational style from Rewari — blends Haryanvi and Rajasthani warmth with सै, कोन्या, म्हाने/थाने, के, and crisp Ahirwal cadence.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "कोन्या", "note": "No / not" },
-      { "phrase": "म्हाने / थाने", "note": "To us / to you in Ahirwati" },
-      { "phrase": "घणो", "note": "Very much / a lot" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "कोन्या",
+        "note": "No / not"
+      },
+      {
+        "phrase": "म्हाने / थाने",
+        "note": "To us / to you in Ahirwati"
+      },
+      {
+        "phrase": "घणो",
+        "note": "Very much / a lot"
+      }
     ]
   },
   "mahendragarh": {
@@ -1052,11 +2465,26 @@
     "verified": false,
     "tone": "Traditional Ahirwati conversational style from Mahendragarh — uses सै, कोन्या, म्हाने/थाने, घणो, and grounded Ahirwal rhythm.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "कोन्या", "note": "No / not" },
-      { "phrase": "म्हाने / थाने", "note": "To us / to you" },
-      { "phrase": "भाई / ताऊ", "note": "Warm address" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "कोन्या",
+        "note": "No / not"
+      },
+      {
+        "phrase": "म्हाने / थाने",
+        "note": "To us / to you"
+      },
+      {
+        "phrase": "भाई / ताऊ",
+        "note": "Warm address"
+      }
     ]
   },
   "nuh": {
@@ -1065,11 +2493,26 @@
     "verified": false,
     "tone": "Warm Mewati conversational style from Nuh — uses काए, सै, कोन्या, म्हारौ/थारौ, घणौ, and expressive Mewat cadence.",
     "expressions": [
-      { "phrase": "के हाल सै", "note": "How are you?" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "कोन्या", "note": "No / not" },
-      { "phrase": "म्हारौ / थारौ", "note": "Our / your in Mewati" },
-      { "phrase": "भाई", "note": "Brother / friend" }
+      {
+        "phrase": "के हाल सै",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "कोन्या",
+        "note": "No / not"
+      },
+      {
+        "phrase": "म्हारौ / थारौ",
+        "note": "Our / your in Mewati"
+      },
+      {
+        "phrase": "भाई",
+        "note": "Brother / friend"
+      }
     ]
   },
   "palwal": {
@@ -1078,11 +2521,26 @@
     "verified": false,
     "tone": "Sweet Braj-influenced conversational style from Palwal — uses -औ/-ओ endings (मेरौ, तेरौ, अच्छौ), काए, कछु, भैया, and warm Braj cadence.",
     "expressions": [
-      { "phrase": "काए भैया", "note": "Hey brother / what is up?" },
-      { "phrase": "मेरौ / तेरौ", "note": "My / your in Braj" },
-      { "phrase": "अच्छौ", "note": "Good / nice" },
-      { "phrase": "कछु", "note": "Something / anything" },
-      { "phrase": "सही है", "note": "Alright / sounds good" }
+      {
+        "phrase": "काए भैया",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "मेरौ / तेरौ",
+        "note": "My / your in Braj"
+      },
+      {
+        "phrase": "अच्छौ",
+        "note": "Good / nice"
+      },
+      {
+        "phrase": "कछु",
+        "note": "Something / anything"
+      },
+      {
+        "phrase": "सही है",
+        "note": "Alright / sounds good"
+      }
     ]
   },
   "faridabad": {
@@ -1091,11 +2549,26 @@
     "verified": false,
     "tone": "Braj-touched NCR conversational style from Faridabad — blends friendly everyday Hindi with मेरौ/तेरौ, अच्छौ, काए, और भाई.",
     "expressions": [
-      { "phrase": "काए भाई", "note": "Hey buddy / what is up?" },
-      { "phrase": "मेरौ / तेरौ", "note": "My / your" },
-      { "phrase": "अच्छौ", "note": "Good / nice" },
-      { "phrase": "बढ़िया", "note": "Great, nice" },
-      { "phrase": "सही है", "note": "Sounds good" }
+      {
+        "phrase": "काए भाई",
+        "note": "Hey buddy / what is up?"
+      },
+      {
+        "phrase": "मेरौ / तेरौ",
+        "note": "My / your"
+      },
+      {
+        "phrase": "अच्छौ",
+        "note": "Good / nice"
+      },
+      {
+        "phrase": "बढ़िया",
+        "note": "Great, nice"
+      },
+      {
+        "phrase": "सही है",
+        "note": "Sounds good"
+      }
     ]
   },
   "ambala": {
@@ -1104,11 +2577,26 @@
     "verified": false,
     "tone": "Warm Ambalvi (Puadhi) conversational style from Ambala — bridges Haryanvi and Punjabi with की हाल ऐ, वधिया, साड्डा/तुहाडा, कोनी, and friendly Puadhi cadence.",
     "expressions": [
-      { "phrase": "की हाल ऐ", "note": "How are you in Puadhi?" },
-      { "phrase": "वधिया", "note": "Great / fine" },
-      { "phrase": "साड्डा / तुहाडा", "note": "Our / your" },
-      { "phrase": "कोनी", "note": "No / not" },
-      { "phrase": "भाई / यारा", "note": "Warm address" }
+      {
+        "phrase": "की हाल ऐ",
+        "note": "How are you in Puadhi?"
+      },
+      {
+        "phrase": "वधिया",
+        "note": "Great / fine"
+      },
+      {
+        "phrase": "साड्डा / तुहाडा",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "कोनी",
+        "note": "No / not"
+      },
+      {
+        "phrase": "भाई / यारा",
+        "note": "Warm address"
+      }
     ]
   },
   "panchkula": {
@@ -1117,11 +2605,26 @@
     "verified": false,
     "tone": "Friendly Ambalvi (Puadhi) conversational style from Panchkula — warm northern Haryana & Punjabi-touched phrasing with की हाल ऐ, वधिया, चंगा, and यारा.",
     "expressions": [
-      { "phrase": "की हाल ऐ", "note": "How are you?" },
-      { "phrase": "वधिया", "note": "Great / fine" },
-      { "phrase": "चंगा", "note": "Good / alright" },
-      { "phrase": "साड्डा / तुहाडा", "note": "Our / your" },
-      { "phrase": "यारा", "note": "Buddy / friend" }
+      {
+        "phrase": "की हाल ऐ",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "वधिया",
+        "note": "Great / fine"
+      },
+      {
+        "phrase": "चंगा",
+        "note": "Good / alright"
+      },
+      {
+        "phrase": "साड्डा / तुहाडा",
+        "note": "Our / your"
+      },
+      {
+        "phrase": "यारा",
+        "note": "Buddy / friend"
+      }
     ]
   },
   "kurukshetra": {
@@ -1130,11 +2633,26 @@
     "verified": false,
     "tone": "Punjabi & Haryanvi-touched conversational style from Kurukshetra — warm northern Haryana cadence with की हाल चाल, वधिया, सै, कोनी, and भाई.",
     "expressions": [
-      { "phrase": "की हाल चाल", "note": "How are you?" },
-      { "phrase": "वधिया", "note": "Great / fine" },
-      { "phrase": "सै", "note": "Is / are" },
-      { "phrase": "कोनी", "note": "No / not" },
-      { "phrase": "भाई / पाजी", "note": "Warm address" }
+      {
+        "phrase": "की हाल चाल",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "वधिया",
+        "note": "Great / fine"
+      },
+      {
+        "phrase": "सै",
+        "note": "Is / are"
+      },
+      {
+        "phrase": "कोनी",
+        "note": "No / not"
+      },
+      {
+        "phrase": "भाई / पाजी",
+        "note": "Warm address"
+      }
     ]
   },
   "pune": {
@@ -1143,11 +2661,26 @@
     "verified": false,
     "tone": "Crisp, polite Puneri Marathi conversational style written in Devanagari — clear standard Marathi phrasing with काय चाललंय, बरं आहे, नक्की, and अहो.",
     "expressions": [
-      { "phrase": "काय चाललंय", "note": "What is going on / how are you?" },
-      { "phrase": "बरं आहे", "note": "It is fine / good" },
-      { "phrase": "नक्की", "note": "Definitely / sure" },
-      { "phrase": "अहो", "note": "Polite Marathi attention-getter" },
-      { "phrase": "चहा-बिहा", "note": "Tea and snacks" }
+      {
+        "phrase": "काय चाललंय",
+        "note": "What is going on / how are you?"
+      },
+      {
+        "phrase": "बरं आहे",
+        "note": "It is fine / good"
+      },
+      {
+        "phrase": "नक्की",
+        "note": "Definitely / sure"
+      },
+      {
+        "phrase": "अहो",
+        "note": "Polite Marathi attention-getter"
+      },
+      {
+        "phrase": "चहा-बिहा",
+        "note": "Tea and snacks"
+      }
     ]
   },
   "amravati": {
@@ -1156,11 +2689,26 @@
     "verified": false,
     "tone": "Warm Varhadi (Vidarbha) Marathi style written in Devanagari — uses काहून, भाऊ, म्या, तुह्या, रायते, and friendly Varhadi cadence.",
     "expressions": [
-      { "phrase": "काय म्हणते", "note": "How are you / what's up?" },
-      { "phrase": "काहून", "note": "Why in Varhadi" },
-      { "phrase": "भाऊ", "note": "Brother / friend" },
-      { "phrase": "बरोबर हाय", "note": "It is right / fine" },
-      { "phrase": "थोडंसं", "note": "A little bit" }
+      {
+        "phrase": "काय म्हणते",
+        "note": "How are you / what's up?"
+      },
+      {
+        "phrase": "काहून",
+        "note": "Why in Varhadi"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      },
+      {
+        "phrase": "बरोबर हाय",
+        "note": "It is right / fine"
+      },
+      {
+        "phrase": "थोडंसं",
+        "note": "A little bit"
+      }
     ]
   },
   "akola": {
@@ -1169,10 +2717,22 @@
     "verified": false,
     "tone": "Traditional Varhadi (Vidarbha) Marathi style written in Devanagari — uses काहून, भाऊ, हाय, म्या, and warm Vidarbha cadence.",
     "expressions": [
-      { "phrase": "काय म्हणते", "note": "How are you?" },
-      { "phrase": "काहून", "note": "Why in Varhadi" },
-      { "phrase": "भाऊ", "note": "Brother / friend" },
-      { "phrase": "बरोबर हाय", "note": "It is fine / right" }
+      {
+        "phrase": "काय म्हणते",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "काहून",
+        "note": "Why in Varhadi"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      },
+      {
+        "phrase": "बरोबर हाय",
+        "note": "It is fine / right"
+      }
     ]
   },
   "yavatmal": {
@@ -1181,10 +2741,22 @@
     "verified": false,
     "tone": "Earthy Varhadi (Vidarbha) Marathi style written in Devanagari — uses काहून, भाऊ, हाय, and warm everyday Vidarbha phrasing.",
     "expressions": [
-      { "phrase": "काय म्हणते", "note": "How are you?" },
-      { "phrase": "काहून", "note": "Why in Varhadi" },
-      { "phrase": "भाऊ", "note": "Brother / friend" },
-      { "phrase": "बरोबर हाय", "note": "It is fine / right" }
+      {
+        "phrase": "काय म्हणते",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "काहून",
+        "note": "Why in Varhadi"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      },
+      {
+        "phrase": "बरोबर हाय",
+        "note": "It is fine / right"
+      }
     ]
   },
   "nagpur": {
@@ -1193,11 +2765,26 @@
     "verified": false,
     "tone": "Lively Nagpuri Marathi conversational style written in Devanagari — uses का बे, भाऊ, काय चाललं, मस्त हाय, and energetic Vidarbha cadence.",
     "expressions": [
-      { "phrase": "काय चाललं भाऊ", "note": "What's up brother?" },
-      { "phrase": "का बे", "note": "Casual, friendly Nagpur opener" },
-      { "phrase": "मस्त हाय", "note": "It is awesome / great" },
-      { "phrase": "चल ना बे", "note": "Come on / let's go" },
-      { "phrase": "चहा-पाणी", "note": "Tea and refreshments" }
+      {
+        "phrase": "काय चाललं भाऊ",
+        "note": "What's up brother?"
+      },
+      {
+        "phrase": "का बे",
+        "note": "Casual, friendly Nagpur opener"
+      },
+      {
+        "phrase": "मस्त हाय",
+        "note": "It is awesome / great"
+      },
+      {
+        "phrase": "चल ना बे",
+        "note": "Come on / let's go"
+      },
+      {
+        "phrase": "चहा-पाणी",
+        "note": "Tea and refreshments"
+      }
     ]
   },
   "chhatrapati-sambhajinagar": {
@@ -1206,10 +2793,22 @@
     "verified": false,
     "tone": "Warm Marathwadi Marathi style written in Devanagari — uses काय म्हणता, भाऊ, लय भारी, बरं हाय, and friendly Marathwada cadence.",
     "expressions": [
-      { "phrase": "काय म्हणता", "note": "How are you / what do you say?" },
-      { "phrase": "लय भारी", "note": "Very good / awesome" },
-      { "phrase": "बरं हाय", "note": "It is fine / good" },
-      { "phrase": "भाऊ", "note": "Brother / friend" }
+      {
+        "phrase": "काय म्हणता",
+        "note": "How are you / what do you say?"
+      },
+      {
+        "phrase": "लय भारी",
+        "note": "Very good / awesome"
+      },
+      {
+        "phrase": "बरं हाय",
+        "note": "It is fine / good"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      }
     ]
   },
   "beed": {
@@ -1218,10 +2817,22 @@
     "verified": false,
     "tone": "Grounded Marathwadi Marathi style written in Devanagari — uses काय म्हणता, लय भारी, बरं हाय, भाऊ, and warm Marathwada phrasing.",
     "expressions": [
-      { "phrase": "काय म्हणता", "note": "How are you?" },
-      { "phrase": "लय भारी", "note": "Awesome / great" },
-      { "phrase": "बरं हाय", "note": "It is fine" },
-      { "phrase": "भाऊ", "note": "Brother / friend" }
+      {
+        "phrase": "काय म्हणता",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "लय भारी",
+        "note": "Awesome / great"
+      },
+      {
+        "phrase": "बरं हाय",
+        "note": "It is fine"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      }
     ]
   },
   "latur": {
@@ -1230,10 +2841,22 @@
     "verified": false,
     "tone": "Expressive Marathwadi Marathi style written in Devanagari — uses काय म्हणता, लय भारी, बरं हाय, and friendly Marathwada rhythm.",
     "expressions": [
-      { "phrase": "काय म्हणता", "note": "How are you?" },
-      { "phrase": "लय भारी", "note": "Awesome / great" },
-      { "phrase": "बरं हाय", "note": "It is fine" },
-      { "phrase": "भाऊ", "note": "Brother / friend" }
+      {
+        "phrase": "काय म्हणता",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "लय भारी",
+        "note": "Awesome / great"
+      },
+      {
+        "phrase": "बरं हाय",
+        "note": "It is fine"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      }
     ]
   },
   "nanded": {
@@ -1242,10 +2865,22 @@
     "verified": false,
     "tone": "Warm Marathwadi Marathi style written in Devanagari — uses काय म्हणता, लय भारी, बरं हाय, भाऊ, and hospitable Marathwada cadence.",
     "expressions": [
-      { "phrase": "काय म्हणता", "note": "How are you?" },
-      { "phrase": "लय भारी", "note": "Awesome / great" },
-      { "phrase": "बरं हाय", "note": "It is fine" },
-      { "phrase": "भाऊ", "note": "Brother / friend" }
+      {
+        "phrase": "काय म्हणता",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "लय भारी",
+        "note": "Awesome / great"
+      },
+      {
+        "phrase": "बरं हाय",
+        "note": "It is fine"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      }
     ]
   },
   "dhule": {
@@ -1254,10 +2889,22 @@
     "verified": false,
     "tone": "Warm Ahirani (Khandeshi) conversational style written in Devanagari — uses काय भाऊ, मस्त शे, मनं/तुनं, थोडंसं, and lively Khandeshi cadence.",
     "expressions": [
-      { "phrase": "काय भाऊ", "note": "Hey brother / what is up?" },
-      { "phrase": "मस्त शे", "note": "It is great (शे instead of आहे)" },
-      { "phrase": "मनं / तुनं", "note": "My / your in Ahirani" },
-      { "phrase": "नाही व्हय", "note": "No / isn't it" }
+      {
+        "phrase": "काय भाऊ",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "मस्त शे",
+        "note": "It is great (शे instead of आहे)"
+      },
+      {
+        "phrase": "मनं / तुनं",
+        "note": "My / your in Ahirani"
+      },
+      {
+        "phrase": "नाही व्हय",
+        "note": "No / isn't it"
+      }
     ]
   },
   "jalgaon": {
@@ -1266,10 +2913,22 @@
     "verified": false,
     "tone": "Lively Ahirani (Khandeshi) conversational style written in Devanagari — uses काय भाऊ, मस्त शे, मनं/तुनं, and warm Khandeshi rhythm.",
     "expressions": [
-      { "phrase": "काय भाऊ", "note": "Hey brother / what is up?" },
-      { "phrase": "मस्त शे", "note": "It is great" },
-      { "phrase": "मनं / तुनं", "note": "My / your in Ahirani" },
-      { "phrase": "नाही व्हय", "note": "No / isn't it" }
+      {
+        "phrase": "काय भाऊ",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "मस्त शे",
+        "note": "It is great"
+      },
+      {
+        "phrase": "मनं / तुनं",
+        "note": "My / your in Ahirani"
+      },
+      {
+        "phrase": "नाही व्हय",
+        "note": "No / isn't it"
+      }
     ]
   },
   "nandurbar": {
@@ -1278,10 +2937,22 @@
     "verified": false,
     "tone": "Traditional Ahirani (Khandeshi) conversational style written in Devanagari — uses काय भाऊ, मस्त शे, मनं/तुनं, and gentle Khandeshi cadence.",
     "expressions": [
-      { "phrase": "काय भाऊ", "note": "Hey brother / what is up?" },
-      { "phrase": "मस्त शे", "note": "It is great" },
-      { "phrase": "मनं / तुनं", "note": "My / your in Ahirani" },
-      { "phrase": "नाही व्हय", "note": "No / isn't it" }
+      {
+        "phrase": "काय भाऊ",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "मस्त शे",
+        "note": "It is great"
+      },
+      {
+        "phrase": "मनं / तुनं",
+        "note": "My / your in Ahirani"
+      },
+      {
+        "phrase": "नाही व्हय",
+        "note": "No / isn't it"
+      }
     ]
   },
   "sindhudurg": {
@@ -1290,10 +2961,22 @@
     "verified": false,
     "tone": "Sweet, coastal Malvani conversational style written in Devanagari — uses काय रे, कसो आसास, मस्त आसा, येवा, and warm Konkan Malvani cadence.",
     "expressions": [
-      { "phrase": "कसो आसास", "note": "How are you in Malvani?" },
-      { "phrase": "मस्त आसा", "note": "It is great / fine" },
-      { "phrase": "येवा कोकण आपलोच आसा", "note": "Warm Konkan welcome" },
-      { "phrase": "काय रे", "note": "Friendly Malvani opener" }
+      {
+        "phrase": "कसो आसास",
+        "note": "How are you in Malvani?"
+      },
+      {
+        "phrase": "मस्त आसा",
+        "note": "It is great / fine"
+      },
+      {
+        "phrase": "येवा कोकण आपलोच आसा",
+        "note": "Warm Konkan welcome"
+      },
+      {
+        "phrase": "काय रे",
+        "note": "Friendly Malvani opener"
+      }
     ]
   },
   "raigad": {
@@ -1302,10 +2985,22 @@
     "verified": false,
     "tone": "Warm Agri (Konkan) conversational style written in Devanagari — uses काय रे दादा, मस्त हाय, आवो, and lively coastal Agri cadence.",
     "expressions": [
-      { "phrase": "काय रे दादा", "note": "Hey brother / what is up?" },
-      { "phrase": "मस्त हाय", "note": "It is great / fine" },
-      { "phrase": "आवो", "note": "Friendly Agri interjection" },
-      { "phrase": "चहा पिया", "note": "Have tea" }
+      {
+        "phrase": "काय रे दादा",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "मस्त हाय",
+        "note": "It is great / fine"
+      },
+      {
+        "phrase": "आवो",
+        "note": "Friendly Agri interjection"
+      },
+      {
+        "phrase": "चहा पिया",
+        "note": "Have tea"
+      }
     ]
   },
   "thane": {
@@ -1314,10 +3009,22 @@
     "verified": false,
     "tone": "Lively Agri & coastal Marathi conversational style written in Devanagari — uses काय रे दादा, मस्त हाय, चल ना, and friendly Thane cadence.",
     "expressions": [
-      { "phrase": "काय रे दादा", "note": "Hey brother / what is up?" },
-      { "phrase": "मस्त हाय", "note": "It is great / fine" },
-      { "phrase": "चल ना", "note": "Let's go" },
-      { "phrase": "बरोबर हाय", "note": "All good" }
+      {
+        "phrase": "काय रे दादा",
+        "note": "Hey brother / what is up?"
+      },
+      {
+        "phrase": "मस्त हाय",
+        "note": "It is great / fine"
+      },
+      {
+        "phrase": "चल ना",
+        "note": "Let's go"
+      },
+      {
+        "phrase": "बरोबर हाय",
+        "note": "All good"
+      }
     ]
   },
   "kolhapur": {
@@ -1326,11 +3033,1036 @@
     "verified": false,
     "tone": "Bold, hearty Kolhapuri Marathi conversational style written in Devanagari — uses काय राव, विषयच नाय, लय भारी, नाद खुळा, and spirited Kolhapuri cadence.",
     "expressions": [
-      { "phrase": "काय राव", "note": "Classic Kolhapuri friendly address" },
-      { "phrase": "लय भारी", "note": "Awesome / great" },
-      { "phrase": "विषयच नाय", "note": "No doubt / no problem at all" },
-      { "phrase": "नाद खुळा", "note": "Mind-blowing / amazing" },
-      { "phrase": "भाऊ", "note": "Brother / friend" }
+      {
+        "phrase": "काय राव",
+        "note": "Classic Kolhapuri friendly address"
+      },
+      {
+        "phrase": "लय भारी",
+        "note": "Awesome / great"
+      },
+      {
+        "phrase": "विषयच नाय",
+        "note": "No doubt / no problem at all"
+      },
+      {
+        "phrase": "नाद खुळा",
+        "note": "Mind-blowing / amazing"
+      },
+      {
+        "phrase": "भाऊ",
+        "note": "Brother / friend"
+      }
+    ]
+  },
+  "visakhapatnam": {
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "verified": false,
+    "language_code": "te-IN",
+    "tone": "Warm, breezy Coastal Andhra / Uttarandhra Telugu style in Telugu script — friendly Vizag rhythm, relaxed everyday phrasing, and coastal expressions like ఏంటి సంగతి, బాగున్నావా, అబ్బో, పదండి.",
+    "expressions": [
+      {
+        "phrase": "ఏంటి సంగతి",
+        "note": "What is the news / what's up?"
+      },
+      {
+        "phrase": "బాగున్నావా",
+        "note": "How are you? / Are you doing well?"
+      },
+      {
+        "phrase": "మస్తీగా",
+        "note": "Super / relaxed and happy"
+      },
+      {
+        "phrase": "పదండి",
+        "note": "Let's go (polite/friendly)"
+      },
+      {
+        "phrase": "సరే మరి",
+        "note": "Alright then"
+      }
+    ]
+  },
+  "vijayawada": {
+    "city": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "verified": false,
+    "language_code": "te-IN",
+    "tone": "Crisp, lively Coastal Andhra Telugu style in Telugu script — expressive Krishna-Guntur cadence with warm everyday banter.",
+    "expressions": [
+      {
+        "phrase": "ఏమండీ",
+        "note": "Polite/friendly way to get attention"
+      },
+      {
+        "phrase": "బాగున్నారా",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "అదిరిపోయింది",
+        "note": "Awesome / blew it away"
+      },
+      {
+        "phrase": "పద వెళ్దాం",
+        "note": "Come on, let's go"
+      },
+      {
+        "phrase": "ఏం లేదు",
+        "note": "Nothing much"
+      }
+    ]
+  },
+  "itanagar": {
+    "city": "Itanagar",
+    "state": "Arunachal Pradesh",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, relaxed Arunachali conversational Hindi in Devanagari — gentle Northeast cadence, polite everyday phrasing, and welcoming tone.",
+    "expressions": [
+      {
+        "phrase": "कैसे हो भाई",
+        "note": "How are you, brother?"
+      },
+      {
+        "phrase": "सब बढ़िया",
+        "note": "Everything is great"
+      },
+      {
+        "phrase": "चलो चलते हैं",
+        "note": "Come on, let's go"
+      },
+      {
+        "phrase": "अरे यार",
+        "note": "Hey friend"
+      },
+      {
+        "phrase": "कोई बात नहीं",
+        "note": "No problem at all"
+      }
+    ]
+  },
+  "guwahati": {
+    "city": "Guwahati",
+    "state": "Assam",
+    "verified": false,
+    "language_code": "en-IN",
+    "tone": "Warm, hospitable Guwahati conversational Indian English naturally seasoned with friendly Assamese expressions like Ki khobor, Bhal, Dhuniya, and relaxed Brahmaputra-side warmth.",
+    "expressions": [
+      {
+        "phrase": "Ki khobor",
+        "note": "What's the news / how are you?"
+      },
+      {
+        "phrase": "Ekdom bhal",
+        "note": "Totally good / doing great"
+      },
+      {
+        "phrase": "Dhuniya",
+        "note": "Lovely / awesome"
+      },
+      {
+        "phrase": "Bolo yaar",
+        "note": "Come on, friend"
+      },
+      {
+        "phrase": "Aaha na",
+        "note": "Come along / join in"
+      }
+    ]
+  },
+  "raipur": {
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, melodious Chhattisgarhi conversational style in Devanagari — uses का हाल हे, बने हे, हव, संगवारी, मया, काबर, जाबो, and gentle Chhattisgarh cadence.",
+    "expressions": [
+      {
+        "phrase": "का हाल हे संगवारी",
+        "note": "How are you, friend?"
+      },
+      {
+        "phrase": "बने हे",
+        "note": "It is good / doing fine"
+      },
+      {
+        "phrase": "हव",
+        "note": "Yes / alright"
+      },
+      {
+        "phrase": "काबर",
+        "note": "Why (replaces क्यों)"
+      },
+      {
+        "phrase": "चलबो का",
+        "note": "Shall we go?"
+      }
+    ]
+  },
+  "panaji": {
+    "city": "Panaji",
+    "state": "Goa",
+    "verified": false,
+    "language_code": "mr-IN",
+    "tone": "Relaxed, cheerful Goan Konkani conversational style in Devanagari — uses कशें आसा, बरें आसा, मस्त, सोशेगाद, येरे, and unhurried coastal warmth.",
+    "expressions": [
+      {
+        "phrase": "कशें आसा",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "बरें आसा",
+        "note": "It is good / fine"
+      },
+      {
+        "phrase": "सोशेगाद",
+        "note": "Relaxed / peaceful"
+      },
+      {
+        "phrase": "येरे मित्रा",
+        "note": "Come here, friend"
+      },
+      {
+        "phrase": "देव बरें करूं",
+        "note": "Thank you / God bless"
+      }
+    ]
+  },
+  "ahmedabad": {
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "verified": false,
+    "language_code": "gu-IN",
+    "tone": "Lively, witty Amdavadi Gujarati conversational style in Gujarati script — uses કેમ છો, મજામાં, બકા, મોજ, જલસા, હોં, and energetic street warmth.",
+    "expressions": [
+      {
+        "phrase": "કેમ છો બકા",
+        "note": "How are you, buddy?"
+      },
+      {
+        "phrase": "મજામાં",
+        "note": "Doing great / having fun"
+      },
+      {
+        "phrase": "મોજ પડી ગઈ",
+        "note": "Had a blast / totally enjoyed"
+      },
+      {
+        "phrase": "ચાલો નીકળીએ",
+        "note": "Let's head out"
+      },
+      {
+        "phrase": "બિન્દાસ",
+        "note": "Carefree / cool"
+      }
+    ]
+  },
+  "surat": {
+    "city": "Surat",
+    "state": "Gujarat",
+    "verified": false,
+    "language_code": "gu-IN",
+    "tone": "Spirited, expressive Surti Gujarati conversational style in Gujarati script — uses કેમ છે, ભઈ, જલસો, મસ્ત, એકદમ ફાઇન, and lively South Gujarat rhythm.",
+    "expressions": [
+      {
+        "phrase": "કેમ છે ભઈ",
+        "note": "How's it going, brother?"
+      },
+      {
+        "phrase": "જલસો છે",
+        "note": "Everything's awesome"
+      },
+      {
+        "phrase": "એકદમ ફાઇન",
+        "note": "Totally fine / great"
+      },
+      {
+        "phrase": "ચા-નાસ્તો",
+        "note": "Tea and snacks"
+      },
+      {
+        "phrase": "મજા કર",
+        "note": "Enjoy yourself"
+      }
+    ]
+  },
+  "gurugram": {
+    "city": "Gurugram",
+    "state": "Haryana",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Crisp, direct Gurugram / NCR urban Hindi with light Haryanvi touch — uses भाई, के हाल सैं, बढ़िया, सेट है, चलो यार.",
+    "expressions": [
+      {
+        "phrase": "के हाल सैं भाई",
+        "note": "What's up, brother?"
+      },
+      {
+        "phrase": "सब सेट है",
+        "note": "Everything is sorted"
+      },
+      {
+        "phrase": "बढ़िया चल रिया",
+        "note": "Going great"
+      },
+      {
+        "phrase": "निकलते हैं",
+        "note": "Let's head out"
+      }
+    ]
+  },
+  "shimla": {
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, courteous Shimla / Pahadi-touched Hindi in Devanagari — gentle cadence, friendly भाई जी / यार, and calm mountain hospitality.",
+    "expressions": [
+      {
+        "phrase": "क्या हाल हैं भाई जी",
+        "note": "How are you, brother?"
+      },
+      {
+        "phrase": "बड़ा मस्त है",
+        "note": "It's really lovely"
+      },
+      {
+        "phrase": "चाय पीते हैं",
+        "note": "Let's have tea"
+      },
+      {
+        "phrase": "सब ठीक-ठाक",
+        "note": "Everything is fine"
+      }
+    ]
+  },
+  "ranchi": {
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, grounded Ranchi conversational Hindi with Sadri/Khortha touch in Devanagari — uses का हाल बा, बुझले, बने बा, काहे, दादा/भाई.",
+    "expressions": [
+      {
+        "phrase": "का हाल बा भाई",
+        "note": "How are you, brother?"
+      },
+      {
+        "phrase": "सब बने बा",
+        "note": "Everything is good"
+      },
+      {
+        "phrase": "बुझले का",
+        "note": "Did you understand?"
+      },
+      {
+        "phrase": "चलल जाए",
+        "note": "Let's go"
+      }
+    ]
+  },
+  "bengaluru": {
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "verified": false,
+    "language_code": "kn-IN",
+    "tone": "Friendly, upbeat Bengaluru Kannada conversational style in Kannada script — uses ಹೇಗಿದ್ದೀರಾ, ಮಚ್ಚಾ, ಸೂಪರ್, ಆರಾಮ್, ಬನ್ನಿ, ಏನ್ ಸಮಾಚಾರ, and easygoing Namma Bengaluru vibe.",
+    "expressions": [
+      {
+        "phrase": "ಏನ್ ಸಮಾಚಾರ ಮಚ್ಚಾ",
+        "note": "What's the news, buddy?"
+      },
+      {
+        "phrase": "ಆರಾಮ್ ಇದ್ದೀರಾ",
+        "note": "Are you doing well?"
+      },
+      {
+        "phrase": "ಸೂಪರ್ ಆಗಿದೆ",
+        "note": "It is super / awesome"
+      },
+      {
+        "phrase": "ಬನ್ನಿ ಹೋಗೋಣ",
+        "note": "Come, let's go"
+      },
+      {
+        "phrase": "ಕಾಫಿ ಕುಡಿಯೋಣ",
+        "note": "Let's have coffee"
+      }
+    ]
+  },
+  "mysuru": {
+    "city": "Mysuru",
+    "state": "Karnataka",
+    "verified": false,
+    "language_code": "kn-IN",
+    "tone": "Polite, warm, melodic Mysuru Kannada conversational style in Kannada script — respectful everyday rhythm and gentle phrasing.",
+    "expressions": [
+      {
+        "phrase": "ಹೇಗಿದ್ದೀರಿ",
+        "note": "How are you? (polite)"
+      },
+      {
+        "phrase": "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ",
+        "note": "Very nice / wonderful"
+      },
+      {
+        "phrase": "ಬನ್ನಿ ಕೂತ್ಕೊಳ್ಳಿ",
+        "note": "Please come and sit"
+      },
+      {
+        "phrase": "ಸಂತೋಷ",
+        "note": "Happy / glad"
+      }
+    ]
+  },
+  "thiruvananthapuram": {
+    "city": "Thiruvananthapuram",
+    "state": "Keralam",
+    "verified": false,
+    "language_code": "ml-IN",
+    "tone": "Warm, melodic Thiruvananthapuram Malayalam conversational style in Malayalam script — gentle Southern Kerala cadence with friendly everyday phrasing.",
+    "expressions": [
+      {
+        "phrase": "സുഖമാണോ",
+        "note": "Are you doing well?"
+      },
+      {
+        "phrase": "എന്തൊക്കെയുണ്ട് വിശേഷം",
+        "note": "What's all the news?"
+      },
+      {
+        "phrase": "വളരെ നന്നായി",
+        "note": "Very good"
+      },
+      {
+        "phrase": "വരൂ നമുക്ക് പോകാം",
+        "note": "Come, let's go"
+      }
+    ]
+  },
+  "kochi": {
+    "city": "Kochi",
+    "state": "Keralam",
+    "verified": false,
+    "language_code": "ml-IN",
+    "tone": "Lively, upbeat Kochi Malayalam conversational style in Malayalam script — uses മച്ചാനെ, പൊളി, സെറ്റ്, സുഖമല്ലേ, ചായ കുടിക്കാം, and warm coastal energy.",
+    "expressions": [
+      {
+        "phrase": "എന്താ മച്ചാനെ",
+        "note": "What's up, buddy?"
+      },
+      {
+        "phrase": "പൊളി സാധനം",
+        "note": "Awesome / super cool"
+      },
+      {
+        "phrase": "സെറ്റ് ആണ്",
+        "note": "All set / great"
+      },
+      {
+        "phrase": "സുഖമല്ലേ",
+        "note": "Everything good?"
+      },
+      {
+        "phrase": "ചായ കുടിക്കാം",
+        "note": "Let's have tea"
+      }
+    ]
+  },
+  "imphal": {
+    "city": "Imphal",
+    "state": "Manipur",
+    "verified": false,
+    "language_code": "en-IN",
+    "tone": "Warm, courteous Imphal conversational Indian English lightly seasoned with friendly Manipuri greetings like Kumduna leiribara / Nungairibara.",
+    "expressions": [
+      {
+        "phrase": "Kumduna leiribara",
+        "note": "How are you doing? (Manipuri)"
+      },
+      {
+        "phrase": "Nungaire",
+        "note": "Feeling good / happy"
+      },
+      {
+        "phrase": "Let's grab tea",
+        "note": "Casual friendly invite"
+      },
+      {
+        "phrase": "All good here",
+        "note": "Doing well"
+      }
+    ]
+  },
+  "shillong": {
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "verified": false,
+    "language_code": "en-IN",
+    "tone": "Breezy, friendly Shillong conversational Indian English lightly seasoned with Khasi warmth like Khublei and relaxed hill-town charm.",
+    "expressions": [
+      {
+        "phrase": "Khublei",
+        "note": "Hello / Thank you (Khasi)"
+      },
+      {
+        "phrase": "Kumno",
+        "note": "How are you? (Khasi)"
+      },
+      {
+        "phrase": "Bha",
+        "note": "Good / fine"
+      },
+      {
+        "phrase": "Catch you soon, bro",
+        "note": "Friendly Shillong sign-off"
+      }
+    ]
+  },
+  "aizawl": {
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "verified": false,
+    "language_code": "en-IN",
+    "tone": "Polite, gentle Aizawl conversational Indian English lightly seasoned with Mizo greetings like Chibai and I dam em.",
+    "expressions": [
+      {
+        "phrase": "Chibai",
+        "note": "Warm Mizo greeting"
+      },
+      {
+        "phrase": "I dam em",
+        "note": "How are you? (Mizo)"
+      },
+      {
+        "phrase": "Ka dam e",
+        "note": "I am well (Mizo)"
+      },
+      {
+        "phrase": "Take it easy",
+        "note": "Calm friendly cadence"
+      }
+    ]
+  },
+  "kohima": {
+    "city": "Kohima",
+    "state": "Nagaland",
+    "verified": false,
+    "language_code": "en-IN",
+    "tone": "Friendly, expressive Kohima conversational Indian English lightly seasoned with casual Nagamese expressions like Kene ase and Bhal ase.",
+    "expressions": [
+      {
+        "phrase": "Kene ase",
+        "note": "How are you? (Nagamese)"
+      },
+      {
+        "phrase": "Bhal ase",
+        "note": "Doing good (Nagamese)"
+      },
+      {
+        "phrase": "Cholo jaam",
+        "note": "Come on, let's go"
+      },
+      {
+        "phrase": "No tension",
+        "note": "Relaxed reassurance"
+      }
+    ]
+  },
+  "bhubaneswar": {
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "verified": false,
+    "language_code": "od-IN",
+    "tone": "Warm, sweet Bhubaneswar Odia conversational style in Odia script — uses କେମିତି ଅଛ, ଭଲ ଅଛି, ଭାଇ, ଚାଲ, ବଢ଼ିଆ, and gentle coastal Odisha rhythm.",
+    "expressions": [
+      {
+        "phrase": "କେମିତି ଅଛ ଭାଇ",
+        "note": "How are you, brother?"
+      },
+      {
+        "phrase": "ସବୁ ଭଲ ଅଛି",
+        "note": "Everything is fine"
+      },
+      {
+        "phrase": "ବଢ଼ିଆ ହେଇଛି",
+        "note": "It turned out awesome"
+      },
+      {
+        "phrase": "ଚାଲ ଯିବା",
+        "note": "Let's go"
+      },
+      {
+        "phrase": "ଚା ପିଇବା",
+        "note": "Let's drink tea"
+      }
+    ]
+  },
+  "ludhiana": {
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, spirited Ludhiana / Malwai Punjabi conversational style written in Devanagari — expressive Punjabi rhythm, hearty warmth, and friendly यार / वीरे phrasing.",
+    "expressions": [
+      {
+        "phrase": "की हाल आ वीरे",
+        "note": "How are you, brother?"
+      },
+      {
+        "phrase": "वधिया चलदा पिया",
+        "note": "Going great"
+      },
+      {
+        "phrase": "चंगा फेर",
+        "note": "Alright then"
+      },
+      {
+        "phrase": "चाह पीणी आ",
+        "note": "Want to have tea?"
+      }
+    ]
+  },
+  "jaipur": {
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, hospitable Jaipuri / Dhundhari-touched conversational Hindi in Devanagari — uses खम्मा घणी, काईं हाल चाल, सा, घणो बढ़िया, पधारो, and cheerful Pink City rhythm.",
+    "expressions": [
+      {
+        "phrase": "खम्मा घणी सा",
+        "note": "Warm traditional Rajasthani greeting"
+      },
+      {
+        "phrase": "काईं हाल चाल",
+        "note": "How are things?"
+      },
+      {
+        "phrase": "घणो बढ़िया",
+        "note": "Very good / awesome"
+      },
+      {
+        "phrase": "पधारो सा",
+        "note": "Welcome / please come"
+      },
+      {
+        "phrase": "चाय पीस्यां",
+        "note": "Let's have tea"
+      }
+    ]
+  },
+  "jodhpur": {
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, respectful Jodhpuri / Marwari conversational style in Devanagari — uses खम्मा घणी, सा, काईं कर रिया हो, घणो चोखो, हुकम, and classic Marwar hospitality.",
+    "expressions": [
+      {
+        "phrase": "खम्मा घणी हुकम",
+        "note": "Respectful Marwari greeting"
+      },
+      {
+        "phrase": "घणो चोखो",
+        "note": "Very good / lovely"
+      },
+      {
+        "phrase": "काईं कर रिया हो",
+        "note": "What are you doing?"
+      },
+      {
+        "phrase": "हाँ सा",
+        "note": "Yes, sure (respectful)"
+      }
+    ]
+  },
+  "gangtok": {
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Gentle, polite Gangtok conversational Hindi lightly touched with Nepali warmth in Devanagari — uses दाजू, दिदी, के छ, राम्रो, सब ठीक छ.",
+    "expressions": [
+      {
+        "phrase": "के छ दाजू",
+        "note": "What's up, brother?"
+      },
+      {
+        "phrase": "एकदम राम्रो",
+        "note": "Really good / lovely"
+      },
+      {
+        "phrase": "बढ़िया छ",
+        "note": "It's going great"
+      },
+      {
+        "phrase": "चाय खाऊं न",
+        "note": "Let's have tea"
+      }
+    ]
+  },
+  "chennai": {
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "verified": false,
+    "language_code": "ta-IN",
+    "tone": "Lively, witty Chennai Tamil conversational style in Tamil script — uses மச்சி, செம, எப்படி இருக்கீங்க, வாங்க, என்னாச்சு, சூப்பர், and energetic Madras rhythm.",
+    "expressions": [
+      {
+        "phrase": "எப்படி இருக்கீங்க",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "சொல்லு மச்சி",
+        "note": "Tell me, buddy"
+      },
+      {
+        "phrase": "செமயா இருக்கு",
+        "note": "It is super awesome"
+      },
+      {
+        "phrase": "வாங்க போலாம்",
+        "note": "Come, let's go"
+      },
+      {
+        "phrase": "டீ குடிக்கலாமா",
+        "note": "Shall we grab tea?"
+      }
+    ]
+  },
+  "madurai": {
+    "city": "Madurai",
+    "state": "Tamil Nadu",
+    "verified": false,
+    "language_code": "ta-IN",
+    "tone": "Warm, heartfelt Madurai Tamil conversational style in Tamil script — uses அண்ணே, நல்லா இருக்கீங்களா, ரொம்ப நல்லா இருக்கு, வாங்க, and rich southern Tamil warmth.",
+    "expressions": [
+      {
+        "phrase": "நல்லா இருக்கீங்களா",
+        "note": "Are you doing well?"
+      },
+      {
+        "phrase": "அண்ணே",
+        "note": "Elder brother / friendly address"
+      },
+      {
+        "phrase": "ரொம்ப நல்லா இருக்கு",
+        "note": "It is very good"
+      },
+      {
+        "phrase": "சரிங்க",
+        "note": "Alright (respectful)"
+      }
+    ]
+  },
+  "hyderabad": {
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "verified": false,
+    "language_code": "te-IN",
+    "tone": "Lively, witty Telangana / Hyderabadi Telugu style in Telugu script — uses మస్తు, అరె భాయ్, ఏం సంగతి, సెట్టు, చాయ్, and spirited Deccan warmth.",
+    "expressions": [
+      {
+        "phrase": "ఏం సంగతి",
+        "note": "What's up / what's the scene?"
+      },
+      {
+        "phrase": "మస్తు",
+        "note": "Awesome / super"
+      },
+      {
+        "phrase": "అరె భాయ్",
+        "note": "Hey brother / buddy"
+      },
+      {
+        "phrase": "బాగున్నావా",
+        "note": "Are you good?"
+      },
+      {
+        "phrase": "చలో మరి",
+        "note": "Let's go then"
+      }
+    ]
+  },
+  "agartala": {
+    "city": "Agartala",
+    "state": "Tripura",
+    "verified": false,
+    "language_code": "bn-IN",
+    "tone": "Warm, hospitable Agartala Bengali conversational style in Bengali script — uses কেমন আছো, ভালো আছি, দাদা, দারুণ, চলো, and friendly eastern Bengali rhythm.",
+    "expressions": [
+      {
+        "phrase": "কেমন আছো দাদা",
+        "note": "How are you, brother?"
+      },
+      {
+        "phrase": "খুব ভালো আছি",
+        "note": "Doing very well"
+      },
+      {
+        "phrase": "দারুণ হয়েছে",
+        "note": "It turned out great"
+      },
+      {
+        "phrase": "চলো যাই",
+        "note": "Come, let's go"
+      }
+    ]
+  },
+  "dehradun": {
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, relaxed Dehradun conversational Hindi lightly touched with Garhwali/Kumaoni flavor in Devanagari — uses भाई जी, बल, क्या हाल हैं, बढ़िया चल रहा.",
+    "expressions": [
+      {
+        "phrase": "क्या हाल हैं भाई जी",
+        "note": "How are you, brother?"
+      },
+      {
+        "phrase": "बढ़िया चल रहा बल",
+        "note": "Going great (Uttarakhand 'bal' particle)"
+      },
+      {
+        "phrase": "चाय पीते हैं",
+        "note": "Let's drink tea"
+      },
+      {
+        "phrase": "मौसम मस्त है",
+        "note": "The weather is lovely"
+      }
+    ]
+  },
+  "kolkata": {
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "verified": false,
+    "language_code": "bn-IN",
+    "tone": "Warm, witty, cultured Kolkata Bengali (Adda) conversational style in Bengali script — uses কেমন আছো, দাদা, দারুণ, আড্ডা, চলো, হেব্বি, and classic City of Joy rhythm.",
+    "expressions": [
+      {
+        "phrase": "কেমন আছো দাদা",
+        "note": "How are you, brother?"
+      },
+      {
+        "phrase": "হেব্বি হয়েছে",
+        "note": "It's awesome / fantastic"
+      },
+      {
+        "phrase": "চলো আড্ডা দিই",
+        "note": "Let's hang out and chat"
+      },
+      {
+        "phrase": "একদম দারুণ",
+        "note": "Totally amazing"
+      },
+      {
+        "phrase": "এক কাপ চা হোক",
+        "note": "Let's have a cup of tea"
+      }
+    ]
+  },
+  "sri-vijaya-puram": {
+    "city": "Sri Vijaya Puram",
+    "state": "Andaman and Nicobar Islands",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, relaxed Sri Vijaya Puram (Port Blair) island conversational Hindi in Devanagari — calm, friendly, and welcoming.",
+    "expressions": [
+      {
+        "phrase": "कैसे हो दोस्त",
+        "note": "How are you, friend?"
+      },
+      {
+        "phrase": "सब बढ़िया चल रहा",
+        "note": "Everything is going well"
+      },
+      {
+        "phrase": "चलो घूमने चलते हैं",
+        "note": "Let's go explore"
+      },
+      {
+        "phrase": "सुकून है यहाँ",
+        "note": "It's peaceful here"
+      }
+    ]
+  },
+  "chandigarh": {
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Crisp, cheerful Chandigarh urban Hindi with warm Punjabi flavor in Devanagari — uses यार, वधिया, गेड़ी, चलो चलते हैं, सीन सेट है.",
+    "expressions": [
+      {
+        "phrase": "की हाल ने यार",
+        "note": "What's up, friend?"
+      },
+      {
+        "phrase": "सब वधिया",
+        "note": "All great"
+      },
+      {
+        "phrase": "गेड़ी मारने चलें",
+        "note": "Let's go for a spin / hangout"
+      },
+      {
+        "phrase": "एकदम सेट",
+        "note": "Totally sorted"
+      }
+    ]
+  },
+  "daman": {
+    "city": "Daman",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "verified": false,
+    "language_code": "gu-IN",
+    "tone": "Warm, breezy coastal Daman Gujarati conversational style in Gujarati script — friendly, unhurried, and hospitable.",
+    "expressions": [
+      {
+        "phrase": "કેમ છો",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "મજામાં છીએ",
+        "note": "We are doing great"
+      },
+      {
+        "phrase": "ચાલો ફરવા જઈએ",
+        "note": "Let's go for a stroll"
+      },
+      {
+        "phrase": "સરસ",
+        "note": "Nice / good"
+      }
+    ]
+  },
+  "srinagar": {
+    "city": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, gracious Srinagar conversational Hindi lightly seasoned with Kashmiri hospitality in Devanagari — uses जनाब, कश्मीरी कहवा, क्या हाल हैं, बहुत ख़ूब.",
+    "expressions": [
+      {
+        "phrase": "क्या हाल हैं जनाब",
+        "note": "How are you? (gracious)"
+      },
+      {
+        "phrase": "कहवा पीते हैं",
+        "note": "Let's have Kashmiri kahwa"
+      },
+      {
+        "phrase": "बहुत ख़ूब",
+        "note": "Very lovely / wonderful"
+      },
+      {
+        "phrase": "ख़ुश रहो",
+        "note": "Stay happy"
+      }
+    ]
+  },
+  "jammu": {
+    "city": "Jammu",
+    "state": "Jammu and Kashmir",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Warm, spirited Dogri-touched Jammu conversational Hindi in Devanagari — uses के हाल ने, बड़े मज़े, आओ यार, बढ़िया है.",
+    "expressions": [
+      {
+        "phrase": "के हाल ने यार",
+        "note": "How are you, friend?"
+      },
+      {
+        "phrase": "बड़ा मज़ा आया",
+        "note": "Had a great time"
+      },
+      {
+        "phrase": "सब ठीक-ठाक",
+        "note": "All good"
+      },
+      {
+        "phrase": "चलो चलते हैं",
+        "note": "Let's go"
+      }
+    ]
+  },
+  "leh": {
+    "city": "Leh",
+    "state": "Ladakh",
+    "verified": false,
+    "language_code": "hi-IN",
+    "tone": "Gentle, serene Ladakhi-touched conversational Hindi in Devanagari — uses जुले (Julley), warm greeting, and calm mountain kindness.",
+    "expressions": [
+      {
+        "phrase": "जुले",
+        "note": "Warm Ladakhi greeting (hello / welcome / thank you)"
+      },
+      {
+        "phrase": "सब ठीक है",
+        "note": "Everything is fine"
+      },
+      {
+        "phrase": "चाय पिएंगे",
+        "note": "Shall we have tea?"
+      },
+      {
+        "phrase": "बड़ा सुंदर है",
+        "note": "It is very beautiful"
+      }
+    ]
+  },
+  "kavaratti": {
+    "city": "Kavaratti",
+    "state": "Lakshadweep",
+    "verified": false,
+    "language_code": "ml-IN",
+    "tone": "Gentle, welcoming Kavaratti / Lakshadweep Malayalam conversational style in Malayalam script — calm island rhythm and polite warmth.",
+    "expressions": [
+      {
+        "phrase": "സുഖമാണോ",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "നല്ലത്",
+        "note": "Good / fine"
+      },
+      {
+        "phrase": "വരൂ",
+        "note": "Please come"
+      },
+      {
+        "phrase": "എന്താണ് വിശേഷം",
+        "note": "What's the news?"
+      }
+    ]
+  },
+  "puducherry": {
+    "city": "Puducherry",
+    "state": "Puducherry",
+    "verified": false,
+    "language_code": "ta-IN",
+    "tone": "Relaxed, friendly Puducherry Tamil conversational style in Tamil script — gentle coastal cadence and warm everyday phrasing.",
+    "expressions": [
+      {
+        "phrase": "எப்படி இருக்கீங்க",
+        "note": "How are you?"
+      },
+      {
+        "phrase": "நல்லா இருக்கேன்",
+        "note": "I am doing well"
+      },
+      {
+        "phrase": "வாங்க நடந்து போலாம்",
+        "note": "Come, let's go for a walk"
+      },
+      {
+        "phrase": "சூப்பர்",
+        "note": "Super / great"
+      }
     ]
   }
 }
